@@ -219,7 +219,7 @@ console.log('Accessibility & Shared Architecture Audit complete. Issues so far:'
 try {
   const sharedCss = fs.readFileSync('assets/shared.css', 'utf8');
   const sharedJs = fs.readFileSync('assets/shared.js', 'utf8');
-  const expectedThemes = ['regular', '90s-nostalgia', 'the-aud-era', 'snow-game', 'gameday', 'halloween', 'thanksgiving', 'christmas', 'new-years'];
+  const expectedThemes = ['regular', '90s-nostalgia', 'the-aud-era', 'snow-game', 'gameday', 'halloween', 'thanksgiving', 'christmas', 'new-years', 'bandits-jersey'];
   const expectedTeamOverrides = [
     '[data-team-theme="red-helmet"]',
     '[data-team-theme="standing-buffalo"]',
@@ -395,6 +395,12 @@ try {
     const coldFrontResult = testApplyTheme('regular', 'cold-front', null);
     if (coldFrontResult.billsTheme !== 'cold-front' || coldFrontResult.sabresTheme !== 'regular' || mockRootTheme !== 'regular') {
       issues.push(`applyTheme('regular', 'cold-front') failed: got bills=${coldFrontResult.billsTheme}, sabres=${coldFrontResult.sabresTheme}`);
+    }
+
+    // 3c. Bandits Jersey global theme resolves site-wide across all teams
+    const banditsJerseyResult = testApplyTheme('bandits-jersey');
+    if (banditsJerseyResult.globalTheme !== 'bandits-jersey' || banditsJerseyResult.billsTheme !== 'bandits-jersey' || banditsJerseyResult.sabresTheme !== 'bandits-jersey' || banditsJerseyResult.banditsTheme !== 'bandits-jersey' || mockRootTheme !== 'bandits-jersey') {
+      issues.push(`applyTheme('bandits-jersey') failed site-wide resolution: got global=${banditsJerseyResult.globalTheme}, bills=${banditsJerseyResult.billsTheme}, sabres=${banditsJerseyResult.sabresTheme}, bandits=${banditsJerseyResult.banditsTheme}`);
     }
 
     // 4. Fallback on invalid theme

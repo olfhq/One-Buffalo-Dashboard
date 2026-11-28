@@ -22,6 +22,7 @@ on:
           - thanksgiving
           - christmas
           - new-years
+          - bandits-jersey
       billsTheme:
         description: 'Bills team override (optional)'
         required: false
@@ -57,6 +58,7 @@ on:
           - follow-global
           - regular
           - gameday
+          - bandits-jersey
       themeUntil:
         description: 'Auto-revert ISO expiration (e.g. 2026-11-01T23:59:59Z, "clear" to remove, or blank to keep current)'
         required: false

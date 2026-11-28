@@ -404,6 +404,7 @@
       'thanksgiving',
       'christmas',
       'new-years',
+      'bandits-jersey',
       // Backward-compatibility aliases
       'goathead',
       'heritage'
@@ -411,7 +412,7 @@
 
     const VALID_BILLS_OVERRIDES = ['regular', 'red-helmet', 'standing-buffalo', 'cold-front', 'gameday'];
     const VALID_SABRES_OVERRIDES = ['regular', 'goathead', 'french-connection', 'gameday'];
-    const VALID_BANDITS_OVERRIDES = ['regular', 'gameday'];
+    const VALID_BANDITS_OVERRIDES = ['regular', 'gameday', 'bandits-jersey'];
 
     const THEME_COLORS = {
       'regular': '#080a0f',
@@ -423,6 +424,7 @@
       'thanksgiving': '#150a04',
       'christmas': '#030e07',
       'new-years': '#0a0907',
+      'bandits-jersey': '#08080a',
       'goathead': '#060606',
       'heritage': '#051329',
       'red-helmet': '#060b14',
