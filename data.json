@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T05:00:27.197Z",
+  "updatedAt": "2026-12-02T11:02:09.967Z",
   "source": "http://www.playoffstatus.com and ESPN API",
   "theme": "regular",
   "billsTheme": "regular",
@@ -33,7 +33,7 @@
       "venue": "Gillette Stadium, Foxborough, MA",
       "roof": "Open-Air Stadium",
       "surface": "FieldTurf CORE",
-      "weather": "40°F, 6mph Wind, 1% PoP",
+      "weather": "51°F, 11mph Wind, 15% PoP",
       "window": "LATE",
       "windowLabel": "NFL on CBS",
       "windowBadge": "NFL on CBS",
@@ -646,7 +646,7 @@
         "venue": "Acrisure Stadium, Pittsburgh, PA",
         "roof": "Open-Air Stadium",
         "surface": "Natural Kentucky Bluegrass",
-        "weather": "38°F, 13mph Wind, 52% PoP",
+        "weather": "52°F, 11mph Wind, 20% PoP",
         "window": "SPECIAL",
         "windowLabel": "Fri Football Window",
         "windowBadge": "Marquee Broadcast",
@@ -1024,7 +1024,7 @@
         "venue": "Soldier Field, Chicago, IL",
         "roof": "Open-Air Stadium",
         "surface": "Natural Bermuda Grass",
-        "weather": "48°F, 14mph Wind, 67% PoP",
+        "weather": "49°F, 15mph Wind, 20% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -1051,7 +1051,7 @@
         "venue": "Huntington Bank Field, Cleveland, OH",
         "roof": "Open-Air Stadium",
         "surface": "Natural Kentucky Bluegrass",
-        "weather": "55°F, 6mph Wind, 8% PoP",
+        "weather": "48°F, 14mph Wind, 25% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -1063,8 +1063,8 @@
         "homeName": "Cleveland Browns",
         "homeRecord": "6-5, L1",
         "homeScore": "0",
-        "homeWinChance": 28,
-        "awayWinChance": 72,
+        "homeWinChance": 27,
+        "awayWinChance": 73,
         "verdict": "SEEDING WATCH",
         "impactClass": "good",
         "target": "Root for Cleveland Browns",
@@ -1078,7 +1078,7 @@
         "venue": "Nissan Stadium, Nashville, TN",
         "roof": "Open-Air Stadium",
         "surface": "Matrix Helix Turf",
-        "weather": "68°F, 15mph Wind, 89% PoP",
+        "weather": "62°F, 9mph Wind, 10% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -1090,8 +1090,8 @@
         "homeName": "Tennessee Titans",
         "homeRecord": "1-10, L5",
         "homeScore": "0",
-        "homeWinChance": 33,
-        "awayWinChance": 67,
+        "homeWinChance": 34,
+        "awayWinChance": 66,
         "verdict": "SEEDING WATCH",
         "impactClass": "good",
         "target": "Root for Washington Commanders",
@@ -1132,7 +1132,7 @@
         "venue": "MetLife Stadium, East Rutherford, NJ",
         "roof": "Open-Air Stadium",
         "surface": "FieldTurf CORE",
-        "weather": "55°F, 6mph Wind, 2% PoP",
+        "weather": "54°F, 8mph Wind, 10% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -1159,7 +1159,7 @@
         "venue": "Raymond James Stadium, Tampa, FL",
         "roof": "Open-Air Stadium",
         "surface": "Natural Bermuda Grass",
-        "weather": "84°F, 9mph Wind, 0% PoP",
+        "weather": "78°F, 6mph Wind, 15% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -1186,7 +1186,7 @@
         "venue": "Empower Field at Mile High, Denver, CO",
         "roof": "Open-Air Stadium",
         "surface": "Natural Kentucky Bluegrass",
-        "weather": "31°F, 3mph Wind, 35% PoP",
+        "weather": "52°F, 9mph Wind, 0% PoP",
         "window": "LATE",
         "windowLabel": "Sunday 4:25 PM ET National Window",
         "windowBadge": "America's Game of the Week",
@@ -1252,8 +1252,8 @@
         "homeName": "Minnesota Vikings",
         "homeRecord": "8-3, W1",
         "homeScore": "0",
-        "homeWinChance": 71,
-        "awayWinChance": 29,
+        "homeWinChance": 70,
+        "awayWinChance": 30,
         "verdict": "NFC MATCHUP",
         "impactClass": "neutral",
         "target": "Neutral Matchup",
@@ -1267,7 +1267,7 @@
         "venue": "Acrisure Stadium, Pittsburgh, PA",
         "roof": "Open-Air Stadium",
         "surface": "Natural Kentucky Bluegrass",
-        "weather": "60°F, 13mph Wind, 91% PoP",
+        "weather": "52°F, 11mph Wind, 20% PoP",
         "window": "SNF",
         "windowLabel": "Sunday Night Football",
         "windowBadge": "NBC / Peacock Marquee",
@@ -1294,7 +1294,7 @@
         "venue": "Lumen Field, Seattle, WA",
         "roof": "Open-Air Stadium",
         "surface": "FieldTurf Revolution",
-        "weather": "41°F, 2mph Wind, 3% PoP",
+        "weather": "53°F, 12mph Wind, 40% Rain",
         "window": "MNF",
         "windowLabel": "Monday Night Football",
         "windowBadge": "ESPN / ABC Prime Time",
@@ -1317,8 +1317,8 @@
   },
   "sabres": {
     "team": "Buffalo Sabres",
-    "makePlayoffs": 26,
-    "winDivision": 12,
+    "makePlayoffs": 25,
+    "winDivision": 11,
     "wildcard": 14,
     "tragicNumber": "82 PTS",
     "projectedPoints": 82,
@@ -1343,8 +1343,8 @@
       "bufScore": "",
       "oppScore": "",
       "liveScore": null,
-      "ifWin": 32,
-      "ifLoss": 21,
+      "ifWin": 31,
+      "ifLoss": 20,
       "leverage": 11,
       "restAdvantage": {
         "sabresDays": 2,
@@ -1385,7 +1385,7 @@
         {
           "metric": "Faceoff Win %",
           "sabres": "46.5% (31st)",
-          "opp": "47.8% (25th)"
+          "opp": "47.9% (25th)"
         }
       ],
       "injuries": [
@@ -1425,13 +1425,6 @@
           "team": "Sabres"
         },
         {
-          "player": "Matt Grzelcyk",
-          "pos": "D",
-          "status": "Injured Reserve",
-          "injury": "Lower Body",
-          "team": "Sabres"
-        },
-        {
           "player": "Jonathan Huberdeau",
           "pos": "LW",
           "status": "Injured Reserve",
@@ -1457,19 +1450,19 @@
     "divisionRadar": [
       {
         "team": "Senators",
-        "pct": 86
+        "pct": 87
       },
       {
         "team": "Lightning",
-        "pct": 81
+        "pct": 82
       },
       {
-        "team": "Bruins",
-        "pct": 76
+        "team": "Panthers",
+        "pct": 75
       },
       {
         "team": "Sabres",
-        "pct": 26
+        "pct": 25
       }
     ],
     "seedDistribution": [
@@ -1479,7 +1472,7 @@
       },
       {
         "seed": "Div 2",
-        "pct": 4
+        "pct": 3
       },
       {
         "seed": "Div 3",
@@ -1501,7 +1494,7 @@
       },
       {
         "team": "Ottawa Senators",
-        "pct": 5
+        "pct": 4
       },
       {
         "team": "Tampa Bay Lightning",
@@ -4046,10 +4039,10 @@
         "awayRecord": "10-14-6, L2",
         "awayScore": "",
         "homeName": "Minnesota Wild",
-        "homeRecord": "18-5-6, L1",
+        "homeRecord": "19-5-6, W1",
         "homeScore": "",
-        "homeWinChance": 81,
-        "awayWinChance": 19,
+        "homeWinChance": 82,
+        "awayWinChance": 18,
         "verdict": "WILD CARD WATCH",
         "impactClass": "neutral",
         "target": "Root for Minnesota Wild in Regulation",
