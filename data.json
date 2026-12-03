@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T06:34:30.595Z",
+  "updatedAt": "2026-12-03T11:00:44.992Z",
   "source": "http://www.playoffstatus.com and ESPN API",
   "theme": "regular",
   "billsTheme": "regular",
@@ -33,7 +33,7 @@
       "venue": "Gillette Stadium, Foxborough, MA",
       "roof": "Open-Air Stadium",
       "surface": "FieldTurf CORE",
-      "weather": "40°F, 7mph Wind, 1% PoP",
+      "weather": "51°F, 11mph Wind, 15% PoP",
       "window": "LATE",
       "windowLabel": "NFL on CBS",
       "windowBadge": "NFL on CBS",
@@ -1024,7 +1024,7 @@
         "venue": "Soldier Field, Chicago, IL",
         "roof": "Open-Air Stadium",
         "surface": "Natural Bermuda Grass",
-        "weather": "47°F, 13mph Wind, 74% PoP",
+        "weather": "49°F, 15mph Wind, 20% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -1051,7 +1051,7 @@
         "venue": "Huntington Bank Field, Cleveland, OH",
         "roof": "Open-Air Stadium",
         "surface": "Natural Kentucky Bluegrass",
-        "weather": "52°F, 6mph Wind, 4% PoP",
+        "weather": "52°F, 6mph Wind, 1% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -1132,7 +1132,7 @@
         "venue": "MetLife Stadium, East Rutherford, NJ",
         "roof": "Open-Air Stadium",
         "surface": "FieldTurf CORE",
-        "weather": "49°F, 10mph Wind, 6% PoP",
+        "weather": "49°F, 10mph Wind, 5% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -1186,7 +1186,7 @@
         "venue": "Empower Field at Mile High, Denver, CO",
         "roof": "Open-Air Stadium",
         "surface": "Natural Kentucky Bluegrass",
-        "weather": "32°F, 4mph Wind, 35% PoP",
+        "weather": "32°F, 4mph Wind, 42% PoP",
         "window": "LATE",
         "windowLabel": "Sunday 4:25 PM ET National Window",
         "windowBadge": "America's Game of the Week",
@@ -1294,7 +1294,7 @@
         "venue": "Lumen Field, Seattle, WA",
         "roof": "Open-Air Stadium",
         "surface": "FieldTurf Revolution",
-        "weather": "46°F, 3mph Wind, 4% PoP",
+        "weather": "46°F, 3mph Wind, 7% PoP",
         "window": "MNF",
         "windowLabel": "Monday Night Football",
         "windowBadge": "ESPN / ABC Prime Time",
@@ -1425,13 +1425,6 @@
           "team": "Sabres"
         },
         {
-          "player": "Matt Grzelcyk",
-          "pos": "D",
-          "status": "Injured Reserve",
-          "injury": "Lower Body",
-          "team": "Sabres"
-        },
-        {
           "player": "Brennan Othmann",
           "pos": "LW",
           "status": "Day-To-Day",
@@ -1457,15 +1450,15 @@
     "divisionRadar": [
       {
         "team": "Senators",
-        "pct": 87
+        "pct": 86
       },
       {
         "team": "Lightning",
-        "pct": 82
+        "pct": 86
       },
       {
         "team": "Panthers",
-        "pct": 75
+        "pct": 74
       },
       {
         "team": "Sabres",
@@ -1500,12 +1493,12 @@
         "pct": 6
       },
       {
-        "team": "Ottawa Senators",
-        "pct": 4
+        "team": "Tampa Bay Lightning",
+        "pct": 5
       },
       {
-        "team": "Tampa Bay Lightning",
-        "pct": 4
+        "team": "Ottawa Senators",
+        "pct": 5
       }
     ],
     "seasonSchedule": [
