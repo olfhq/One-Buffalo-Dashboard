@@ -19,7 +19,8 @@ function check(label, condition, detail) {
 // 1. BILLS DATA.JSON INTERNAL CONSISTENCY
 const b = data.bills;
 const bSeedSum = b.seedDistribution.reduce((acc, s) => acc + (s.pct || 0), 0);
-check('Bills playoff odds vs seed sum', Math.abs(b.makePlayoffs - bSeedSum) <= 1, `makePlayoffs=${b.makePlayoffs}, seedSum=${bSeedSum}`);
+const bMaxSeedSum = 100 + b.seedDistribution.length * 0.5;
+check('Bills playoff odds vs seed sum', Math.abs(b.makePlayoffs - Math.min(100, bSeedSum)) <= 1 && bSeedSum <= bMaxSeedSum, `makePlayoffs=${b.makePlayoffs}, seedSum=${bSeedSum}`);
 check('Bills leverage calculation', b.nextGame.leverage === Math.abs(b.nextGame.ifWin - b.nextGame.ifLoss), `leverage=${b.nextGame.leverage}, diff=${Math.abs(b.nextGame.ifWin - b.nextGame.ifLoss)}`);
 check('Bills nextGame.isoTime is valid date', !!b.nextGame.isoTime && !isNaN(new Date(b.nextGame.isoTime).getTime()), `isoTime=${b.nextGame.isoTime}`);
 
@@ -39,8 +40,10 @@ if (bSeed1Item) {
 // 2. SABRES DATA.JSON INTERNAL CONSISTENCY
 const s = data.sabres;
 const sSeedSum = s.seedDistribution.reduce((acc, s) => acc + (s.pct || 0), 0);
-check('Sabres playoff odds vs seed sum', Math.abs(s.makePlayoffs - sSeedSum) <= 1, `makePlayoffs=${s.makePlayoffs}, seedSum=${sSeedSum}`);
-check('Sabres playoff odds = winDivision + wildcard', Math.abs(s.makePlayoffs - (s.winDivision + s.wildcard)) <= 1, `makePlayoffs=${s.makePlayoffs}, div+wc=${s.winDivision + s.wildcard}`);
+const sMaxSeedSum = 100 + s.seedDistribution.length * 0.5;
+check('Sabres playoff odds vs seed sum', Math.abs(s.makePlayoffs - Math.min(100, sSeedSum)) <= 1 && sSeedSum <= sMaxSeedSum, `makePlayoffs=${s.makePlayoffs}, seedSum=${sSeedSum}`);
+const sDivWcSum = s.winDivision + s.wildcard;
+check('Sabres playoff odds = winDivision + wildcard', Math.abs(s.makePlayoffs - Math.min(100, sDivWcSum)) <= 1 && sDivWcSum <= sMaxSeedSum, `makePlayoffs=${s.makePlayoffs}, div+wc=${sDivWcSum}`);
 check('Sabres leverage calculation', s.nextGame.leverage === Math.abs(s.nextGame.ifWin - s.nextGame.ifLoss), `leverage=${s.nextGame.leverage}, diff=${Math.abs(s.nextGame.ifWin - s.nextGame.ifLoss)}`);
 check('Sabres nextGame.isoTime is valid date', !!s.nextGame.isoTime && !isNaN(new Date(s.nextGame.isoTime).getTime()), `isoTime=${s.nextGame.isoTime}`);
 

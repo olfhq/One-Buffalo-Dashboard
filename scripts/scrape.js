@@ -3842,7 +3842,7 @@ async function scrapePlayoffStatus() {
 
         if (pcts.length >= 7) {
           const seeds = pcts.slice(-8, -1);
-          const winDiv = seeds.slice(0, 4).reduce((a, b) => a + b, 0);
+          const winDiv = Math.min(100, Math.round(seeds.slice(0, 4).reduce((a, b) => a + b, 0)));
 
           if (!radarResults.some(r => r.team === foundTeam)) {
             radarResults.push({ team: foundTeam, pct: winDiv });
@@ -3983,8 +3983,8 @@ async function scrapePlayoffStatus() {
             }
 
             if (foundTeam === 'Sabres') {
-              sabresData.winDivision = (seeds[0] || 0) + (seeds[1] || 0) + (seeds[2] || 0);
-              sabresData.wildcard = (seeds[3] || 0) + (seeds[4] || 0);
+              sabresData.winDivision = Math.min(100, Math.round((seeds[0] || 0) + (seeds[1] || 0) + (seeds[2] || 0)));
+              sabresData.wildcard = Math.min(100, Math.round((seeds[3] || 0) + (seeds[4] || 0)));
               sabresData.makePlayoffs = totalPlayoffs;
 
               sabresData.seedDistribution = [
