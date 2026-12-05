@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T05:00:27.991Z",
+  "updatedAt": "2026-12-05T06:41:04.573Z",
   "source": "http://www.playoffstatus.com and ESPN API",
   "theme": "regular",
   "billsTheme": "regular",
@@ -820,8 +820,8 @@
         "homeName": "Arizona Cardinals",
         "homeRecord": "3-9, L4",
         "homeScore": "0",
-        "homeWinChance": 37,
-        "awayWinChance": 63,
+        "homeWinChance": 38,
+        "awayWinChance": 62,
         "verdict": "NFC MATCHUP",
         "impactClass": "neutral",
         "target": "Neutral Matchup",
@@ -862,7 +862,7 @@
         "venue": "Acrisure Stadium, Pittsburgh, PA",
         "roof": "Open-Air Stadium",
         "surface": "Natural Kentucky Bluegrass",
-        "weather": "60°F, 15mph Wind, 97% PoP",
+        "weather": "61°F, 13mph Wind, 97% PoP",
         "window": "SNF",
         "windowLabel": "Sunday Night Football",
         "windowBadge": "NBC / Peacock Marquee",
@@ -928,8 +928,8 @@
       "oppShortName": "Seattle",
       "gameTime": "Sun, Dec 6 • 8:00 PM ET",
       "isoTime": "2026-12-07T01:00:00Z",
-      "winChance": 46,
-      "matchupRecords": "Sabres (13-11-5, 31 pts, W2) vs. Seattle (13-11-2, 28 pts, W1)",
+      "winChance": 48,
+      "matchupRecords": "Sabres (13-11-5, 31 pts, W2) vs. Seattle (13-12-2, 28 pts, L1)",
       "broadcast": "MSG-B",
       "announcers": "Dan Dunleavy, Rob Ray",
       "venue": "Climate Pledge Arena, Seattle, WA",
@@ -947,39 +947,39 @@
         "summary": "Even Rest (Both on 2 Days Rest)"
       },
       "specialTeams": {
-        "sabres": "PP: 15.9% (30th) | PK: 73.3% (25th)",
-        "opp": "PP: 18.8% (26th) | PK: 68.8% (31st)",
-        "advantage": "Sabres Special Teams Edge (+1.7% Net Margin)"
+        "sabres": "PP: 16.9% (30th) | PK: 72.8% (26th)",
+        "opp": "PP: 18.1% (27th) | PK: 67.5% (31st)",
+        "advantage": "Sabres Special Teams Edge (+4.1% Net Margin)"
       },
       "efficiency": [
         {
           "metric": "Goals / Game",
-          "sabres": "3.11 (17th)",
-          "opp": "3.12 (16th)"
+          "sabres": "3.21 (13th)",
+          "opp": "3.15 (15th)"
         },
         {
           "metric": "Goals Against / Game",
-          "sabres": "3.25 (20th)",
-          "opp": "3.38 (25th)"
+          "sabres": "3.28 (21st)",
+          "opp": "3.52 (27th)"
         },
         {
           "metric": "Power Play %",
-          "sabres": "15.9% (30th)",
-          "opp": "18.8% (26th)"
+          "sabres": "16.9% (30th)",
+          "opp": "18.1% (27th)"
         },
         {
           "metric": "Penalty Kill %",
-          "sabres": "73.3% (25th)",
-          "opp": "68.8% (31st)"
+          "sabres": "72.8% (26th)",
+          "opp": "67.5% (31st)"
         },
         {
           "metric": "Shots / Game",
-          "sabres": "26.8 (20th)",
-          "opp": "24.8 (29th)"
+          "sabres": "26.6 (23rd)",
+          "opp": "24.5 (30th)"
         },
         {
           "metric": "Faceoff Win %",
-          "sabres": "46.8% (31st)",
+          "sabres": "46.9% (31st)",
           "opp": "51.1% (10th)"
         }
       ],
@@ -995,7 +995,7 @@
           "player": "Joey Daccord",
           "pos": "G",
           "status": "Probable",
-          "injury": "Expected Starter (3.43 GAA, .886 SV%)",
+          "injury": "Expected Starter (3.71 GAA, .876 SV%)",
           "team": "Seattle"
         },
         {
@@ -1020,13 +1020,6 @@
           "team": "Sabres"
         },
         {
-          "player": "Matt Grzelcyk",
-          "pos": "D",
-          "status": "Injured Reserve",
-          "injury": "Lower Body",
-          "team": "Sabres"
-        },
-        {
           "player": "Berkly Catton",
           "pos": "C",
           "status": "Injured Reserve",
@@ -1045,13 +1038,6 @@
           "pos": "G",
           "status": "Injured Reserve",
           "injury": "Upper Body",
-          "team": "Seattle"
-        },
-        {
-          "player": "Jared McCann",
-          "pos": "LW",
-          "status": "Injured Reserve",
-          "injury": "Lower Body",
           "team": "Seattle"
         }
       ]
@@ -3549,13 +3535,13 @@
         "statusState": "pre",
         "statusDetail": "Scheduled",
         "awayName": "Anaheim Ducks",
-        "awayRecord": "12-15-2, OT1",
+        "awayRecord": "13-15-2, W1",
         "awayScore": "",
         "homeName": "Ottawa Senators",
         "homeRecord": "18-9-3, L1",
         "homeScore": "",
-        "homeWinChance": 73,
-        "awayWinChance": 27,
+        "homeWinChance": 71,
+        "awayWinChance": 29,
         "verdict": "ATLANTIC WATCH",
         "impactClass": "warning",
         "target": "Root for Anaheim Ducks in Regulation",
@@ -3717,13 +3703,13 @@
         "statusState": "pre",
         "statusDetail": "Scheduled",
         "awayName": "Anaheim Ducks",
-        "awayRecord": "12-15-2, OT1",
+        "awayRecord": "13-15-2, W1",
         "awayScore": "",
         "homeName": "Montreal Canadiens",
         "homeRecord": "14-10-5, L1",
         "homeScore": "",
-        "homeWinChance": 65,
-        "awayWinChance": 35,
+        "homeWinChance": 64,
+        "awayWinChance": 36,
         "verdict": "ATLANTIC WATCH",
         "impactClass": "warning",
         "target": "Root for Anaheim Ducks in Regulation",
@@ -3864,10 +3850,10 @@
         "awayRecord": "13-13-0, L1",
         "awayScore": "",
         "homeName": "Seattle Kraken",
-        "homeRecord": "13-11-2, W1",
+        "homeRecord": "13-12-2, L1",
         "homeScore": "",
-        "homeWinChance": 57,
-        "awayWinChance": 43,
+        "homeWinChance": 55,
+        "awayWinChance": 45,
         "verdict": "WILD CARD WATCH",
         "impactClass": "neutral",
         "target": "Root for Seattle Kraken in Regulation",
