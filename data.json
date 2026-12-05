@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T06:41:04.573Z",
+  "updatedAt": "2026-12-05T11:00:31.382Z",
   "source": "http://www.playoffstatus.com and ESPN API",
   "theme": "regular",
   "billsTheme": "regular",
@@ -33,7 +33,7 @@
       "venue": "Gillette Stadium, Foxborough, MA",
       "roof": "Open-Air Stadium",
       "surface": "FieldTurf CORE",
-      "weather": "39°F, 5mph Wind, 0% PoP",
+      "weather": "39°F, 6mph Wind, 0% PoP",
       "window": "LATE",
       "windowLabel": "NFL on CBS",
       "windowBadge": "NFL on CBS",
@@ -619,7 +619,7 @@
         "venue": "Soldier Field, Chicago, IL",
         "roof": "Open-Air Stadium",
         "surface": "Natural Bermuda Grass",
-        "weather": "51°F, 8mph Wind, 99% PoP",
+        "weather": "50°F, 6mph Wind, 79% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -646,7 +646,7 @@
         "venue": "Huntington Bank Field, Cleveland, OH",
         "roof": "Open-Air Stadium",
         "surface": "Natural Kentucky Bluegrass",
-        "weather": "58°F, 11mph Wind, 16% PoP",
+        "weather": "60°F, 11mph Wind, 64% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -658,8 +658,8 @@
         "homeName": "Cleveland Browns",
         "homeRecord": "6-5, L1",
         "homeScore": "0",
-        "homeWinChance": 26,
-        "awayWinChance": 74,
+        "homeWinChance": 25,
+        "awayWinChance": 75,
         "verdict": "SEEDING WATCH",
         "impactClass": "good",
         "target": "Root for Cleveland Browns",
@@ -673,7 +673,7 @@
         "venue": "Nissan Stadium, Nashville, TN",
         "roof": "Open-Air Stadium",
         "surface": "Matrix Helix Turf",
-        "weather": "70°F, 14mph Wind, 95% PoP",
+        "weather": "69°F, 16mph Wind, 92% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -712,8 +712,8 @@
         "homeName": "New Orleans Saints",
         "homeRecord": "3-8, L3",
         "homeScore": "0",
-        "homeWinChance": 29,
-        "awayWinChance": 71,
+        "homeWinChance": 30,
+        "awayWinChance": 70,
         "verdict": "NFC MATCHUP",
         "impactClass": "neutral",
         "target": "Neutral Matchup",
@@ -727,7 +727,7 @@
         "venue": "MetLife Stadium, East Rutherford, NJ",
         "roof": "Open-Air Stadium",
         "surface": "FieldTurf CORE",
-        "weather": "44°F, 8mph Wind, 1% PoP",
+        "weather": "45°F, 7mph Wind, 3% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -754,7 +754,7 @@
         "venue": "Raymond James Stadium, Tampa, FL",
         "roof": "Open-Air Stadium",
         "surface": "Natural Bermuda Grass",
-        "weather": "80°F, 9mph Wind, 0% PoP",
+        "weather": "80°F, 7mph Wind, 2% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -781,7 +781,7 @@
         "venue": "Empower Field at Mile High, Denver, CO",
         "roof": "Open-Air Stadium",
         "surface": "Natural Kentucky Bluegrass",
-        "weather": "29°F, 8mph Wind, 62% PoP",
+        "weather": "29°F, 7mph Wind, 48% PoP",
         "window": "LATE",
         "windowLabel": "Sunday 4:25 PM ET National Window",
         "windowBadge": "America's Game of the Week",
@@ -862,7 +862,7 @@
         "venue": "Acrisure Stadium, Pittsburgh, PA",
         "roof": "Open-Air Stadium",
         "surface": "Natural Kentucky Bluegrass",
-        "weather": "61°F, 13mph Wind, 97% PoP",
+        "weather": "56°F, 13mph Wind, 95% PoP",
         "window": "SNF",
         "windowLabel": "Sunday Night Football",
         "windowBadge": "NBC / Peacock Marquee",
@@ -889,7 +889,7 @@
         "venue": "Lumen Field, Seattle, WA",
         "roof": "Open-Air Stadium",
         "surface": "FieldTurf Revolution",
-        "weather": "48°F, 9mph Wind, 22% PoP",
+        "weather": "48°F, 9mph Wind, 36% PoP",
         "window": "MNF",
         "windowLabel": "Monday Night Football",
         "windowBadge": "ESPN / ABC Prime Time",
@@ -901,8 +901,8 @@
         "homeName": "Seattle Seahawks",
         "homeRecord": "6-5, L1",
         "homeScore": "0",
-        "homeWinChance": 72,
-        "awayWinChance": 28,
+        "homeWinChance": 71,
+        "awayWinChance": 29,
         "verdict": "NFC MATCHUP",
         "impactClass": "neutral",
         "target": "Neutral Matchup",
@@ -912,9 +912,9 @@
   },
   "sabres": {
     "team": "Buffalo Sabres",
-    "makePlayoffs": 29,
-    "winDivision": 13,
-    "wildcard": 16,
+    "makePlayoffs": 34,
+    "winDivision": 16,
+    "wildcard": 18,
     "tragicNumber": "88 PTS",
     "projectedPoints": 88,
     "cutlinePoints": 93,
@@ -938,8 +938,8 @@
       "bufScore": "",
       "oppScore": "",
       "liveScore": null,
-      "ifWin": 35,
-      "ifLoss": 24,
+      "ifWin": 40,
+      "ifLoss": 29,
       "leverage": 11,
       "restAdvantage": {
         "sabresDays": 2,
@@ -1053,47 +1053,47 @@
       },
       {
         "team": "Panthers",
-        "pct": 78
+        "pct": 77
       },
       {
         "team": "Sabres",
-        "pct": 29
+        "pct": 34
       }
     ],
     "seedDistribution": [
       {
         "seed": "Div 1",
-        "pct": 1
+        "pct": 2
       },
       {
         "seed": "Div 2",
-        "pct": 4
+        "pct": 5
       },
       {
         "seed": "Div 3",
-        "pct": 8
+        "pct": 9
       },
       {
         "seed": "Wildcard 1",
-        "pct": 7
+        "pct": 8
       },
       {
         "seed": "Wildcard 2",
-        "pct": 9
+        "pct": 10
       }
     ],
     "opponents": [
       {
         "team": "Tampa Bay Lightning",
-        "pct": 6
+        "pct": 7
       },
       {
         "team": "Ottawa Senators",
-        "pct": 5
+        "pct": 6
       },
       {
-        "team": "Florida Panthers",
-        "pct": 5
+        "team": "Carolina Hurricanes",
+        "pct": 6
       }
     ],
     "seasonSchedule": [
