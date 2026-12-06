@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T06:27:54.623Z",
+  "updatedAt": "2026-12-06T11:00:33.170Z",
   "source": "http://www.playoffstatus.com and ESPN API",
   "theme": "regular",
   "billsTheme": "regular",
@@ -33,7 +33,7 @@
       "venue": "Gillette Stadium, Foxborough, MA",
       "roof": "Open-Air Stadium",
       "surface": "FieldTurf CORE",
-      "weather": "40°F, 6mph Wind, 0% PoP",
+      "weather": "39°F, 5mph Wind, 0% PoP",
       "window": "LATE",
       "windowLabel": "NFL on CBS",
       "windowBadge": "NFL on CBS",
@@ -619,7 +619,7 @@
         "venue": "Soldier Field, Chicago, IL",
         "roof": "Open-Air Stadium",
         "surface": "Natural Bermuda Grass",
-        "weather": "50°F, 7mph Wind, 98% PoP",
+        "weather": "51°F, 12mph Wind, 96% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -646,7 +646,7 @@
         "venue": "Huntington Bank Field, Cleveland, OH",
         "roof": "Open-Air Stadium",
         "surface": "Natural Kentucky Bluegrass",
-        "weather": "58°F, 8mph Wind, 55% PoP",
+        "weather": "58°F, 11mph Wind, 77% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -673,7 +673,7 @@
         "venue": "Nissan Stadium, Nashville, TN",
         "roof": "Open-Air Stadium",
         "surface": "Matrix Helix Turf",
-        "weather": "68°F, 8mph Wind, 94% PoP",
+        "weather": "69°F, 12mph Wind, 93% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -685,8 +685,8 @@
         "homeName": "Tennessee Titans",
         "homeRecord": "1-10, L5",
         "homeScore": "0",
-        "homeWinChance": 36,
-        "awayWinChance": 64,
+        "homeWinChance": 35,
+        "awayWinChance": 65,
         "verdict": "SEEDING WATCH",
         "impactClass": "good",
         "target": "Root for Washington Commanders",
@@ -712,8 +712,8 @@
         "homeName": "New Orleans Saints",
         "homeRecord": "3-8, L3",
         "homeScore": "0",
-        "homeWinChance": 30,
-        "awayWinChance": 70,
+        "homeWinChance": 29,
+        "awayWinChance": 71,
         "verdict": "NFC MATCHUP",
         "impactClass": "neutral",
         "target": "Neutral Matchup",
@@ -727,7 +727,7 @@
         "venue": "MetLife Stadium, East Rutherford, NJ",
         "roof": "Open-Air Stadium",
         "surface": "FieldTurf CORE",
-        "weather": "48°F, 8mph Wind, 1% PoP",
+        "weather": "47°F, 7mph Wind, 1% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -754,7 +754,7 @@
         "venue": "Raymond James Stadium, Tampa, FL",
         "roof": "Open-Air Stadium",
         "surface": "Natural Bermuda Grass",
-        "weather": "80°F, 7mph Wind, 0% PoP",
+        "weather": "80°F, 8mph Wind, 0% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -781,7 +781,7 @@
         "venue": "Empower Field at Mile High, Denver, CO",
         "roof": "Open-Air Stadium",
         "surface": "Natural Kentucky Bluegrass",
-        "weather": "32°F, 1mph Wind, 1% PoP",
+        "weather": "34°F, 4mph Wind, 0% PoP",
         "window": "LATE",
         "windowLabel": "Sunday 4:25 PM ET National Window",
         "windowBadge": "America's Game of the Week",
@@ -793,8 +793,8 @@
         "homeName": "Denver Broncos",
         "homeRecord": "8-3, L1",
         "homeScore": "0",
-        "homeWinChance": 91,
-        "awayWinChance": 9,
+        "homeWinChance": 92,
+        "awayWinChance": 8,
         "verdict": "AFC EAST WATCH",
         "impactClass": "bad",
         "target": "Root for Denver Broncos",
@@ -862,7 +862,7 @@
         "venue": "Acrisure Stadium, Pittsburgh, PA",
         "roof": "Open-Air Stadium",
         "surface": "Natural Kentucky Bluegrass",
-        "weather": "57°F, 11mph Wind, 90% PoP",
+        "weather": "55°F, 11mph Wind, 85% PoP",
         "window": "SNF",
         "windowLabel": "Sunday Night Football",
         "windowBadge": "NBC / Peacock Marquee",
@@ -874,8 +874,8 @@
         "homeName": "Pittsburgh Steelers",
         "homeRecord": "7-4, W1",
         "homeScore": "0",
-        "homeWinChance": 46,
-        "awayWinChance": 54,
+        "homeWinChance": 45,
+        "awayWinChance": 55,
         "verdict": "SEEDING WATCH",
         "impactClass": "good",
         "target": "Root for Houston Texans",
@@ -889,7 +889,7 @@
         "venue": "Lumen Field, Seattle, WA",
         "roof": "Open-Air Stadium",
         "surface": "FieldTurf Revolution",
-        "weather": "50°F, 11mph Wind, 30% PoP",
+        "weather": "46°F, 9mph Wind, 27% PoP",
         "window": "MNF",
         "windowLabel": "Monday Night Football",
         "windowBadge": "ESPN / ABC Prime Time",
@@ -912,9 +912,9 @@
   },
   "sabres": {
     "team": "Buffalo Sabres",
-    "makePlayoffs": 34,
+    "makePlayoffs": 33,
     "winDivision": 16,
-    "wildcard": 18,
+    "wildcard": 17,
     "tragicNumber": "88 PTS",
     "projectedPoints": 88,
     "cutlinePoints": 96,
@@ -938,8 +938,8 @@
       "bufScore": "",
       "oppScore": "",
       "liveScore": null,
-      "ifWin": 40,
-      "ifLoss": 29,
+      "ifWin": 39,
+      "ifLoss": 28,
       "leverage": 11,
       "restAdvantage": {
         "sabresDays": 2,
@@ -1020,13 +1020,6 @@
           "team": "Sabres"
         },
         {
-          "player": "Matt Grzelcyk",
-          "pos": "D",
-          "status": "Injured Reserve",
-          "injury": "Lower Body",
-          "team": "Sabres"
-        },
-        {
           "player": "Berkly Catton",
           "pos": "C",
           "status": "Injured Reserve",
@@ -1046,32 +1039,25 @@
           "status": "Injured Reserve",
           "injury": "Upper Body",
           "team": "Seattle"
-        },
-        {
-          "player": "Jared McCann",
-          "pos": "LW",
-          "status": "Injured Reserve",
-          "injury": "Lower Body",
-          "team": "Seattle"
         }
       ]
     },
     "divisionRadar": [
       {
-        "team": "Lightning",
-        "pct": 87
+        "team": "Senators",
+        "pct": 85
       },
       {
-        "team": "Senators",
-        "pct": 82
+        "team": "Lightning",
+        "pct": 80
       },
       {
         "team": "Panthers",
-        "pct": 77
+        "pct": 73
       },
       {
         "team": "Sabres",
-        "pct": 34
+        "pct": 33
       }
     ],
     "seedDistribution": [
@@ -1093,21 +1079,21 @@
       },
       {
         "seed": "Wildcard 2",
-        "pct": 10
+        "pct": 9
       }
     ],
     "opponents": [
-      {
-        "team": "Tampa Bay Lightning",
-        "pct": 7
-      },
       {
         "team": "Ottawa Senators",
         "pct": 6
       },
       {
-        "team": "Carolina Hurricanes",
+        "team": "Tampa Bay Lightning",
         "pct": 6
+      },
+      {
+        "team": "Carolina Hurricanes",
+        "pct": 5
       }
     ],
     "seasonSchedule": [
@@ -4594,35 +4580,6 @@
       }
     ],
     "leagueScoreboard": [
-      {
-        "id": "401931358",
-        "isoTime": "2026-12-04T23:30Z",
-        "dateFormatted": "Dec 4",
-        "timeFormatted": "6:30 PM ET",
-        "statusState": "post",
-        "statusDetail": "Final",
-        "awayTeam": "Calgary Roughnecks",
-        "awayShort": "Roughnecks",
-        "awayAbbrev": "CGY",
-        "awayRecord": "0-1",
-        "awayRank": 7,
-        "awayScore": "11",
-        "awayWinChance": 0,
-        "homeTeam": "Halifax Thunderbirds",
-        "homeShort": "Thunderbirds",
-        "homeAbbrev": "HFX",
-        "homeRecord": "2-0",
-        "homeRank": 1,
-        "homeScore": "12",
-        "homeWinChance": 100,
-        "broadcast": "ESPN+",
-        "venue": "Scotiabank Centre, Halifax, NS",
-        "isBanditsGame": false,
-        "verdict": "TOP-8 CLASH",
-        "impactClass": "neutral",
-        "target": "Watch #7 @ #1",
-        "why": "Head-to-head battle between Top-8 NLL playoff contenders."
-      },
       {
         "id": "401931359",
         "isoTime": "2026-12-06T01:00Z",
