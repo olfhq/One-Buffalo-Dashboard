@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T06:57:11.307Z",
+  "updatedAt": "2026-12-07T11:00:39.492Z",
   "source": "http://www.playoffstatus.com and ESPN API",
   "theme": "regular",
   "billsTheme": "regular",
@@ -33,7 +33,7 @@
       "venue": "Lambeau Field, Green Bay, WI",
       "roof": "Open-Air Stadium",
       "surface": "Natural Grass (SISGrass)",
-      "weather": "31°F, 7mph Wind, 1% PoP",
+      "weather": "31°F, 7mph Wind, 0% PoP",
       "window": "SNF",
       "windowLabel": "Sunday Night Football",
       "windowBadge": "Sunday Night Football",
@@ -889,7 +889,7 @@
         "venue": "Lumen Field, Seattle, WA",
         "roof": "Open-Air Stadium",
         "surface": "FieldTurf Revolution",
-        "weather": "48°F, 11mph Wind, 39% PoP",
+        "weather": "48°F, 11mph Wind, 29% PoP",
         "window": "MNF",
         "windowLabel": "Monday Night Football",
         "windowBadge": "ESPN / ABC Prime Time",
@@ -912,9 +912,9 @@
   },
   "sabres": {
     "team": "Buffalo Sabres",
-    "makePlayoffs": 33,
-    "winDivision": 16,
-    "wildcard": 17,
+    "makePlayoffs": 29,
+    "winDivision": 13,
+    "wildcard": 16,
     "tragicNumber": "85 PTS",
     "projectedPoints": 85,
     "cutlinePoints": 93,
@@ -938,8 +938,8 @@
       "bufScore": "",
       "oppScore": "",
       "liveScore": null,
-      "ifWin": 39,
-      "ifLoss": 28,
+      "ifWin": 35,
+      "ifLoss": 24,
       "leverage": 11,
       "restAdvantage": {
         "sabresDays": 4,
@@ -1027,13 +1027,6 @@
           "team": "Sabres"
         },
         {
-          "player": "Matt Grzelcyk",
-          "pos": "D",
-          "status": "Injured Reserve",
-          "injury": "Lower Body",
-          "team": "Sabres"
-        },
-        {
           "player": "Mattias Janmark",
           "pos": "C",
           "status": "Injured Reserve",
@@ -1073,37 +1066,37 @@
     "divisionRadar": [
       {
         "team": "Senators",
-        "pct": 85
+        "pct": 90
       },
       {
         "team": "Lightning",
-        "pct": 80
+        "pct": 81
       },
       {
         "team": "Panthers",
-        "pct": 73
+        "pct": 75
       },
       {
         "team": "Sabres",
-        "pct": 33
+        "pct": 29
       }
     ],
     "seedDistribution": [
       {
         "seed": "Div 1",
-        "pct": 2
+        "pct": 1
       },
       {
         "seed": "Div 2",
-        "pct": 5
+        "pct": 4
       },
       {
         "seed": "Div 3",
-        "pct": 9
+        "pct": 8
       },
       {
         "seed": "Wildcard 1",
-        "pct": 8
+        "pct": 7
       },
       {
         "seed": "Wildcard 2",
@@ -1113,11 +1106,11 @@
     "opponents": [
       {
         "team": "Ottawa Senators",
-        "pct": 6
+        "pct": 5
       },
       {
         "team": "Tampa Bay Lightning",
-        "pct": 6
+        "pct": 5
       },
       {
         "team": "Carolina Hurricanes",
@@ -4752,64 +4745,6 @@
       }
     ],
     "leagueScoreboard": [
-      {
-        "id": "401931359",
-        "isoTime": "2026-12-06T01:00Z",
-        "dateFormatted": "Dec 5",
-        "timeFormatted": "8:00 PM ET",
-        "statusState": "post",
-        "statusDetail": "Final",
-        "awayTeam": "Vancouver Warriors",
-        "awayShort": "Warriors",
-        "awayAbbrev": "VAN",
-        "awayRecord": "1-0",
-        "awayRank": 6,
-        "awayScore": "10",
-        "awayWinChance": 100,
-        "homeTeam": "Saskatchewan Rush",
-        "homeShort": "Rush",
-        "homeAbbrev": "SAS",
-        "homeRecord": "0-2",
-        "homeRank": 8,
-        "homeScore": "9",
-        "homeWinChance": 0,
-        "broadcast": "ESPN+",
-        "venue": "SaskTel Centre, Saskatoon, SK",
-        "isBanditsGame": false,
-        "verdict": "TOP-8 CLASH",
-        "impactClass": "neutral",
-        "target": "Watch #6 @ #8",
-        "why": "Head-to-head battle between Top-8 NLL playoff contenders."
-      },
-      {
-        "id": "401931360",
-        "isoTime": "2026-12-06T03:00Z",
-        "dateFormatted": "Dec 5",
-        "timeFormatted": "10:00 PM ET",
-        "statusState": "post",
-        "statusDetail": "Final",
-        "awayTeam": "Colorado Mammoth",
-        "awayShort": "Mammoth",
-        "awayAbbrev": "COL",
-        "awayRecord": "0-1",
-        "awayRank": 12,
-        "awayScore": "8",
-        "awayWinChance": 0,
-        "homeTeam": "Las Vegas Desert Dogs",
-        "homeShort": "Desert Dogs",
-        "homeAbbrev": "LV",
-        "homeRecord": "1-0",
-        "homeRank": 2,
-        "homeScore": "16",
-        "homeWinChance": 100,
-        "broadcast": "ESPN+",
-        "venue": "Lee's Family Forum, Henderson, NV",
-        "isBanditsGame": false,
-        "verdict": "NLL SLATE",
-        "impactClass": "neutral",
-        "target": "League Watch",
-        "why": "12-team unified NLL standings matchup."
-      },
       {
         "id": "401931361",
         "isoTime": "2026-12-19T00:30Z",
