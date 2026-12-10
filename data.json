@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T05:00:36.359Z",
+  "updatedAt": "2026-12-10T11:00:30.485Z",
   "source": "http://www.playoffstatus.com and ESPN API",
   "theme": "regular",
   "billsTheme": "regular",
@@ -33,7 +33,7 @@
       "venue": "Lambeau Field, Green Bay, WI",
       "roof": "Open-Air Stadium",
       "surface": "Natural Grass (SISGrass)",
-      "weather": "29°F, 7mph Wind, 2% PoP",
+      "weather": "29°F, 6mph Wind, 2% PoP",
       "window": "SNF",
       "windowLabel": "Sunday Night Football",
       "windowBadge": "Sunday Night Football",
@@ -916,7 +916,7 @@
         "venue": "Gillette Stadium, Foxborough, MA",
         "roof": "Open-Air Stadium",
         "surface": "FieldTurf CORE",
-        "weather": "39°F, 5mph Wind, 2% PoP",
+        "weather": "36°F, 5mph Wind, 1% PoP",
         "window": "TNF",
         "windowLabel": "Thursday Night Football",
         "windowBadge": "Prime Video Exclusive",
@@ -943,7 +943,7 @@
         "venue": "Paycor Stadium, Cincinnati, OH",
         "roof": "Open-Air Stadium",
         "surface": "FieldTurf CORE",
-        "weather": "46°F, 7mph Wind, 76% PoP",
+        "weather": "47°F, 4mph Wind, 65% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -970,7 +970,7 @@
         "venue": "Huntington Bank Field, Cleveland, OH",
         "roof": "Open-Air Stadium",
         "surface": "Natural Kentucky Bluegrass",
-        "weather": "47°F, 12mph Wind, 56% PoP",
+        "weather": "46°F, 13mph Wind, 49% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -1024,7 +1024,7 @@
         "venue": "Hard Rock Stadium, Miami Gardens, FL",
         "roof": "Open-Air Stadium",
         "surface": "Natural Bermuda Grass",
-        "weather": "81°F, 20mph Wind, 6% PoP",
+        "weather": "81°F, 19mph Wind, 5% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -1063,8 +1063,8 @@
         "homeName": "New York Jets",
         "homeRecord": "4-8, W2",
         "homeScore": "0",
-        "homeWinChance": 42,
-        "awayWinChance": 58,
+        "homeWinChance": 41,
+        "awayWinChance": 59,
         "verdict": "AFC EAST WATCH",
         "impactClass": "bad",
         "target": "Root for Denver Broncos",
@@ -1078,7 +1078,7 @@
         "venue": "Lincoln Financial Field, Philadelphia, PA",
         "roof": "Open-Air Stadium",
         "surface": "Natural Grass (Desso)",
-        "weather": "54°F, 10mph Wind, 0% PoP",
+        "weather": "54°F, 9mph Wind, 0% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -1105,7 +1105,7 @@
         "venue": "Northwest Stadium, Landover, MD",
         "roof": "Open-Air Stadium",
         "surface": "Natural Bermuda Grass",
-        "weather": "56°F, 10mph Wind, 0% PoP",
+        "weather": "54°F, 10mph Wind, 0% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -1132,7 +1132,7 @@
         "venue": "Bank of America Stadium, Charlotte, NC",
         "roof": "Open-Air Stadium",
         "surface": "FieldTurf",
-        "weather": "55°F, 5mph Wind, 2% PoP",
+        "weather": "57°F, 5mph Wind, 3% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -1198,8 +1198,8 @@
         "homeName": "Las Vegas Raiders",
         "homeRecord": "5-7, W1",
         "homeScore": "0",
-        "homeWinChance": 59,
-        "awayWinChance": 41,
+        "homeWinChance": 58,
+        "awayWinChance": 42,
         "verdict": "SEEDING WATCH",
         "impactClass": "good",
         "target": "Root for Los Angeles Chargers",
@@ -1213,7 +1213,7 @@
         "venue": "Levi's Stadium, Santa Clara, CA",
         "roof": "Open-Air Stadium",
         "surface": "Natural Bermuda Grass",
-        "weather": "56°F, 4mph Wind, 0% PoP",
+        "weather": "56°F, 2mph Wind, 0% PoP",
         "window": "LATE",
         "windowLabel": "Sunday 4:25 PM ET National Window",
         "windowBadge": "America's Game of the Week",
@@ -1225,8 +1225,8 @@
         "homeName": "San Francisco 49ers",
         "homeRecord": "11-1, W5",
         "homeScore": "0",
-        "homeWinChance": 70,
-        "awayWinChance": 30,
+        "homeWinChance": 69,
+        "awayWinChance": 31,
         "verdict": "NFC MATCHUP",
         "impactClass": "neutral",
         "target": "Neutral Matchup",
@@ -1240,7 +1240,7 @@
         "venue": "Lumen Field, Seattle, WA",
         "roof": "Open-Air Stadium",
         "surface": "FieldTurf Revolution",
-        "weather": "43°F, 10mph Wind, 41% PoP",
+        "weather": "44°F, 10mph Wind, 64% PoP",
         "window": "LATE",
         "windowLabel": "Sunday 4:25 PM ET National Window",
         "windowBadge": "America's Game of the Week",
@@ -1267,7 +1267,7 @@
         "venue": "EverBank Stadium, Jacksonville, FL",
         "roof": "Open-Air Stadium",
         "surface": "Natural Bermuda Grass",
-        "weather": "67°F, 10mph Wind, 40% PoP",
+        "weather": "63°F, 8mph Wind, 44% PoP",
         "window": "MNF",
         "windowLabel": "Monday Night Football",
         "windowBadge": "ESPN / ABC Prime Time",
@@ -1357,7 +1357,7 @@
         },
         {
           "metric": "Faceoff Win %",
-          "sabres": "47.0% (29th)",
+          "sabres": "47.0% (30th)",
           "opp": "49.2% (16th)"
         }
       ],
@@ -1405,6 +1405,13 @@
           "team": "Sabres"
         },
         {
+          "player": "Matt Grzelcyk",
+          "pos": "D",
+          "status": "Injured Reserve",
+          "injury": "Lower Body",
+          "team": "Sabres"
+        },
+        {
           "player": "Mattias Janmark",
           "pos": "C",
           "status": "Injured Reserve",
@@ -1444,11 +1451,11 @@
     "divisionRadar": [
       {
         "team": "Senators",
-        "pct": 92
+        "pct": 93
       },
       {
         "team": "Lightning",
-        "pct": 81
+        "pct": 82
       },
       {
         "team": "Panthers",
@@ -1487,12 +1494,12 @@
         "pct": 6
       },
       {
-        "team": "Tampa Bay Lightning",
+        "team": "Carolina Hurricanes",
         "pct": 5
       },
       {
-        "team": "Carolina Hurricanes",
-        "pct": 5
+        "team": "Tampa Bay Lightning",
+        "pct": 4
       }
     ],
     "seasonSchedule": [
@@ -4198,13 +4205,13 @@
         "statusState": "pre",
         "statusDetail": "Scheduled",
         "awayName": "Los Angeles Kings",
-        "awayRecord": "12-13-2, W1",
+        "awayRecord": "13-13-2, W2",
         "awayScore": "",
         "homeName": "Detroit Red Wings",
         "homeRecord": "10-17-3, L5",
         "homeScore": "",
-        "homeWinChance": 44,
-        "awayWinChance": 56,
+        "homeWinChance": 42,
+        "awayWinChance": 58,
         "verdict": "ATLANTIC WATCH",
         "impactClass": "warning",
         "target": "Root for Los Angeles Kings in Regulation",
