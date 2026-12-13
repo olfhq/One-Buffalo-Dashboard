@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T07:46:53.833Z",
+  "updatedAt": "2026-12-13T11:00:36.343Z",
   "source": "http://www.playoffstatus.com and ESPN API",
   "theme": "gameday",
   "billsTheme": "regular",
@@ -33,7 +33,7 @@
       "venue": "Lambeau Field, Green Bay, WI",
       "roof": "Open-Air Stadium",
       "surface": "Natural Grass (SISGrass)",
-      "weather": "26°F, 5mph Wind, 0% PoP",
+      "weather": "28°F, 6mph Wind, 0% PoP",
       "window": "SNF",
       "windowLabel": "Sunday Night Football",
       "windowBadge": "Sunday Night Football",
@@ -832,8 +832,8 @@
         "bufScore": null,
         "oppScore": null,
         "result": null,
-        "broadcast": "CBS",
-        "primeTime": null,
+        "broadcast": "NBC",
+        "primeTime": "SNF",
         "uniforms": {
           "status": "confirmed",
           "buf": {
@@ -887,7 +887,7 @@
         "venue": "Paycor Stadium, Cincinnati, OH",
         "roof": "Open-Air Stadium",
         "surface": "FieldTurf CORE",
-        "weather": "49°F, 8mph Wind, 35% PoP",
+        "weather": "51°F, 5mph Wind, 58% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -914,7 +914,7 @@
         "venue": "Huntington Bank Field, Cleveland, OH",
         "roof": "Open-Air Stadium",
         "surface": "Natural Kentucky Bluegrass",
-        "weather": "48°F, 11mph Wind, 31% PoP",
+        "weather": "49°F, 9mph Wind, 35% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -926,8 +926,8 @@
         "homeName": "Cleveland Browns",
         "homeRecord": "7-5, W1",
         "homeScore": "0",
-        "homeWinChance": 60,
-        "awayWinChance": 40,
+        "homeWinChance": 61,
+        "awayWinChance": 39,
         "verdict": "SEEDING WATCH",
         "impactClass": "good",
         "target": "Root for Atlanta Falcons",
@@ -968,7 +968,7 @@
         "venue": "Hard Rock Stadium, Miami Gardens, FL",
         "roof": "Open-Air Stadium",
         "surface": "Natural Bermuda Grass",
-        "weather": "81°F, 17mph Wind, 5% PoP",
+        "weather": "81°F, 16mph Wind, 5% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -995,7 +995,7 @@
         "venue": "MetLife Stadium, East Rutherford, NJ",
         "roof": "Open-Air Stadium",
         "surface": "FieldTurf CORE",
-        "weather": "52°F, 10mph Wind, 1% PoP",
+        "weather": "52°F, 9mph Wind, 1% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -1049,7 +1049,7 @@
         "venue": "Northwest Stadium, Landover, MD",
         "roof": "Open-Air Stadium",
         "surface": "Natural Bermuda Grass",
-        "weather": "54°F, 11mph Wind, 1% PoP",
+        "weather": "55°F, 10mph Wind, 1% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -1076,7 +1076,7 @@
         "venue": "Bank of America Stadium, Charlotte, NC",
         "roof": "Open-Air Stadium",
         "surface": "FieldTurf",
-        "weather": "54°F, 3mph Wind, 12% PoP",
+        "weather": "53°F, 5mph Wind, 16% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -1103,7 +1103,7 @@
         "venue": "M&T Bank Stadium, Baltimore, MD",
         "roof": "Open-Air Stadium",
         "surface": "Natural Bermuda Grass",
-        "weather": "54°F, 10mph Wind, 2% PoP",
+        "weather": "54°F, 9mph Wind, 2% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -1157,7 +1157,7 @@
         "venue": "Levi's Stadium, Santa Clara, CA",
         "roof": "Open-Air Stadium",
         "surface": "Natural Bermuda Grass",
-        "weather": "59°F, 8mph Wind, 0% PoP",
+        "weather": "58°F, 9mph Wind, 0% PoP",
         "window": "LATE",
         "windowLabel": "Sunday 4:25 PM ET National Window",
         "windowBadge": "America's Game of the Week",
@@ -1184,7 +1184,7 @@
         "venue": "Lumen Field, Seattle, WA",
         "roof": "Open-Air Stadium",
         "surface": "FieldTurf Revolution",
-        "weather": "47°F, 5mph Wind, 65% PoP",
+        "weather": "48°F, 8mph Wind, 66% PoP",
         "window": "LATE",
         "windowLabel": "Sunday 4:25 PM ET National Window",
         "windowBadge": "America's Game of the Week",
@@ -1211,7 +1211,7 @@
         "venue": "EverBank Stadium, Jacksonville, FL",
         "roof": "Open-Air Stadium",
         "surface": "Natural Bermuda Grass",
-        "weather": "65°F, 5mph Wind, 97% PoP",
+        "weather": "62°F, 3mph Wind, 84% PoP",
         "window": "MNF",
         "windowLabel": "Monday Night Football",
         "windowBadge": "ESPN / ABC Prime Time",
@@ -1234,9 +1234,9 @@
   },
   "sabres": {
     "team": "Buffalo Sabres",
-    "makePlayoffs": 23,
-    "winDivision": 9,
-    "wildcard": 14,
+    "makePlayoffs": 27,
+    "winDivision": 11,
+    "wildcard": 16,
     "tragicNumber": "85 PTS",
     "projectedPoints": 85,
     "cutlinePoints": 98,
@@ -1260,8 +1260,8 @@
       "bufScore": "",
       "oppScore": "",
       "liveScore": null,
-      "ifWin": 29,
-      "ifLoss": 18,
+      "ifWin": 33,
+      "ifLoss": 22,
       "leverage": 11,
       "restAdvantage": {
         "sabresDays": 2,
@@ -1360,19 +1360,19 @@
     "divisionRadar": [
       {
         "team": "Senators",
-        "pct": 96
+        "pct": 94
       },
       {
         "team": "Panthers",
-        "pct": 84
+        "pct": 85
       },
       {
         "team": "Lightning",
-        "pct": 77
+        "pct": 69
       },
       {
         "team": "Sabres",
-        "pct": 23
+        "pct": 27
       }
     ],
     "seedDistribution": [
@@ -1382,33 +1382,33 @@
       },
       {
         "seed": "Div 2",
-        "pct": 2
+        "pct": 3
       },
       {
         "seed": "Div 3",
-        "pct": 6
+        "pct": 7
       },
       {
         "seed": "Wildcard 1",
-        "pct": 6
+        "pct": 7
       },
       {
         "seed": "Wildcard 2",
-        "pct": 8
+        "pct": 9
       }
     ],
     "opponents": [
       {
         "team": "Ottawa Senators",
+        "pct": 6
+      },
+      {
+        "team": "Florida Panthers",
         "pct": 5
       },
       {
         "team": "Carolina Hurricanes",
         "pct": 5
-      },
-      {
-        "team": "Florida Panthers",
-        "pct": 4
       }
     ],
     "seasonSchedule": [
