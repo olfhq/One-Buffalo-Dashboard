@@ -149,8 +149,9 @@ pages.forEach(page => {
       issues.push(`${page} is missing [role="tablist"] navigation`);
     }
     const tabs = $('.tab-bar [role="tab"]');
-    if (tabs.length !== 4) {
-      issues.push(`${page} should have 4 [role="tab"] buttons, found ${tabs.length}`);
+    const expectedTabs = page === 'bills.html' ? 5 : 4;
+    if (tabs.length !== expectedTabs) {
+      issues.push(`${page} should have ${expectedTabs} [role="tab"] buttons, found ${tabs.length}`);
     }
     const activeTab = $('.tab-bar [role="tab"][aria-selected="true"]');
     if (activeTab.attr('tabindex') !== '0') {

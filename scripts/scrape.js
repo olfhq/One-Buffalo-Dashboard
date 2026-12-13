@@ -4081,6 +4081,13 @@ async function scrapePlayoffStatus() {
     }
   }
 
+  try {
+    const { updateBillsUniforms } = require('./bills-uniforms-updater');
+    await updateBillsUniforms(billsData);
+  } catch (err) {
+    console.warn('Warning: Bills uniform update skipped:', err.message);
+  }
+
   const finalPayload = {
     updatedAt: new Date().toISOString(),
     source: 'http://www.playoffstatus.com and ESPN API',
@@ -4120,6 +4127,7 @@ function buildTrimmedFallbackForFile(fileName, fullPayload) {
       delete nextGame.efficiency;
       delete nextGame.injuries;
       delete nextGame.scoringEdge;
+      delete nextGame.uniforms;
       return { ...rest, nextGame };
     };
     return {

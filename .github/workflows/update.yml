@@ -136,7 +136,7 @@ jobs:
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add data.json index.html bills.html sabres.html bandits.html
+          git add data.json bills-uniforms.json index.html bills.html sabres.html bandits.html
           if ! git diff --staged --quiet; then
             git commit -m "Auto-update Buffalo playoff probabilities"
             git pull --rebase --autostash origin v4

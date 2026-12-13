@@ -637,7 +637,7 @@
     }
 
     // WAI-ARIA Accessible Tab Switching & URL Hash Deep-Linking
-    const VALID_TAB_IDS = ['intel', 'rooting', 'radar', 'schedule'];
+    const VALID_TAB_IDS = ['intel', 'rooting', 'radar', 'schedule', 'uniforms'];
 
     function switchTab(tabId, focusTab = false) {
       if (!VALID_TAB_IDS.includes(tabId)) return;
@@ -658,6 +658,9 @@
         document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
         const targetTab = document.getElementById(`tab-${tabId}`);
         if (targetTab) targetTab.classList.add('active');
+        if (tabId === 'uniforms' && typeof window !== 'undefined' && window.BillsUniforms && typeof window.BillsUniforms.ensureLoaded === 'function') {
+          window.BillsUniforms.ensureLoaded();
+        }
 
         try {
           if (typeof window !== 'undefined' && window.history && window.history.replaceState) {

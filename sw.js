@@ -1,5 +1,5 @@
 // Service Worker for One Buffalo Tracker
-const CACHE_NAME = 'one-buffalo-v16';
+const CACHE_NAME = 'one-buffalo-v17';
 
 const PRECACHE_ASSETS = [
   './',
@@ -9,6 +9,8 @@ const PRECACHE_ASSETS = [
   './bandits.html',
   './assets/shared.css',
   './assets/shared.js',
+  './assets/uniform-svg.js',
+  './assets/bills-uniforms.js',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
@@ -51,21 +53,25 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 3. data.json: Network-first strategy with single normalized cache entry (prevents ?v= cache bloat)
-  if (url.pathname.endsWith('/data.json') || url.pathname.endsWith('data.json')) {
+  // 3. data.json & bills-uniforms.json: Network-first strategy with single normalized cache entry (prevents ?v= cache bloat)
+  if (
+    url.pathname.endsWith('/data.json') || url.pathname.endsWith('data.json') ||
+    url.pathname.endsWith('/bills-uniforms.json') || url.pathname.endsWith('bills-uniforms.json')
+  ) {
+    const cacheKey = url.pathname.endsWith('bills-uniforms.json') ? './bills-uniforms.json' : './data.json';
     event.respondWith(
       fetch(event.request)
         .then((networkResponse) => {
           if (networkResponse && networkResponse.status === 200) {
             const clone = networkResponse.clone();
             caches.open(CACHE_NAME).then((cache) => {
-              cache.put('./data.json', clone);
+              cache.put(cacheKey, clone);
             });
           }
           return networkResponse;
         })
         .catch(() => {
-          return caches.match('./data.json')
+          return caches.match(cacheKey)
             .then((cached) => cached || caches.match(event.request, { ignoreSearch: true }));
         })
     );

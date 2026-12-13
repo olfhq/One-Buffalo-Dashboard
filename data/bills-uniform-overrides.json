@@ -1,0 +1,22 @@
+{
+  "_comment": "Optional manual overrides for weekly uniform matchups keyed by 'YYYY-W<week>' or 'YYYY-PO<round>'. Overrides win over scraped sources.",
+  "overrides": {
+    "2026-W14": {
+      "status": "confirmed",
+      "buf": {
+        "h": "white",
+        "j": "white",
+        "p": "white",
+        "label": "All White",
+        "tags": ["monochrome"]
+      },
+      "oppUni": {
+        "h": "brown",
+        "j": "navy",
+        "p": "tan",
+        "label": "1923 Throwback",
+        "tags": ["throwback", "alternate"]
+      }
+    }
+  }
+}

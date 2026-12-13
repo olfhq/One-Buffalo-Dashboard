@@ -99,6 +99,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./assets/shared.css">
   <script src="./assets/shared.js"></script>
+  <script src="./assets/uniform-svg.js"></script>
+  <script src="./assets/bills-uniforms.js"></script>
   <style>
     header {
       text-align: center;
@@ -194,9 +196,11 @@
     .tab-bar {
       display: flex;
       justify-content: center;
-      gap: 0.4rem;
+      flex-wrap: wrap;
+      gap: 0.35rem;
       margin: 1.25rem auto 1.5rem auto;
-      max-width: 580px;
+      width: fit-content;
+      max-width: min(760px, 100%);
       background: var(--card-inner);
       padding: 0.3rem;
       border-radius: 10px;
@@ -1536,10 +1540,14 @@
       .tab-bar {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
+        width: 100%;
         gap: 0.35rem;
         padding: 0.35rem;
         margin: 1rem auto 1.25rem auto;
         overflow-x: visible;
+      }
+      .tab-bar .tab-btn:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
       }
       .tab-btn {
         flex: none;
@@ -1560,6 +1568,460 @@
       }
       .schedule-opp-line {
         font-size: 0.84rem;
+      }
+    }
+    /* === BILLS UNIFORM TRACKER (V1) === */
+    :root {
+      --uni-good: #34d399;
+      --uni-bad: #f87171;
+      --uni-streak: #38bdf8;
+      --uni-warn: #fbbf24;
+    }
+    html[data-theme="cold-front"],
+    html[data-theme="snow-game"] {
+      --uni-good: #047857;
+      --uni-bad: #b91c1c;
+      --uni-streak: #0369a1;
+      --uni-warn: #b45309;
+    }
+    .uni-intel-card {
+      background: var(--card-inner);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 0.9rem 1.05rem;
+      margin-bottom: 1.25rem;
+    }
+    .uni-intel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.7rem;
+    }
+    .uni-intel-title {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+    .uni-status-badge {
+      font-size: 0.64rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .uni-badge-confirmed {
+      background: rgba(52, 211, 153, 0.15);
+      color: var(--uni-good);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+    }
+    .uni-badge-expected {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--uni-streak);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .uni-badge-tbd {
+      background: rgba(148, 163, 184, 0.14);
+      color: var(--text-muted);
+      border: 1px dashed rgba(148, 163, 184, 0.4);
+    }
+    .uni-intel-body {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.35rem 0;
+    }
+    .uni-intel-team {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex: 1;
+      min-width: 0;
+    }
+    .uni-intel-team-opp {
+      justify-content: flex-end;
+    }
+    .uni-intel-team-meta {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .uni-intel-team-name {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+    .uni-intel-combo-name {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .uni-intel-vs {
+      font-size: 0.7rem;
+      font-weight: 900;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      opacity: 0.75;
+    }
+    .uni-intel-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 0.65rem;
+      padding-top: 0.6rem;
+      border-top: 1px solid var(--card-border);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+    }
+    .uni-intel-rec strong {
+      color: var(--text-main);
+    }
+    .uni-intel-link {
+      background: none;
+      border: none;
+      color: var(--accent-blue);
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 0.15rem 0.25rem;
+      white-space: nowrap;
+    }
+    .uni-intel-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Schedule 3-dot swatches */
+    .uni-swatch-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin-left: 0.35rem;
+      vertical-align: middle;
+    }
+    .uni-swatch-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 2px 5px;
+      border-radius: 999px;
+      background: var(--card-inner);
+      border: 1px solid var(--card-border);
+    }
+    .uni-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .uni-dot-tbd {
+      background: transparent;
+      border: 1px dashed rgba(148, 163, 184, 0.55);
+    }
+    .uni-swatch-sep {
+      font-size: 0.62rem;
+      color: var(--text-muted);
+      opacity: 0.7;
+    }
+
+    /* Uniforms Tab Controls & Layout */
+    .uni-controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+    .uni-pill-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+      background: var(--card-inner);
+      padding: 0.25rem;
+      border-radius: 10px;
+      border: 1px solid var(--card-border);
+    }
+    .uni-pill-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.35rem 0.65rem;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .uni-pill-btn:hover {
+      color: var(--text-main);
+    }
+    .uni-pill-btn.active {
+      background: var(--accent-blue);
+      color: #ffffff;
+    }
+    .uni-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.7rem;
+      margin-bottom: 1.25rem;
+    }
+    .uni-kpi-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      padding: 0.85rem 0.9rem;
+    }
+    .uni-kpi-val {
+      font-size: 1.45rem;
+      line-height: 1.15;
+    }
+    .uni-kpi-sub {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .uni-kpi-meta {
+      font-size: 0.66rem;
+      color: var(--text-muted);
+    }
+    .uni-mode-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      margin-bottom: 0.75rem;
+    }
+    .uni-opp-select-wrap {
+      display: none;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+    .uni-opp-select {
+      background: var(--card-inner);
+      color: var(--text-main);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 0.35rem 0.6rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    .uni-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    .uni-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+    }
+    .uni-table th {
+      text-align: left;
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text-muted);
+      padding: 0.55rem 0.5rem;
+      border-bottom: 1px solid var(--card-border);
+      white-space: nowrap;
+    }
+    .uni-table td {
+      padding: 0.65rem 0.5rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      vertical-align: middle;
+    }
+    .uni-row {
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .uni-row:hover,
+    .uni-row-expanded {
+      background: rgba(59, 130, 246, 0.08);
+    }
+    .uni-cell-kit {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+    .uni-cell-name {
+      font-weight: 800;
+      color: var(--text-main);
+      font-size: 0.82rem;
+    }
+    .uni-cell-sub {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+    .uni-num-strong {
+      font-weight: 800;
+      color: var(--text-main);
+      white-space: nowrap;
+    }
+    .uni-num {
+      color: var(--text-main);
+      white-space: nowrap;
+    }
+    .uni-last-col {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .uni-expand-row td {
+      background: var(--card-inner);
+      padding: 0.75rem 0.9rem;
+    }
+    .uni-log-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .uni-log-hdr {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 0.2rem;
+    }
+    .uni-log-row {
+      display: grid;
+      grid-template-columns: 78px 1fr auto 88px;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.74rem;
+      padding: 0.3rem 0.4rem;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .uni-log-when {
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .uni-log-opp {
+      color: var(--text-main);
+      font-weight: 600;
+    }
+    .uni-log-swatches {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .uni-log-vs {
+      font-size: 0.62rem;
+      color: var(--text-muted);
+    }
+    .uni-log-res {
+      text-align: right;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+    }
+    .uni-wardrobe-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+    }
+    .uni-wardrobe-item {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      background: var(--card-inner);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 0.75rem;
+    }
+    .uni-wardrobe-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .uni-wardrobe-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      margin-bottom: 0.3rem;
+    }
+    .uni-wardrobe-name {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .uni-wardrobe-count {
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--accent-blue);
+      white-space: nowrap;
+    }
+    .uni-pip-row {
+      display: flex;
+      gap: 0.35rem;
+      margin-bottom: 0.3rem;
+    }
+    .uni-pip {
+      height: 6px;
+      flex: 1;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.22);
+    }
+    .uni-pip-win {
+      background: var(--uni-good);
+    }
+    .uni-pip-loss {
+      background: var(--uni-bad);
+    }
+    .uni-pip-sched {
+      background: var(--uni-streak);
+    }
+    .uni-wardrobe-sched {
+      font-size: 0.66rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+    .uni-empty-note {
+      grid-column: 1 / -1;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      padding: 1rem;
+    }
+    @media (max-width: 720px) {
+      .uni-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .uni-wardrobe-grid {
+        grid-template-columns: 1fr;
+      }
+      .uni-intel-body {
+        gap: 0.4rem;
+      }
+      .uni-intel-combo-name {
+        font-size: 0.78rem;
+      }
+      .uni-log-row {
+        grid-template-columns: 68px 1fr auto;
+      }
+      .uni-log-swatches {
+        display: none;
       }
     }
   </style>
@@ -1587,6 +2049,7 @@
     <button class="tab-btn" id="tab-btn-rooting" role="tab" aria-selected="false" tabindex="-1" aria-controls="tab-rooting" onclick="switchTab('rooting')" data-umami-event="tab-rooting-bills">Weekly Slate & TV Guide</button>
     <button class="tab-btn" id="tab-btn-radar" role="tab" aria-selected="false" tabindex="-1" aria-controls="tab-radar" onclick="switchTab('radar')" data-umami-event="tab-radar-bills">Postseason Radar</button>
     <button class="tab-btn" id="tab-btn-schedule" role="tab" aria-selected="false" tabindex="-1" aria-controls="tab-schedule" onclick="switchTab('schedule')" data-umami-event="tab-schedule-bills">Full Schedule</button>
+    <button class="tab-btn" id="tab-btn-uniforms" role="tab" aria-selected="false" tabindex="-1" aria-controls="tab-uniforms" onclick="switchTab('uniforms'); if (window.BillsUniforms) BillsUniforms.ensureLoaded();" data-umami-event="tab-uniforms-bills">Uniforms</button>
   </nav>
 
   <main class="container">
@@ -1627,6 +2090,8 @@
             </div>
           </div>
         </div>
+
+        <div id="bills-intel-uniforms-wrap" style="display: none;"></div>
 
         <div>
           <div class="section-subtitle">Game Context & Edge Indicators</div>
@@ -1777,6 +2242,83 @@
         </div>
         <div id="bills-schedule-list" class="schedule-list" role="feed" aria-label="Bills Season Schedule">
           <!-- Populated dynamically by renderBillsSeasonSchedule -->
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: UNIFORM TRACKER -->
+    <section id="tab-uniforms" class="tab-content" role="tabpanel" aria-labelledby="tab-btn-uniforms">
+      <div class="card">
+        <div class="section-subtitle">
+          <span>Buffalo Bills Uniform Tracker</span>
+          <span style="font-size: 0.72rem; color: var(--accent-blue);" id="bills-uniforms-sample-count">Loading archive...</span>
+        </div>
+
+        <div class="uni-controls-bar">
+          <div class="uni-pill-group" role="group" aria-label="Timeframe Filter">
+            <button type="button" class="uni-pill-btn" data-uni-tf="2026" onclick="BillsUniforms.setTimeframe('2026')">2026</button>
+            <button type="button" class="uni-pill-btn active" data-uni-tf="allen" onclick="BillsUniforms.setTimeframe('allen')">Allen Era (2018+)</button>
+            <button type="button" class="uni-pill-btn" data-uni-tf="modern" onclick="BillsUniforms.setTimeframe('modern')">Modern (2011+)</button>
+            <button type="button" class="uni-pill-btn" data-uni-tf="all" onclick="BillsUniforms.setTimeframe('all')">All-Time (1960+)</button>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:0.45rem;align-items:center;">
+            <div class="uni-pill-group" role="group" aria-label="Game Type Filter">
+              <button type="button" class="uni-pill-btn active" data-uni-gt="all" onclick="BillsUniforms.setGameType('all')">All</button>
+              <button type="button" class="uni-pill-btn" data-uni-gt="reg" onclick="BillsUniforms.setGameType('reg')">Regular</button>
+              <button type="button" class="uni-pill-btn" data-uni-gt="playoffs" onclick="BillsUniforms.setGameType('playoffs')">Playoffs</button>
+            </div>
+            <div class="uni-pill-group" id="bills-uni-grouping-wrap" style="display:none;" role="group" aria-label="Era Grouping">
+              <button type="button" class="uni-pill-btn active" data-uni-grp="exact" onclick="BillsUniforms.setGrouping('exact')">Exact Era</button>
+              <button type="button" class="uni-pill-btn" data-uni-grp="base" onclick="BillsUniforms.setGrouping('base')">Base Colors</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4-Card Superstition KPI Row -->
+        <div class="uni-kpi-grid" id="bills-uniforms-kpis"></div>
+
+        <!-- Breakdown Mode Pills & Optional Opponent Filter -->
+        <div class="uni-mode-bar">
+          <div class="uni-pill-group" role="group" aria-label="Breakdown View">
+            <button type="button" class="uni-pill-btn active" data-uni-mode="combos" onclick="BillsUniforms.setMode('combos')">Full Combos</button>
+            <button type="button" class="uni-pill-btn" data-uni-mode="components" onclick="BillsUniforms.setMode('components')">Helmet / Jersey / Pants</button>
+            <button type="button" class="uni-pill-btn" data-uni-mode="style" onclick="BillsUniforms.setMode('style')">Monochrome vs. Contrast</button>
+            <button type="button" class="uni-pill-btn" data-uni-mode="opponent" onclick="BillsUniforms.setMode('opponent')">vs. Opponent Uniforms</button>
+          </div>
+
+          <label class="uni-opp-select-wrap" id="bills-uni-opp-wrap">
+            <span>Opponent:</span>
+            <select class="uni-opp-select" id="bills-uni-opp-select" onchange="BillsUniforms.setOppFilter(this.value)">
+              <option value="ALL">All Opponents</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="uni-table-wrap">
+          <table class="uni-table">
+            <thead>
+              <tr>
+                <th>Uniform / Split</th>
+                <th>W-L</th>
+                <th>Win %</th>
+                <th>PPG</th>
+                <th>Diff</th>
+                <th>Last Worn</th>
+              </tr>
+            </thead>
+            <tbody id="bills-uniforms-tbody">
+              <tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:1.5rem;">Select the Uniforms tab to load archive...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="margin-top: 1.5rem;">
+          <div class="section-subtitle">
+            <span>2026 Special Wardrobe Tracker</span>
+            <span style="font-size: 0.7rem; color: var(--text-muted);">Alternates, Rivalries &amp; Red Helmet Slots</span>
+          </div>
+          <div class="uni-wardrobe-grid" id="bills-uniforms-wardrobe"></div>
         </div>
       </div>
     </section>
@@ -2866,6 +3408,7 @@
                 <span>${haLabel}</span>
                 ${g.statusDetail && isPost ? `<span>• ${g.statusDetail}</span>` : ''}
                 ${g.broadcast && isPost ? `<span>• TV: ${g.broadcast}</span>` : ''}
+                ${g.uniforms && window.UniformSVG ? `<span class="uni-swatch-row">${UniformSVG.renderSwatches(g.uniforms.buf, 'Bills')}${g.uniforms.opp ? `<span class="uni-swatch-sep">vs</span>${UniformSVG.renderSwatches(g.uniforms.opp, g.oppShortName || 'Opp')}` : ''}</span>` : ''}
               </div>
             </div>
             <div class="schedule-result-col">
@@ -2884,7 +3427,7 @@
       let data = null;
 
       const FALLBACK_DATA = {
-  "updatedAt": "2026-12-13T05:00:31.584Z",
+  "updatedAt": "2026-12-13T07:46:53.833Z",
   "source": "http://www.playoffstatus.com and ESPN API",
   "theme": "gameday",
   "billsTheme": "regular",
@@ -2904,7 +3447,7 @@
     "nextGame": {
       "opponent": "@ Packers",
       "oppShortName": "Packers",
-      "gameTime": "Sun, Dec 13 \u2022 8:20 PM ET",
+      "gameTime": "Sun, Dec 13 • 8:20 PM ET",
       "isoTime": "2026-12-14T01:20Z",
       "winChance": 55,
       "matchupRecords": "Bills (10-2, L1) vs. Packers (7-5, W1)",
@@ -2912,13 +3455,13 @@
         "network": "NBC",
         "badgeTitle": "Sunday Night Football",
         "crew": "Mike Tirico, Cris Collinsworth, Melissa Stark",
-        "displayString": "NBC \u2022 Mike Tirico, Cris Collinsworth, Melissa Stark (Sunday Night Football)"
+        "displayString": "NBC • Mike Tirico, Cris Collinsworth, Melissa Stark (Sunday Night Football)"
       },
       "announcers": "Mike Tirico, Cris Collinsworth, Melissa Stark",
       "venue": "Lambeau Field, Green Bay, WI",
       "roof": "Open-Air Stadium",
       "surface": "Natural Grass (SISGrass)",
-      "weather": "26\u00b0F, 5mph Wind, 0% PoP",
+      "weather": "26°F, 5mph Wind, 0% PoP",
       "window": "SNF",
       "windowLabel": "Sunday Night Football",
       "windowBadge": "Sunday Night Football",
@@ -3043,7 +3586,47 @@
           "injury": "Neck",
           "team": "Bills"
         }
-      ]
+      ],
+      "uniforms": {
+        "week": 14,
+        "status": "confirmed",
+        "buf": {
+          "h": "white",
+          "j": "white",
+          "p": "white",
+          "label": "All White",
+          "tags": [
+            "monochrome"
+          ]
+        },
+        "opp": {
+          "h": "brown",
+          "j": "navy",
+          "p": "tan",
+          "label": "1923 Throwback",
+          "tags": [
+            "throwback",
+            "alternate"
+          ]
+        },
+        "oppName": "Packers",
+        "allenEraRecord": {
+          "w": 24,
+          "l": 16,
+          "t": 0,
+          "gp": 40,
+          "pct": 60,
+          "text": "24-16"
+        },
+        "seasonRecord": {
+          "w": 3,
+          "l": 0,
+          "t": 0,
+          "gp": 3,
+          "pct": 100,
+          "text": "3-0"
+        }
+      }
     },
     "divisionRadar": [
       {
@@ -3125,7 +3708,22 @@
         "oppScore": 31,
         "result": "W",
         "broadcast": "CBS",
-        "primeTime": null
+        "primeTime": null,
+        "uniforms": {
+          "status": "confirmed",
+          "buf": {
+            "h": "white",
+            "j": "royal",
+            "p": "royal",
+            "label": "All Blue"
+          },
+          "opp": {
+            "h": "navy",
+            "j": "white",
+            "p": "white",
+            "label": "White at Home"
+          }
+        }
       },
       {
         "week": 2,
@@ -3144,7 +3742,22 @@
         "oppScore": 31,
         "result": "W",
         "broadcast": "Prime",
-        "primeTime": "TNF"
+        "primeTime": "TNF",
+        "uniforms": {
+          "status": "confirmed",
+          "buf": {
+            "h": "white",
+            "j": "royal",
+            "p": "white",
+            "label": "Royal Blue on White"
+          },
+          "opp": {
+            "h": "gray",
+            "j": "white",
+            "p": "white",
+            "label": "Road White"
+          }
+        }
       },
       {
         "week": 3,
@@ -3163,7 +3776,22 @@
         "oppScore": 16,
         "result": "W",
         "broadcast": "FOX",
-        "primeTime": null
+        "primeTime": null,
+        "uniforms": {
+          "status": "confirmed",
+          "buf": {
+            "h": "blue-charge",
+            "j": "gray",
+            "p": "gray",
+            "label": "Nickel City (All Gray)"
+          },
+          "opp": {
+            "h": "white",
+            "j": "white",
+            "p": "white",
+            "label": "Road White"
+          }
+        }
       },
       {
         "week": 4,
@@ -3182,7 +3810,22 @@
         "oppScore": 29,
         "result": "L",
         "broadcast": "CBS",
-        "primeTime": null
+        "primeTime": null,
+        "uniforms": {
+          "status": "confirmed",
+          "buf": {
+            "h": "white",
+            "j": "royal",
+            "p": "white",
+            "label": "Royal Blue on White"
+          },
+          "opp": {
+            "h": "gray",
+            "j": "white",
+            "p": "gray",
+            "label": "Road White"
+          }
+        }
       },
       {
         "week": 5,
@@ -3201,7 +3844,22 @@
         "oppScore": 34,
         "result": "W",
         "broadcast": "ESPN",
-        "primeTime": "MNF"
+        "primeTime": "MNF",
+        "uniforms": {
+          "status": "confirmed",
+          "buf": {
+            "h": "white",
+            "j": "white",
+            "p": "white",
+            "label": "All White"
+          },
+          "opp": {
+            "h": "navy",
+            "j": "navy",
+            "p": "gold",
+            "label": "Navy Alternate"
+          }
+        }
       },
       {
         "week": 6,
@@ -3220,7 +3878,22 @@
         "oppScore": 30,
         "result": "W",
         "broadcast": "CBS",
-        "primeTime": null
+        "primeTime": null,
+        "uniforms": {
+          "status": "confirmed",
+          "buf": {
+            "h": "white",
+            "j": "white",
+            "p": "royal",
+            "label": "White on Royal Blue"
+          },
+          "opp": {
+            "h": "gray",
+            "j": "black",
+            "p": "gray",
+            "label": "Black Alternate"
+          }
+        }
       },
       {
         "week": 7,
@@ -3248,7 +3921,22 @@
         "oppScore": 10,
         "result": "W",
         "broadcast": "CBS",
-        "primeTime": null
+        "primeTime": null,
+        "uniforms": {
+          "status": "confirmed",
+          "buf": {
+            "h": "white",
+            "j": "royal",
+            "p": "white",
+            "label": "Royal Blue on White"
+          },
+          "opp": {
+            "h": "navy",
+            "j": "white",
+            "p": "white",
+            "label": "Road White"
+          }
+        }
       },
       {
         "week": 9,
@@ -3267,7 +3955,22 @@
         "oppScore": 6,
         "result": "W",
         "broadcast": "ESPN",
-        "primeTime": "MNF"
+        "primeTime": "MNF",
+        "uniforms": {
+          "status": "confirmed",
+          "buf": {
+            "h": "white",
+            "j": "white",
+            "p": "white",
+            "label": "All White"
+          },
+          "opp": {
+            "h": "navy",
+            "j": "navy",
+            "p": "white",
+            "label": "Navy Alternate"
+          }
+        }
       },
       {
         "week": 10,
@@ -3286,7 +3989,22 @@
         "oppScore": 12,
         "result": "W",
         "broadcast": "CBS",
-        "primeTime": null
+        "primeTime": null,
+        "uniforms": {
+          "status": "confirmed",
+          "buf": {
+            "h": "white",
+            "j": "white",
+            "p": "white",
+            "label": "All White"
+          },
+          "opp": {
+            "h": "green",
+            "j": "green",
+            "p": "gray",
+            "label": "Green Alternate"
+          }
+        }
       },
       {
         "week": 11,
@@ -3305,7 +4023,22 @@
         "oppScore": 9,
         "result": "W",
         "broadcast": "CBS",
-        "primeTime": null
+        "primeTime": null,
+        "uniforms": {
+          "status": "confirmed",
+          "buf": {
+            "h": "cold-front",
+            "j": "ice-white",
+            "p": "ice-white",
+            "label": "Cold Front (Rivalries)"
+          },
+          "opp": {
+            "h": "white",
+            "j": "teal",
+            "p": "teal",
+            "label": "Teal Alternate"
+          }
+        }
       },
       {
         "week": 12,
@@ -3324,7 +4057,22 @@
         "oppScore": 10,
         "result": "W",
         "broadcast": "NBC",
-        "primeTime": "TNF"
+        "primeTime": "TNF",
+        "uniforms": {
+          "status": "confirmed",
+          "buf": {
+            "h": "white",
+            "j": "royal",
+            "p": "royal",
+            "label": "All Blue"
+          },
+          "opp": {
+            "h": "red",
+            "j": "white",
+            "p": "red",
+            "label": "Road White"
+          }
+        }
       },
       {
         "week": 13,
@@ -3343,7 +4091,22 @@
         "oppScore": 26,
         "result": "L",
         "broadcast": "CBS",
-        "primeTime": null
+        "primeTime": null,
+        "uniforms": {
+          "status": "confirmed",
+          "buf": {
+            "h": "white",
+            "j": "white",
+            "p": "royal",
+            "label": "White on Royal Blue"
+          },
+          "opp": {
+            "h": "white",
+            "j": "blue",
+            "p": "white",
+            "label": "Blue Alternate"
+          }
+        }
       },
       {
         "week": 14,
@@ -3362,7 +4125,22 @@
         "oppScore": null,
         "result": null,
         "broadcast": "NBC",
-        "primeTime": "SNF"
+        "primeTime": "SNF",
+        "uniforms": {
+          "status": "confirmed",
+          "buf": {
+            "h": "white",
+            "j": "white",
+            "p": "white",
+            "label": "All White"
+          },
+          "opp": {
+            "h": "brown",
+            "j": "navy",
+            "p": "tan",
+            "label": "1923 Throwback"
+          }
+        }
       },
       {
         "week": 15,
@@ -3381,7 +4159,22 @@
         "oppScore": null,
         "result": null,
         "broadcast": "CBS",
-        "primeTime": null
+        "primeTime": null,
+        "uniforms": {
+          "status": "confirmed",
+          "buf": {
+            "h": "blue-charge",
+            "j": "gray",
+            "p": "gray",
+            "label": "Nickel City (All Gray)"
+          },
+          "opp": {
+            "h": "white",
+            "j": "white",
+            "p": "white",
+            "label": "Road White"
+          }
+        }
       },
       {
         "week": 16,
@@ -3400,7 +4193,22 @@
         "oppScore": null,
         "result": null,
         "broadcast": "Netflix",
-        "primeTime": "Christmas"
+        "primeTime": "Christmas",
+        "uniforms": {
+          "status": "confirmed",
+          "buf": {
+            "h": "red",
+            "j": "red",
+            "p": "red",
+            "label": "Red Helmet · All Red"
+          },
+          "opp": {
+            "h": "white",
+            "j": "navy",
+            "p": "white",
+            "label": "Navy Throwback"
+          }
+        }
       },
       {
         "week": 17,
@@ -3419,7 +4227,22 @@
         "oppScore": null,
         "result": null,
         "broadcast": "CBS",
-        "primeTime": null
+        "primeTime": null,
+        "uniforms": {
+          "status": "confirmed",
+          "buf": {
+            "h": "white",
+            "j": "white",
+            "p": "white",
+            "label": "All White"
+          },
+          "opp": {
+            "h": "navy",
+            "j": "navy",
+            "p": "navy",
+            "label": "Navy Alternate"
+          }
+        }
       },
       {
         "week": 18,
@@ -3437,20 +4260,35 @@
         "bufScore": null,
         "oppScore": null,
         "result": null,
-        "broadcast": "NBC",
-        "primeTime": "SNF"
+        "broadcast": "CBS",
+        "primeTime": null,
+        "uniforms": {
+          "status": "confirmed",
+          "buf": {
+            "h": "red",
+            "j": "red",
+            "p": "red",
+            "label": "Red Helmet · All Red"
+          },
+          "opp": {
+            "h": "green",
+            "j": "white",
+            "p": "white",
+            "label": "White Throwback"
+          }
+        }
       }
     ],
     "outOfTownGames": [
       {
         "isoTime": "2026-12-11T01:15Z",
-        "slot": "Thu, Dec 10 \u2022 8:15 PM ET",
+        "slot": "Thu, Dec 10 • 8:15 PM ET",
         "broadcast": "Prime Video",
         "announcers": "Al Michaels, Kirk Herbstreit, Kaylee Hartung",
         "venue": "Gillette Stadium, Foxborough, MA",
         "roof": "Open-Air Stadium",
         "surface": "FieldTurf CORE",
-        "weather": "35\u00b0F, 4mph Wind, 0% PoP",
+        "weather": "35°F, 4mph Wind, 0% PoP",
         "window": "TNF",
         "windowLabel": "Thursday Night Football",
         "windowBadge": "Prime Video Exclusive",
@@ -3471,13 +4309,13 @@
       },
       {
         "isoTime": "2026-12-13T18:00Z",
-        "slot": "Sun, Dec 13 \u2022 1:00 PM ET",
+        "slot": "Sun, Dec 13 • 1:00 PM ET",
         "broadcast": "FOX",
         "announcers": "Kenny Albert, Jonathan Vilma",
         "venue": "Paycor Stadium, Cincinnati, OH",
         "roof": "Open-Air Stadium",
         "surface": "FieldTurf CORE",
-        "weather": "49\u00b0F, 5mph Wind, 39% PoP",
+        "weather": "49°F, 8mph Wind, 35% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -3498,13 +4336,13 @@
       },
       {
         "isoTime": "2026-12-13T18:00Z",
-        "slot": "Sun, Dec 13 \u2022 1:00 PM ET",
+        "slot": "Sun, Dec 13 • 1:00 PM ET",
         "broadcast": "CBS",
         "announcers": "Tom McCarthy, Ross Tucker",
         "venue": "Huntington Bank Field, Cleveland, OH",
         "roof": "Open-Air Stadium",
         "surface": "Natural Kentucky Bluegrass",
-        "weather": "47\u00b0F, 10mph Wind, 44% PoP",
+        "weather": "48°F, 11mph Wind, 31% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -3516,8 +4354,8 @@
         "homeName": "Cleveland Browns",
         "homeRecord": "7-5, W1",
         "homeScore": "0",
-        "homeWinChance": 61,
-        "awayWinChance": 39,
+        "homeWinChance": 60,
+        "awayWinChance": 40,
         "verdict": "SEEDING WATCH",
         "impactClass": "good",
         "target": "Root for Atlanta Falcons",
@@ -3525,13 +4363,13 @@
       },
       {
         "isoTime": "2026-12-13T18:00Z",
-        "slot": "Sun, Dec 13 \u2022 1:00 PM ET",
+        "slot": "Sun, Dec 13 • 1:00 PM ET",
         "broadcast": "FOX",
         "announcers": "Kenny Albert, Jonathan Vilma",
         "venue": "Ford Field, Detroit, MI",
         "roof": "Domed Stadium",
         "surface": "FieldTurf CORE",
-        "weather": "Controlled 72\u00b0F Climate",
+        "weather": "Controlled 72°F Climate",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -3552,13 +4390,13 @@
       },
       {
         "isoTime": "2026-12-13T18:00Z",
-        "slot": "Sun, Dec 13 \u2022 1:00 PM ET",
+        "slot": "Sun, Dec 13 • 1:00 PM ET",
         "broadcast": "CBS",
         "announcers": "Tom McCarthy, Ross Tucker",
         "venue": "Hard Rock Stadium, Miami Gardens, FL",
         "roof": "Open-Air Stadium",
         "surface": "Natural Bermuda Grass",
-        "weather": "81\u00b0F, 15mph Wind, 6% PoP",
+        "weather": "81°F, 17mph Wind, 5% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -3579,13 +4417,13 @@
       },
       {
         "isoTime": "2026-12-13T18:00Z",
-        "slot": "Sun, Dec 13 \u2022 1:00 PM ET",
+        "slot": "Sun, Dec 13 • 1:00 PM ET",
         "broadcast": "CBS",
         "announcers": "Kevin Harlan, Trent Green",
         "venue": "MetLife Stadium, East Rutherford, NJ",
         "roof": "Open-Air Stadium",
         "surface": "FieldTurf CORE",
-        "weather": "52\u00b0F, 8mph Wind, 1% PoP",
+        "weather": "52°F, 10mph Wind, 1% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -3606,13 +4444,13 @@
       },
       {
         "isoTime": "2026-12-13T18:00Z",
-        "slot": "Sun, Dec 13 \u2022 1:00 PM ET",
+        "slot": "Sun, Dec 13 • 1:00 PM ET",
         "broadcast": "FOX",
         "announcers": "Kevin Kugler, Daryl Johnston",
         "venue": "Lincoln Financial Field, Philadelphia, PA",
         "roof": "Open-Air Stadium",
         "surface": "Natural Grass (Desso)",
-        "weather": "52\u00b0F, 9mph Wind, 1% PoP",
+        "weather": "52°F, 9mph Wind, 1% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -3633,13 +4471,13 @@
       },
       {
         "isoTime": "2026-12-13T18:00Z",
-        "slot": "Sun, Dec 13 \u2022 1:00 PM ET",
+        "slot": "Sun, Dec 13 • 1:00 PM ET",
         "broadcast": "CBS",
         "announcers": "Kevin Harlan, Trent Green",
         "venue": "Northwest Stadium, Landover, MD",
         "roof": "Open-Air Stadium",
         "surface": "Natural Bermuda Grass",
-        "weather": "55\u00b0F, 11mph Wind, 2% PoP",
+        "weather": "54°F, 11mph Wind, 1% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -3660,13 +4498,13 @@
       },
       {
         "isoTime": "2026-12-13T18:00Z",
-        "slot": "Sun, Dec 13 \u2022 1:00 PM ET",
+        "slot": "Sun, Dec 13 • 1:00 PM ET",
         "broadcast": "CBS",
         "announcers": "Ian Eagle, J.J. Watt",
         "venue": "Bank of America Stadium, Charlotte, NC",
         "roof": "Open-Air Stadium",
         "surface": "FieldTurf",
-        "weather": "50\u00b0F, 4mph Wind, 2% PoP",
+        "weather": "54°F, 3mph Wind, 12% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -3687,13 +4525,13 @@
       },
       {
         "isoTime": "2026-12-13T18:00Z",
-        "slot": "Sun, Dec 13 \u2022 1:00 PM ET",
+        "slot": "Sun, Dec 13 • 1:00 PM ET",
         "broadcast": "FOX",
         "announcers": "Joe Davis, Greg Olsen",
         "venue": "M&T Bank Stadium, Baltimore, MD",
         "roof": "Open-Air Stadium",
         "surface": "Natural Bermuda Grass",
-        "weather": "54\u00b0F, 9mph Wind, 2% PoP",
+        "weather": "54°F, 10mph Wind, 2% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -3714,13 +4552,13 @@
       },
       {
         "isoTime": "2026-12-13T21:05Z",
-        "slot": "Sun, Dec 13 \u2022 4:05 PM ET",
+        "slot": "Sun, Dec 13 • 4:05 PM ET",
         "broadcast": "CBS",
         "announcers": "Ian Eagle, J.J. Watt",
         "venue": "Allegiant Stadium, Las Vegas, NV",
         "roof": "Domed Stadium",
         "surface": "Natural Bermuda Grass Tray",
-        "weather": "Controlled 72\u00b0F Climate",
+        "weather": "Controlled 72°F Climate",
         "window": "LATE",
         "windowLabel": "Sunday 4:25 PM ET National Window",
         "windowBadge": "America's Game of the Week",
@@ -3741,13 +4579,13 @@
       },
       {
         "isoTime": "2026-12-13T21:25Z",
-        "slot": "Sun, Dec 13 \u2022 4:25 PM ET",
+        "slot": "Sun, Dec 13 • 4:25 PM ET",
         "broadcast": "FOX",
         "announcers": "Kevin Burkhardt, Tom Brady, Erin Andrews",
         "venue": "Levi's Stadium, Santa Clara, CA",
         "roof": "Open-Air Stadium",
         "surface": "Natural Bermuda Grass",
-        "weather": "59\u00b0F, 9mph Wind, 0% PoP",
+        "weather": "59°F, 8mph Wind, 0% PoP",
         "window": "LATE",
         "windowLabel": "Sunday 4:25 PM ET National Window",
         "windowBadge": "America's Game of the Week",
@@ -3759,8 +4597,8 @@
         "homeName": "San Francisco 49ers",
         "homeRecord": "11-1, W5",
         "homeScore": "0",
-        "homeWinChance": 69,
-        "awayWinChance": 31,
+        "homeWinChance": 68,
+        "awayWinChance": 32,
         "verdict": "NFC MATCHUP",
         "impactClass": "neutral",
         "target": "Neutral Matchup",
@@ -3768,13 +4606,13 @@
       },
       {
         "isoTime": "2026-12-13T21:25Z",
-        "slot": "Sun, Dec 13 \u2022 4:25 PM ET",
+        "slot": "Sun, Dec 13 • 4:25 PM ET",
         "broadcast": "FOX",
         "announcers": "Joe Davis, Greg Olsen",
         "venue": "Lumen Field, Seattle, WA",
         "roof": "Open-Air Stadium",
         "surface": "FieldTurf Revolution",
-        "weather": "48\u00b0F, 7mph Wind, 44% PoP",
+        "weather": "47°F, 5mph Wind, 65% PoP",
         "window": "LATE",
         "windowLabel": "Sunday 4:25 PM ET National Window",
         "windowBadge": "America's Game of the Week",
@@ -3795,13 +4633,13 @@
       },
       {
         "isoTime": "2026-12-15T01:15Z",
-        "slot": "Mon, Dec 14 \u2022 8:15 PM ET",
+        "slot": "Mon, Dec 14 • 8:15 PM ET",
         "broadcast": "ESPN",
         "announcers": "Joe Buck, Troy Aikman, Lisa Salters",
         "venue": "EverBank Stadium, Jacksonville, FL",
         "roof": "Open-Air Stadium",
         "surface": "Natural Bermuda Grass",
-        "weather": "63\u00b0F, 3mph Wind, 97% PoP",
+        "weather": "65°F, 5mph Wind, 97% PoP",
         "window": "MNF",
         "windowLabel": "Monday Night Football",
         "windowBadge": "ESPN / ABC Prime Time",
@@ -4125,6 +4963,13 @@
       currentBillsOutOfTownGames = incomingGames;
       renderBillsScoreboard(currentBillsOutOfTownGames, currentBillsNextGame);
       renderBillsSeasonSchedule(b.seasonSchedule);
+      if (window.BillsUniforms) {
+        BillsUniforms.renderNextGameStrip(b.nextGame);
+        const uniTab = document.getElementById('tab-uniforms');
+        if (uniTab && uniTab.classList.contains('active')) {
+          BillsUniforms.ensureLoaded();
+        }
+      }
 
       // Defer real-time live scores until main thread is idle (INP optimization)
       if (typeof scheduleWhenIdle === 'function') {
