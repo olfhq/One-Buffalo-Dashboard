@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T05:00:42.363Z",
+  "updatedAt": "2026-12-14T07:28:33.727Z",
   "source": "http://www.playoffstatus.com and ESPN API",
   "theme": "gameday",
   "billsTheme": "regular",
@@ -10,7 +10,7 @@
     "team": "Buffalo Bills",
     "makePlayoffs": 100,
     "winDivision": 99,
-    "seed1": 50,
+    "seed1": 60,
     "magicNumber": "1",
     "clinchAlert": {
       "active": false,
@@ -33,7 +33,7 @@
       "venue": "Highmark Stadium, Orchard Park, NY",
       "roof": "Open-Air Stadium",
       "surface": "Natural Grass",
-      "weather": "26°F, 4mph Wind, 8% PoP",
+      "weather": "29°F, 3mph Wind, 8% PoP",
       "window": "SPECIAL",
       "windowLabel": "NFL on CBS",
       "windowBadge": "NFL on CBS",
@@ -53,45 +53,45 @@
       "efficiency": [
         {
           "metric": "Points / Game",
-          "bills": "29.2 (3rd)",
-          "opp": "27.3 (6th)"
+          "bills": "30.0 (2nd)",
+          "opp": "27.5 (7th)"
         },
         {
           "metric": "Total Yards / Game",
-          "bills": "385.5 (5th)",
-          "opp": "394.0 (3rd)"
+          "bills": "386.2 (6th)",
+          "opp": "389.8 (4th)"
         },
         {
           "metric": "Passing Yards / Game",
-          "bills": "224.8 (13th)",
-          "opp": "239.5 (9th)"
+          "bills": "227.2 (13th)",
+          "opp": "237.2 (9th)"
         },
         {
           "metric": "Rushing Yards / Game",
-          "bills": "147.6 (2nd)",
-          "opp": "138.2 (4th)"
+          "bills": "146.9 (2nd)",
+          "opp": "136.5 (5th)"
         },
         {
           "metric": "3rd Down Conversion %",
-          "bills": "43.9% (4th)",
-          "opp": "43.9% (5th)"
+          "bills": "45.2% (4th)",
+          "opp": "43.6% (6th)"
         },
         {
           "metric": "Red Zone TD %",
-          "bills": "61.7% (11th)",
-          "opp": "55.3% (18th)"
+          "bills": "65.4% (8th)",
+          "opp": "56.3% (21st)"
         }
       ],
       "turnoverRatio": {
-        "bills": "-4 (15 Takeaways / 19 Giveaways)",
-        "opp": "0 (20 Takeaways / 20 Giveaways)",
-        "advantage": "Bears (+4 Differential Margin)"
+        "bills": "-6 (15 Takeaways / 21 Giveaways)",
+        "opp": "-1 (20 Takeaways / 21 Giveaways)",
+        "advantage": "Bears (+5 Differential Margin)"
       },
       "injuries": [
         {
           "player": "Dee Alford",
           "pos": "CB",
-          "status": "Out",
+          "status": "Questionable",
           "injury": "Arm",
           "team": "Bills"
         },
@@ -222,19 +222,19 @@
     "seedDistribution": [
       {
         "seed": "#1 Seed",
-        "pct": 50
+        "pct": 60
       },
       {
         "seed": "#2 Seed",
-        "pct": 25
+        "pct": 26
       },
       {
         "seed": "#3 Seed",
-        "pct": 18
+        "pct": 11
       },
       {
         "seed": "#4 Seed",
-        "pct": 6
+        "pct": 2
       },
       {
         "seed": "#5 Seed",
@@ -252,15 +252,15 @@
     "opponents": [
       {
         "team": "Cleveland Browns",
-        "pct": 12
-      },
-      {
-        "team": "Kansas City Chiefs",
         "pct": 11
       },
       {
         "team": "New England Patriots",
-        "pct": 9
+        "pct": 8
+      },
+      {
+        "team": "Kansas City Chiefs",
+        "pct": 7
       }
     ],
     "seasonSchedule": [
@@ -1212,7 +1212,7 @@
         "venue": "EverBank Stadium, Jacksonville, FL",
         "roof": "Open-Air Stadium",
         "surface": "Natural Bermuda Grass",
-        "weather": "67°F, 6mph Wind, 85% PoP",
+        "weather": "67°F, 6mph Wind, 73% PoP",
         "window": "MNF",
         "windowLabel": "Monday Night Football",
         "windowBadge": "ESPN / ABC Prime Time",
