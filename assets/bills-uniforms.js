@@ -215,29 +215,48 @@
     `;
   }
 
-  function renderKpis(comboRows) {
+  function renderKpis(rows, totalGamesCount) {
     const kpiEl = document.getElementById('bills-uniforms-kpis');
     if (!kpiEl) return;
 
-    if (!comboRows.length) {
+    if (!rows.length) {
       kpiEl.innerHTML = '<div class="uni-empty-note">No played games match the current filter.</div>';
       return;
     }
 
-    // Use min 3 games threshold if available so 1-0 combos don't crowd out real sample sizes
-    const minSample = comboRows.some(r => r.gp >= 3) ? 3 : 1;
-    const eligible = comboRows.filter(r => r.gp >= minSample);
+    // Pick a sensible min-games threshold that keeps at least 2 distinct rows when available.
+    // For single-season 2026 (<= 17 games), cap minSample at 2 so 1-1 combos aren't hidden behind 2-1 combos.
+    const maxMin = state.timeframe === '2026' ? 2 : 3;
+    let minSample = 1;
+    for (let cand = maxMin; cand >= 2; cand--) {
+      if (rows.filter(r => r.gp >= cand).length >= 2) {
+        minSample = cand;
+        break;
+      }
+    }
+    const eligible = rows.filter(r => r.gp >= minSample);
 
-    const best = [...eligible].sort((a, b) => (b.winPctNum - a.winPctNum) || (b.gp - a.gp))[0];
-    const worst = [...eligible].sort((a, b) => (a.winPctNum - b.winPctNum) || (b.gp - a.gp))[0];
-    const hotStreak = [...comboRows].sort((a, b) => {
+    const best = [...eligible].sort((a, b) => (b.winPctNum - a.winPctNum) || (b.diff - a.diff) || (b.gp - a.gp))[0];
+    const worstCandidates = eligible.filter(r => r.key !== best.key);
+    const worst = worstCandidates.length
+      ? [...worstCandidates].sort((a, b) => (a.winPctNum - b.winPctNum) || (a.diff - b.diff) || (b.gp - a.gp))[0]
+      : null;
+
+    const hotStreak = [...rows].sort((a, b) => {
       const scoreA = (a.streakType === 'W' ? 100 : 0) + a.streakLen;
       const scoreB = (b.streakType === 'W' ? 100 : 0) + b.streakLen;
-      return scoreB - scoreA;
+      return (scoreB - scoreA) || (b.gp - a.gp);
     })[0];
-    const topScoring = [...eligible].filter(r => r.scoredGames > 0).sort((a, b) => b.ppg - a.ppg)[0] || best;
+    const topScoring = [...eligible].filter(r => r.scoredGames > 0).sort((a, b) => (b.ppg - a.ppg) || (b.gp - a.gp))[0] || best;
 
     const sampleHint = minSample > 1 ? `Min ${minSample} GP` : 'All GP';
+    const worstValHtml = worst
+      ? `<div class="stat-val uni-kpi-val" style="color:var(--uni-bad);">${formatRec(worst.w, worst.l, worst.t)}</div>
+         <div class="uni-kpi-sub">${escHtml(worst.label)}</div>
+         <div class="uni-kpi-meta">${formatPct(worst.w, worst.l, worst.t)} Win% • ${worst.diff >= 0 ? '+' : ''}${worst.diff.toFixed(1)} Diff</div>`
+      : `<div class="stat-val uni-kpi-val" style="color:var(--text-muted);">--</div>
+         <div class="uni-kpi-sub">Single Look Only</div>
+         <div class="uni-kpi-meta">${totalGamesCount} total ${totalGamesCount === 1 ? 'game' : 'games'}</div>`;
 
     kpiEl.innerHTML = `
       <div class="stat-box uni-kpi-card">
@@ -247,10 +266,8 @@
         <div class="uni-kpi-meta">${formatPct(best.w, best.l, best.t)} Win% • ${sampleHint}</div>
       </div>
       <div class="stat-box uni-kpi-card">
-        <div class="stat-label">Worst ("Cursed")</div>
-        <div class="stat-val uni-kpi-val" style="color:var(--uni-bad);">${formatRec(worst.w, worst.l, worst.t)}</div>
-        <div class="uni-kpi-sub">${escHtml(worst.label)}</div>
-        <div class="uni-kpi-meta">${formatPct(worst.w, worst.l, worst.t)} Win% • ${worst.diff >= 0 ? '+' : ''}${worst.diff.toFixed(1)} Diff</div>
+        <div class="stat-label">Lowest Win %</div>
+        ${worstValHtml}
       </div>
       <div class="stat-box uni-kpi-card">
         <div class="stat-label">Hottest Streak</div>
@@ -276,7 +293,7 @@
     }
 
     if (state.mode === 'components') {
-      return aggregateBucket(filtered, (g) => {
+      const compRows = aggregateBucket(filtered, (g) => {
         const h = state.grouping === 'base' ? baseColor(g.buf.h) : g.buf.h;
         const j = state.grouping === 'base' ? baseColor(g.buf.j) : g.buf.j;
         const p = state.grouping === 'base' ? baseColor(g.buf.p) : g.buf.p;
@@ -286,6 +303,9 @@
           { key: `comp:p:${p}`, label: `${niceColorName(p)} Pants`, sublabel: 'Pants', kit: { h: 'tbd', j: 'tbd', p: g.buf.p, label: `${niceColorName(p)} Pants` } }
         ];
       });
+      const order = { Helmet: 0, Jersey: 1, Pants: 2 };
+      compRows.sort((a, b) => (order[a.sublabel] - order[b.sublabel]) || (b.gp - a.gp) || (b.winPctNum - a.winPctNum));
+      return compRows;
     }
 
     if (state.mode === 'style') {
@@ -372,6 +392,7 @@
       return;
     }
 
+    let lastGroup = null;
     tbody.innerHTML = rows.map((r) => {
       const isExp = state.expandedKey === r.key;
       const svg = (global.UniformSVG && r.kit)
@@ -383,7 +404,15 @@
         : '--';
       const safeKey = escHtml(r.key).replace(/'/g, '&#39;');
 
+      let dividerHtml = '';
+      if (state.mode === 'components' && r.sublabel && r.sublabel !== lastGroup) {
+        lastGroup = r.sublabel;
+        const groupTitle = r.sublabel === 'Pants' ? 'By Pants Color' : `By ${r.sublabel} Color`;
+        dividerHtml = `<tr class="uni-group-divider"><td colspan="6">${groupTitle}</td></tr>`;
+      }
+
       return `
+        ${dividerHtml}
         <tr class="uni-row ${isExp ? 'uni-row-expanded' : ''}" onclick="BillsUniforms.toggleExpand('${safeKey}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();BillsUniforms.toggleExpand('${safeKey}');}" tabindex="0" role="button" aria-expanded="${isExp}">
           <td>
             <div class="uni-cell-kit">
@@ -507,7 +536,8 @@
       countEl.textContent = `${filtered.length} Games (${formatRec(w, l, t)})`;
     }
 
-    renderKpis(comboRows);
+    const kpiSource = (state.mode === 'style' || state.mode === 'opponent') ? tableRows : comboRows;
+    renderKpis(kpiSource, filtered.length);
     renderTable(tableRows);
     renderWardrobe2026(state.data.wardrobe2026);
   }

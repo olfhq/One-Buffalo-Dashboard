@@ -101,14 +101,14 @@ function classifyRgb(r, g, b, isBills = false) {
   return 'gray';
 }
 
-function sampleRegion(png, x1, y1, x2, y2, isBills) {
+function sampleRegion(png, x1, y1, x2, y2, isBills, allowBlack = true) {
   const counts = {};
   let total = 0;
   for (let y = y1; y <= y2; y++) {
     for (let x = x1; x <= x2; x++) {
       const [r, g, b] = png.getRgb(x, y);
       if (Math.abs(r - 231) <= 3 && Math.abs(g - 231) <= 3 && Math.abs(b - 231) <= 3) continue;
-      if (r < 25 && g < 25 && b < 25) continue;
+      if (!allowBlack && r < 25 && g < 25 && b < 25) continue;
       const tok = classifyRgb(r, g, b, isBills);
       counts[tok] = (counts[tok] || 0) + 1;
       total++;
@@ -140,14 +140,14 @@ function buildBillsComboFromText(rawText) {
   if (t.includes('cold front') || t.includes('rivalr')) {
     return { h: 'cold-front', j: 'ice-white', p: 'ice-white', label: 'Cold Front (Rivalries)', tags: ['rivalries', 'alternate', 'monochrome'] };
   }
-  if (t.includes('red helmet') && t.includes('red')) {
+  if (t.includes('red helmet') && (t.includes('all red') || t.includes('red alternate') || t.includes('color rush'))) {
     return { h: 'red', j: 'red', p: 'red', label: 'Red Helmet · All Red', tags: ['alternate', 'color-rush', 'monochrome'] };
   }
   if (t.includes('red helmet') && t.includes('white')) {
     return { h: 'red', j: 'white', p: 'white', label: 'Red Helmet · All White', tags: ['alternate', 'monochrome'] };
   }
   if (t.includes('red helmet')) {
-    return { h: 'red', j: 'white', p: 'white', label: 'Red Helmet Alternate', tags: ['alternate'] };
+    return { h: 'red', j: 'white', p: 'white', label: 'Red Helmet · All White', tags: ['alternate', 'monochrome'] };
   }
   if (t.includes('red alternate') || t.includes('color rush') || t.includes('all red')) {
     return { h: 'red', j: 'red', p: 'red', label: 'Red Helmet · All Red', tags: ['alternate', 'color-rush', 'monochrome'] };
@@ -297,9 +297,9 @@ async function fetchGud2026() {
       if (!r.ok) continue;
       const png = decodePng(Buffer.from(await r.arrayBuffer()));
       colorMap.set(file, {
-        h: sampleRegion(png, 22, 14, 38, 28, isBills),
-        j: sampleRegion(png, 14, 46, 50, 58, isBills),
-        p: sampleRegion(png, 18, 92, 46, 114, isBills)
+        h: sampleRegion(png, 24, 15, 36, 26, isBills, true),
+        j: sampleRegion(png, 24, 78, 40, 81, isBills, true),
+        p: sampleRegion(png, 20, 94, 44, 112, isBills, true)
       });
     } catch (_) { /* ignore single PNG failure */ }
   }
@@ -317,23 +317,25 @@ async function fetchGud2026() {
       const oppTags = [];
       const oppIsHome = !g.home;
       const isWhite = oc.j === 'white';
-      const ocUpper = oppCode.toUpperCase();
+      const oppSuffix = oppCode.toUpperCase().replace(/\.(PNG|GIF)$/i, '').split('_').slice(2).join('_');
       if (isWhite && oppIsHome) oppTags.push('white-at-home');
       else if (isWhite) oppTags.push('road-white');
       else oppTags.push('primary-dark');
-      if (ocUpper.includes('TB')) oppTags.push('throwback', 'alternate');
-      else if (ocUpper.includes('CR')) oppTags.push('color-rush', 'alternate');
-      else if (/_[DEFGHI]/.test(ocUpper) && !isWhite) oppTags.push('alternate');
+      if (oppSuffix.includes('TB') || oppSuffix.includes('AFL')) oppTags.push('throwback', 'alternate');
+      else if (oppSuffix.includes('CR')) oppTags.push('color-rush', 'alternate');
+      else if (oppSuffix.includes('RIV') || oppSuffix.includes('ALT')) oppTags.push('alternate');
 
       const oppLabel = oppTags.includes('white-at-home')
         ? 'White at Home'
         : oppTags.includes('throwback')
           ? `${capColor(oc.j)} Throwback`
-          : oppTags.includes('alternate')
-            ? `${capColor(oc.j)} Alternate`
-            : isWhite
-              ? 'Road White'
-              : `${capColor(oc.j)} Primary`;
+          : oppTags.includes('color-rush')
+            ? `${capColor(oc.j)} Color Rush`
+            : oppTags.includes('alternate')
+              ? `${capColor(oc.j)} Alternate`
+              : isWhite
+                ? 'Road White'
+                : `${capColor(oc.j)} Primary`;
 
       oppUni = { h: oc.h, j: oc.j, p: oc.p, label: oppLabel, tags: Array.from(new Set(oppTags)), code: oppCode };
     }

@@ -57,6 +57,134 @@ function getBillsEra(year) {
   return 'modern';
 }
 
+// Pure-Node GIF87a/GIF89a decoder (first frame, global or local color table)
+function decodeGif(buf) {
+  if (buf.length < 13 || buf.toString('ascii', 0, 3) !== 'GIF') {
+    throw new Error('Not a GIF');
+  }
+  const w = buf.readUInt16LE(6);
+  const h = buf.readUInt16LE(8);
+  const packed = buf[10];
+  let off = 13;
+  let gct = null;
+  if (packed & 0x80) {
+    const gctSize = 3 * (1 << ((packed & 0x07) + 1));
+    gct = buf.subarray(off, off + gctSize);
+    off += gctSize;
+  }
+
+  let imgLeft = 0, imgTop = 0, imgW = w, imgH = h, interlaced = false, ct = gct;
+  while (off < buf.length) {
+    const intro = buf[off++];
+    if (intro === 0x21) { // Extension block
+      off++; // label
+      while (off < buf.length && buf[off] !== 0) off += buf[off] + 1;
+      off++; // terminator
+    } else if (intro === 0x2C) { // Image descriptor
+      imgLeft = buf.readUInt16LE(off);
+      imgTop = buf.readUInt16LE(off + 2);
+      imgW = buf.readUInt16LE(off + 4);
+      imgH = buf.readUInt16LE(off + 6);
+      const ip = buf[off + 8];
+      interlaced = !!(ip & 0x40);
+      off += 9;
+      if (ip & 0x80) {
+        const lctSize = 3 * (1 << ((ip & 0x07) + 1));
+        ct = buf.subarray(off, off + lctSize);
+        off += lctSize;
+      }
+      break;
+    } else {
+      break;
+    }
+  }
+
+  const minCodeSize = buf[off++];
+  const blocks = [];
+  while (off < buf.length && buf[off] !== 0) {
+    const len = buf[off++];
+    blocks.push(buf.subarray(off, off + len));
+    off += len;
+  }
+  const data = Buffer.concat(blocks);
+
+  // LZW decode
+  const clearCode = 1 << minCodeSize;
+  const eoiCode = clearCode + 1;
+  let codeSize = minCodeSize + 1;
+  let nextCode = eoiCode + 1;
+  let dict = [];
+  const resetDict = () => {
+    dict = new Array(4096);
+    for (let i = 0; i < clearCode; i++) dict[i] = [i];
+    codeSize = minCodeSize + 1;
+    nextCode = eoiCode + 1;
+  };
+  resetDict();
+
+  const out = [];
+  let bitPos = 0;
+  const readCode = () => {
+    let val = 0;
+    for (let i = 0; i < codeSize; i++) {
+      const byteIdx = bitPos >> 3;
+      if (byteIdx >= data.length) return eoiCode;
+      if ((data[byteIdx] >> (bitPos & 7)) & 1) val |= (1 << i);
+      bitPos++;
+    }
+    return val;
+  };
+
+  let prev = null;
+  while (out.length < imgW * imgH) {
+    const code = readCode();
+    if (code === eoiCode) break;
+    if (code === clearCode) { resetDict(); prev = null; continue; }
+    let entry;
+    if (dict[code]) {
+      entry = dict[code];
+    } else if (code === nextCode && prev) {
+      entry = prev.concat(prev[0]);
+    } else {
+      break;
+    }
+    for (let i = 0; i < entry.length; i++) out.push(entry[i]);
+    if (prev && nextCode < 4096) {
+      dict[nextCode++] = prev.concat(entry[0]);
+      if (nextCode === (1 << codeSize) && codeSize < 12) codeSize++;
+    }
+    prev = entry;
+  }
+
+  // Handle interlacing
+  const rowMap = new Array(imgH);
+  if (interlaced) {
+    let srcRow = 0;
+    for (const [start, step] of [[0, 8], [4, 8], [2, 4], [1, 2]]) {
+      for (let y = start; y < imgH; y += step) rowMap[y] = srcRow++;
+    }
+  } else {
+    for (let y = 0; y < imgH; y++) rowMap[y] = y;
+  }
+
+  return {
+    w,
+    h,
+    getRgb: (x, y) => {
+      const lx = Math.max(0, Math.min(imgW - 1, x - imgLeft));
+      const ly = Math.max(0, Math.min(imgH - 1, y - imgTop));
+      const idx = out[rowMap[ly] * imgW + lx] || 0;
+      if (!ct || idx * 3 + 2 >= ct.length) return [255, 255, 255];
+      return [ct[idx * 3], ct[idx * 3 + 1], ct[idx * 3 + 2]];
+    }
+  };
+}
+
+function decodeImage(buf) {
+  if (buf.length >= 4 && buf.toString('ascii', 0, 3) === 'GIF') return decodeGif(buf);
+  return decodePng(buf);
+}
+
 // Pure-Node PNG decoder (supports 8-bit RGB, RGBA, and indexed PLTE)
 function decodePng(buf) {
   if (buf.length < 26 || buf.toString('ascii', 1, 4) !== 'PNG') {
@@ -162,7 +290,7 @@ function classifyRgb(r, g, b, isBills = false, year = 2025) {
 }
 
 // Sample the dominant non-background color inside a region of the 134x168 GUD thumbnail
-function sampleRegion(png, x1, y1, x2, y2, isBills, year) {
+function sampleRegion(png, x1, y1, x2, y2, isBills, year, allowBlack = false) {
   const counts = {};
   const rgbTotals = {};
   let total = 0;
@@ -170,10 +298,9 @@ function sampleRegion(png, x1, y1, x2, y2, isBills, year) {
   for (let y = y1; y <= y2; y++) {
     for (let x = x1; x <= x2; x++) {
       const [r, g, b] = png.getRgb(x, y);
-      // Skip pure white outer border ONLY for helmet? No, white uniforms ARE white!
-      // Instead skip the exact GUD neutral gray background (231,231,231) and dark outline pixels
+      // Skip the exact GUD neutral gray background (231,231,231)
       if (Math.abs(r - 231) <= 3 && Math.abs(g - 231) <= 3 && Math.abs(b - 231) <= 3) continue;
-      if (r < 25 && g < 25 && b < 25) continue; // black outline lines
+      if (!allowBlack && r < 25 && g < 25 && b < 25) continue; // skip outer outline lines when sampling wider boxes
       const token = classifyRgb(r, g, b, isBills, year);
       counts[token] = (counts[token] || 0) + 1;
       if (!rgbTotals[token]) rgbTotals[token] = [0, 0, 0];
@@ -211,11 +338,19 @@ function capitalize(s) {
 function buildBillsLabel(h, j, p, year, code) {
   const tags = [];
   const c = (code || '').toUpperCase();
-  if (c.includes('TB') || c.includes('AFL')) tags.push('throwback');
-  if (c.includes('CR') || (j === 'red' && year >= 2015)) tags.push('color-rush', 'alternate');
-  if (year === 2025 && (c.includes('RIV') || c.includes('E3'))) {
-    // Handle 2025 Cold Front Rivalries if present
+  const suffix = c.split('_').slice(2).join('_');
+  // 2025 Week 5 Cold Front (Rivalries) debut: 2025_BUF_L
+  if (year === 2025 && suffix === 'L') {
+    return {
+      hOverride: 'cold-front',
+      jOverride: 'ice-white',
+      pOverride: 'ice-white',
+      label: 'Cold Front (Rivalries)',
+      tags: ['rivalries', 'alternate', 'monochrome']
+    };
   }
+  if (suffix.includes('TB') || suffix.includes('AFL')) tags.push('throwback');
+  if (suffix.includes('CR') || (j === 'red' && year >= 2015)) tags.push('color-rush', 'alternate');
 
   // Monochrome check
   const jBase = (j === 'royal' || j === 'navy') ? 'blue' : j;
@@ -224,7 +359,7 @@ function buildBillsLabel(h, j, p, year, code) {
   else tags.push('contrast');
 
   // Clean human label
-  const hPrefix = h === 'red' ? 'Red Helmet · ' : (h === 'blue-charge' ? 'Blue Helmet · ' : '');
+  const hPrefix = h === 'red' ? 'Red Helmet · ' : (h === 'blue-charge' ? 'Blue Helmet · ' : (h === 'gray' ? 'Silver Helmet · ' : ''));
   if (j === 'white' && p === 'white') return { label: `${hPrefix}All White`, tags };
   if (j === 'royal' && p === 'royal') return { label: `${hPrefix}All Blue`, tags };
   if (j === 'navy' && p === 'navy') return { label: `${hPrefix}All Navy`, tags };
@@ -235,17 +370,17 @@ function buildBillsLabel(h, j, p, year, code) {
 
 function classifyOpponentTags(oppUni, oppIsHome, code) {
   const tags = [];
-  const c = (code || '').toUpperCase();
+  // Only inspect the uniform suffix after YEAR_TEAM_ (avoids matching Tampa Bay's "TB" prefix!)
+  const suffix = (code || '').toUpperCase().replace(/\.(PNG|GIF)$/i, '').split('_').slice(2).join('_');
   const isWhite = oppUni.j === 'white';
-  const isAlt = c.includes('TB') || c.includes('CR') || c.includes('ALT') || c.includes('RIV') || /_[DEFGHI]/.test(c);
 
   if (isWhite && oppIsHome) tags.push('white-at-home');
   else if (isWhite) tags.push('road-white');
   else tags.push('primary-dark');
 
-  if (c.includes('TB')) tags.push('throwback', 'alternate');
-  else if (c.includes('CR')) tags.push('color-rush', 'alternate');
-  else if (isAlt && !isWhite) tags.push('alternate');
+  if (suffix.includes('TB') || suffix.includes('AFL')) tags.push('throwback', 'alternate');
+  else if (suffix.includes('CR')) tags.push('color-rush', 'alternate');
+  else if (suffix.includes('RIV') || suffix.includes('ALT')) tags.push('alternate');
 
   return tags;
 }
@@ -394,11 +529,14 @@ async function main() {
     try {
       const url = `https://www.gridiron-uniforms.com/GUD/images/singles/th/${item.file}`;
       const buf = await fetchWithRetry(url, true);
-      const png = decodePng(buf);
-      // Sample front + back regions on standardized 134x168 GUD thumbnail
-      const h = sampleRegion(png, 22, 14, 38, 28, item.isBills, item.year);
-      const j = sampleRegion(png, 14, 46, 50, 58, item.isBills, item.year);
-      const p = sampleRegion(png, 18, 92, 46, 114, item.isBills, item.year);
+      const png = decodeImage(buf);
+      // Sample standardized 134x168 GUD thumbnail:
+      // Helmet crown: (22..38, 14..28)
+      // Jersey lower torso below numbers (avoids shoulder yokes like 2002-2010 white road!): (20..44, 77..82)
+      // Pants thighs: (18..46, 92..114)
+      const h = sampleRegion(png, 24, 15, 36, 26, item.isBills, item.year, true);
+      const j = sampleRegion(png, 24, 78, 40, 81, item.isBills, item.year, true);
+      const p = sampleRegion(png, 20, 94, 44, 112, item.isBills, item.year, true);
       pngColors.set(item.file, { h, j, p });
     } catch (err) {
       pngColors.set(item.file, { h: 'white', j: item.isBills ? 'royal' : 'white', p: 'white' });

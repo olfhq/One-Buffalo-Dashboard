@@ -59,6 +59,17 @@ assert.ok(modernCount > allenCount, 'Modern era must have more games than Allen 
 assert.ok(allTimeCount > modernCount, 'All-Time must have more games than Modern era');
 console.log(`[PASS] Era coverage verified (Allen=${allenCount}, Modern=${modernCount}, All-Time=${allTimeCount})`);
 
+// 5b. Data accuracy regressions (2002-2010 white road jerseys, Tampa Bay prefix, 2025 W5 Cold Front)
+const navyAwayWhite = uniforms.games.filter(g => g.era === 'navy-00s' && !g.home && g.buf?.j === 'white').length;
+assert.ok(navyAwayWhite >= 50, `Expected >= 50 white away jerseys in 2002-2010 navy era, got ${navyAwayWhite}`);
+const tbFalseThrowbacks = uniforms.games.filter(g => g.opp === 'TB' && (g.oppUni?.tags || []).includes('throwback')).length;
+assert.ok(tbFalseThrowbacks < 5, `Tampa Bay prefix 'TB' should not flag all Bucs games as throwbacks (found ${tbFalseThrowbacks})`);
+const cf2025 = uniforms.games.find(g => g.s === 2025 && g.w === 5);
+assert.strictEqual(cf2025?.buf?.h, 'cold-front', '2025 Week 5 vs NE must be tagged as Cold Front (Rivalries)');
+const bothWhiteCount = uniforms.games.filter(g => (g.buf?.j === 'white' || g.buf?.j === 'ice-white') && g.oppUni?.j === 'white').length;
+assert.strictEqual(bothWhiteCount, 0, `Expected 0 impossible Both-White NFL games, got ${bothWhiteCount}`);
+console.log(`[PASS] Historical accuracy checks verified (2002-2010 away white=${navyAwayWhite}, TB throwbacks=${tbFalseThrowbacks}, 2025 W5=Cold Front, bothWhite=${bothWhiteCount})`);
+
 // 6. Verify bills.html integration, shared.js tab registration & SVG renderer
 const sharedJs = fs.readFileSync(path.join(ROOT, 'assets', 'shared.js'), 'utf8');
 assert.ok(/VALID_TAB_IDS\s*=\s*\[[^\]]*'uniforms'/.test(sharedJs), 'assets/shared.js VALID_TAB_IDS must include uniforms');
