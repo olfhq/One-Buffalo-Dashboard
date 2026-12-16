@@ -675,12 +675,21 @@
   <script>
     let data = null;
     let liveBillsOverrideState = null;
+    let liveBillsOverrideIso = null;
     let liveSabresOverrideState = null;
+    let liveSabresOverrideIso = null;
     let liveBanditsOverrideState = null;
+    let liveBanditsOverrideIso = null;
     let livePollTimeout = null;
     async function checkLiveScores() {
       if (document.hidden) return;
       let anyLive = false;
+
+      if (typeof resolveTeamNextGame === 'function') {
+        if (data?.bills) data.bills.nextGame = resolveTeamNextGame(data.bills, 'bills');
+        if (data?.sabres) data.sabres.nextGame = resolveTeamNextGame(data.sabres, 'sabres');
+        if (data?.bandits) data.bandits.nextGame = resolveTeamNextGame(data.bandits, 'bandits');
+      }
 
       // 1. Live NFL Check (Bills)
       try {
@@ -692,7 +701,8 @@
             return comp?.competitors?.some(c => c.team?.abbreviation === 'BUF' || c.team?.id === '2' || c.team?.displayName === 'Buffalo Bills');
           });
 
-          const isMatchingBills = billsEv && isSameTeamGame(billsEv, data?.bills?.nextGame, 'BUF');
+          const isMatchingBills = billsEv && isSameTeamGame(billsEv, data?.bills?.nextGame, 'BUF') &&
+            (typeof shouldDisplayLiveEvent !== 'function' || shouldDisplayLiveEvent(billsEv));
 
           if (isMatchingBills) {
             const comp = billsEv.competitions[0];
@@ -711,6 +721,7 @@
             if (state === 'in') {
               anyLive = true;
               liveBillsOverrideState = 'in';
+              liveBillsOverrideIso = billsEv.date || comp.date || data?.bills?.nextGame?.isoTime || null;
               stopCountdown('bills-countdown');
               if (prefixEl) prefixEl.innerHTML = `<span class="live-pulse-badge"><span class="live-dot"></span> LIVE IN PROGRESS</span>`;
               if (countdownEl) {
@@ -750,6 +761,7 @@
               }
             } else if (state === 'post') {
               liveBillsOverrideState = 'post';
+              liveBillsOverrideIso = billsEv.date || comp.date || data?.bills?.nextGame?.isoTime || null;
               stopCountdown('bills-countdown');
               if (prefixEl) prefixEl.textContent = 'FINAL SCORE:';
               if (countdownEl) {
@@ -758,6 +770,7 @@
               }
               if (countdownLabelEl) {
                 countdownLabelEl.textContent = 'FINAL SCORE';
+                countdownLabelEl.style.color = 'var(--text-muted)';
               }
               if (nextOppEl && buf && opp) {
                 const oppName = opp.team?.shortDisplayName || opp.team?.displayName || 'Opponent';
@@ -776,30 +789,38 @@
               }
             } else {
               liveBillsOverrideState = null;
+              liveBillsOverrideIso = null;
             }
           } else if (liveBillsOverrideState) {
             liveBillsOverrideState = null;
+            liveBillsOverrideIso = null;
+            const bng = data?.bills?.nextGame;
             const prefixEl = document.getElementById('bills-matchup-prefix');
             const nextOppEl = document.getElementById('bills-next-opp');
             const countdownEl = document.getElementById('bills-countdown');
             const countdownLabelEl = document.getElementById('bills-countdown-label');
             const recordsEl = document.getElementById('bills-records');
             const winChanceEl = document.getElementById('bills-win-chance');
+            const timeEl = document.getElementById('bills-game-time');
+            const bcEl = document.getElementById('bills-broadcast');
             if (prefixEl) prefixEl.textContent = 'Next Matchup:';
-            if (nextOppEl && data?.bills?.nextGame) nextOppEl.textContent = data.bills.nextGame.opponent || 'Next Matchup';
-            if (recordsEl && data?.bills?.nextGame) recordsEl.textContent = data.bills.nextGame.matchupRecords || '';
-            if (winChanceEl && data?.bills?.nextGame) {
-              const prob = data.bills.nextGame.winChance || 60;
+            if (nextOppEl && bng) nextOppEl.textContent = bng.opponent || 'Next Matchup';
+            if (recordsEl && bng) recordsEl.textContent = bng.matchupRecords || '';
+            if (timeEl && bng) timeEl.textContent = bng.gameTime || '';
+            if (bcEl && bng) bcEl.textContent = (typeof bng.broadcast === 'object' ? bng.broadcast?.network : bng.broadcast) || 'CBS';
+            if (winChanceEl && bng) {
+              const prob = bng.winChance || 60;
               winChanceEl.textContent = `${prob}%`;
               winChanceEl.style.color = prob >= 60 ? '#34d399' : (prob >= 40 ? '#fbbf24' : '#f87171');
             }
+            if (countdownEl) countdownEl.style.color = '';
             if (countdownLabelEl) {
-              countdownLabelEl.textContent = 'KICKOFF COUNTDOWN';
-              countdownLabelEl.style.color = 'var(--text-muted)';
+              countdownLabelEl.textContent = 'Kickoff In';
+              countdownLabelEl.style.color = '';
             }
-            const billsIso = resolveGameIso(data?.bills?.nextGame);
+            const billsIso = resolveGameIso(bng);
             if (billsIso && countdownEl) {
-              startCountdown('bills-countdown', billsIso);
+              startCountdown('bills-countdown', billsIso, 'Kickoff In');
             }
           }
         }
@@ -817,7 +838,8 @@
             return comp?.competitors?.some(c => c.team?.abbreviation === 'BUF' || c.team?.id === '2' || c.team?.displayName === 'Buffalo Sabres');
           });
 
-          const isMatchingSabres = sabresEv && isSameTeamGame(sabresEv, data?.sabres?.nextGame, 'BUF');
+          const isMatchingSabres = sabresEv && isSameTeamGame(sabresEv, data?.sabres?.nextGame, 'BUF') &&
+            (typeof shouldDisplayLiveEvent !== 'function' || shouldDisplayLiveEvent(sabresEv));
 
           if (isMatchingSabres) {
             const comp = sabresEv.competitions[0];
@@ -836,6 +858,7 @@
             if (state === 'in') {
               anyLive = true;
               liveSabresOverrideState = 'in';
+              liveSabresOverrideIso = sabresEv.date || comp.date || data?.sabres?.nextGame?.isoTime || null;
               stopCountdown('sabres-countdown');
               if (prefixEl) prefixEl.innerHTML = `<span class="live-pulse-badge"><span class="live-dot"></span> LIVE IN PROGRESS</span>`;
               if (countdownEl) {
@@ -865,6 +888,7 @@
               }
             } else if (state === 'post') {
               liveSabresOverrideState = 'post';
+              liveSabresOverrideIso = sabresEv.date || comp.date || data?.sabres?.nextGame?.isoTime || null;
               stopCountdown('sabres-countdown');
               if (prefixEl) prefixEl.textContent = 'FINAL SCORE:';
               if (countdownEl) {
@@ -873,6 +897,7 @@
               }
               if (countdownLabelEl) {
                 countdownLabelEl.textContent = 'FINAL SCORE';
+                countdownLabelEl.style.color = 'var(--text-muted)';
               }
               if (nextOppEl && buf && opp) {
                 const oppName = opp.team?.shortDisplayName || opp.team?.displayName || (data?.sabres?.nextGame?.oppShortName || 'Opponent');
@@ -891,30 +916,38 @@
               }
             } else {
               liveSabresOverrideState = null;
+              liveSabresOverrideIso = null;
             }
           } else if (liveSabresOverrideState) {
             liveSabresOverrideState = null;
+            liveSabresOverrideIso = null;
+            const sng = data?.sabres?.nextGame;
             const prefixEl = document.getElementById('sabres-matchup-prefix');
             const nextOppEl = document.getElementById('sabres-next-opp');
             const countdownEl = document.getElementById('sabres-countdown');
             const countdownLabelEl = document.getElementById('sabres-countdown-label');
             const recordsEl = document.getElementById('sabres-records');
             const winChanceEl = document.getElementById('sabres-win-chance');
+            const timeEl = document.getElementById('sabres-game-time');
+            const bcEl = document.getElementById('sabres-broadcast');
             if (prefixEl) prefixEl.textContent = 'Next Matchup:';
-            if (nextOppEl && data?.sabres?.nextGame) nextOppEl.textContent = data.sabres.nextGame.opponent || 'Next Matchup';
-            if (recordsEl && data?.sabres?.nextGame) recordsEl.textContent = data.sabres.nextGame.matchupRecords || '';
-            if (winChanceEl && data?.sabres?.nextGame) {
-              const prob = data.sabres.nextGame.winChance || 52;
+            if (nextOppEl && sng) nextOppEl.textContent = sng.opponent || 'Next Matchup';
+            if (recordsEl && sng) recordsEl.textContent = sng.matchupRecords || '';
+            if (timeEl && sng) timeEl.textContent = sng.gameTime || '';
+            if (bcEl && sng) bcEl.textContent = sng.broadcast || 'MSG-B';
+            if (winChanceEl && sng) {
+              const prob = sng.winChance || 52;
               winChanceEl.textContent = `${prob}%`;
               winChanceEl.style.color = prob >= 60 ? '#34d399' : (prob >= 40 ? '#fbbf24' : '#f87171');
             }
+            if (countdownEl) countdownEl.style.color = '';
             if (countdownLabelEl) {
-              countdownLabelEl.textContent = 'PUCK DROP COUNTDOWN';
-              countdownLabelEl.style.color = 'var(--text-muted)';
+              countdownLabelEl.textContent = 'Puck Drop In';
+              countdownLabelEl.style.color = '';
             }
-            const sabresIso = resolveGameIso(data?.sabres?.nextGame);
+            const sabresIso = resolveGameIso(sng);
             if (sabresIso && countdownEl) {
-              startCountdown('sabres-countdown', sabresIso);
+              startCountdown('sabres-countdown', sabresIso, 'Puck Drop In');
             }
           }
         }
@@ -932,7 +965,8 @@
             return comp?.competitors?.some(c => c.team?.abbreviation === 'BUF' || c.team?.id === '125429' || c.team?.displayName === 'Buffalo Bandits');
           });
 
-          const isMatchingBandits = banditsEv && isSameTeamGame(banditsEv, data?.bandits?.nextGame, 'BUF');
+          const isMatchingBandits = banditsEv && isSameTeamGame(banditsEv, data?.bandits?.nextGame, 'BUF') &&
+            (typeof shouldDisplayLiveEvent !== 'function' || shouldDisplayLiveEvent(banditsEv));
 
           if (isMatchingBandits) {
             const comp = banditsEv.competitions[0];
@@ -951,6 +985,7 @@
             if (state === 'in') {
               anyLive = true;
               liveBanditsOverrideState = 'in';
+              liveBanditsOverrideIso = banditsEv.date || comp.date || data?.bandits?.nextGame?.isoTime || null;
               stopCountdown('bandits-countdown');
               if (prefixEl) prefixEl.innerHTML = `<span class="live-pulse-badge"><span class="live-dot"></span> LIVE IN PROGRESS</span>`;
               if (countdownEl) {
@@ -980,6 +1015,7 @@
               }
             } else if (state === 'post') {
               liveBanditsOverrideState = 'post';
+              liveBanditsOverrideIso = banditsEv.date || comp.date || data?.bandits?.nextGame?.isoTime || null;
               stopCountdown('bandits-countdown');
               if (prefixEl) prefixEl.textContent = 'FINAL SCORE:';
               if (countdownEl) {
@@ -988,6 +1024,7 @@
               }
               if (countdownLabelEl) {
                 countdownLabelEl.textContent = 'FINAL SCORE';
+                countdownLabelEl.style.color = 'var(--text-muted)';
               }
               if (nextOppEl && buf && opp) {
                 const oppName = opp.team?.shortDisplayName || opp.team?.displayName || (data?.bandits?.nextGame?.oppShortName || 'Opponent');
@@ -1006,30 +1043,40 @@
               }
             } else {
               liveBanditsOverrideState = null;
+              liveBanditsOverrideIso = null;
             }
           } else if (liveBanditsOverrideState) {
             liveBanditsOverrideState = null;
+            liveBanditsOverrideIso = null;
+            const bdng = data?.bandits?.nextGame;
             const prefixEl = document.getElementById('bandits-matchup-prefix');
             const nextOppEl = document.getElementById('bandits-next-opp');
             const countdownEl = document.getElementById('bandits-countdown');
             const countdownLabelEl = document.getElementById('bandits-countdown-label');
             const recordsEl = document.getElementById('bandits-records');
             const winChanceEl = document.getElementById('bandits-win-chance');
+            const timeEl = document.getElementById('bandits-game-time');
+            const bcEl = document.getElementById('bandits-broadcast');
+            const venueEl = document.getElementById('bandits-venue');
             if (prefixEl) prefixEl.textContent = 'Next Matchup:';
-            if (nextOppEl && data?.bandits?.nextGame) nextOppEl.textContent = data.bandits.nextGame.opponent || 'TBD';
-            if (recordsEl && data?.bandits?.nextGame) recordsEl.textContent = data.bandits.nextGame.matchupRecords || '';
-            if (winChanceEl && data?.bandits?.nextGame) {
-              const prob = data.bandits.nextGame.winChance || 54;
+            if (nextOppEl && bdng) nextOppEl.textContent = bdng.opponent || 'TBD';
+            if (recordsEl && bdng) recordsEl.textContent = bdng.matchupRecords || '';
+            if (timeEl && bdng) timeEl.textContent = bdng.gameTime || '';
+            if (bcEl && bdng) bcEl.textContent = bdng.broadcast || 'ESPN+';
+            if (venueEl && bdng) venueEl.textContent = bdng.venue || 'KeyBank Center, Buffalo, NY';
+            if (winChanceEl && bdng) {
+              const prob = bdng.winChance || 54;
               winChanceEl.textContent = `${prob}%`;
               winChanceEl.style.color = prob >= 60 ? '#34d399' : (prob >= 40 ? '#fbbf24' : '#f87171');
             }
+            if (countdownEl) countdownEl.style.color = '';
             if (countdownLabelEl) {
               countdownLabelEl.textContent = 'Faceoff In';
-              countdownLabelEl.style.color = 'var(--text-muted)';
+              countdownLabelEl.style.color = '';
             }
-            const banditsIso = resolveGameIso(data?.bandits?.nextGame);
+            const banditsIso = resolveGameIso(bdng);
             if (banditsIso && countdownEl) {
-              startCountdown('bandits-countdown', banditsIso);
+              startCountdown('bandits-countdown', banditsIso, 'Faceoff In');
             }
           }
         }
@@ -1052,7 +1099,7 @@
       const statusEl = document.getElementById('update-status');
 
       const FALLBACK_DATA = {
-  "updatedAt": "2026-12-15T11:00:39.583Z",
+  "updatedAt": "2026-12-16T11:16:57.432Z",
   "source": "http://www.playoffstatus.com and ESPN API",
   "theme": "regular",
   "billsTheme": "regular",
@@ -1086,7 +1133,7 @@
       "venue": "Highmark Stadium, Orchard Park, NY",
       "roof": "Open-Air Stadium",
       "surface": "Natural Grass",
-      "weather": "30°F, 3mph Wind, 8% PoP",
+      "weather": "29°F, 9mph Wind, 13% PoP",
       "window": "SPECIAL",
       "windowLabel": "NFL on CBS",
       "windowBadge": "NFL on CBS",
@@ -1174,62 +1221,62 @@
   },
   "sabres": {
     "team": "Buffalo Sabres",
-    "makePlayoffs": 34,
-    "winDivision": 16,
-    "wildcard": 18,
-    "tragicNumber": "87 PTS",
-    "projectedPoints": 87,
-    "cutlinePoints": 95,
+    "makePlayoffs": 35,
+    "winDivision": 18,
+    "wildcard": 17,
+    "tragicNumber": "89 PTS",
+    "projectedPoints": 89,
+    "cutlinePoints": 97,
     "magicNumber": null,
     "clinchAlert": {
       "active": false,
       "scenario": "No clinching scenarios available this week."
     },
     "nextGame": {
-      "opponent": "vs. Calgary",
-      "oppShortName": "Calgary",
-      "gameTime": "Tue, Dec 15 • 7:00 PM ET",
-      "isoTime": "2026-12-16T00:00:00Z",
-      "winChance": 62,
-      "matchupRecords": "Sabres (15-13-5, 35 pts, W2) vs. Calgary (14-18-2, 30 pts, L1)",
+      "opponent": "vs. Montréal",
+      "oppShortName": "Montréal",
+      "gameTime": "Fri, Dec 18 • 7:30 PM ET",
+      "isoTime": "2026-12-19T00:30:00Z",
+      "winChance": 51,
+      "matchupRecords": "Sabres (16-13-5, 37 pts, W3) vs. Montréal (17-12-6, 40 pts, W2)",
       "broadcast": "MSG-B",
       "announcers": "Dan Dunleavy, Rob Ray",
       "venue": "KeyBank Center, Buffalo, NY",
       "statusState": "pre",
-      "statusDetail": "Tue, Dec 15 • 7:00 PM ET",
+      "statusDetail": "Fri, Dec 18 • 7:30 PM ET",
       "bufScore": "",
       "oppScore": "",
       "liveScore": null,
-      "ifWin": 40,
-      "ifLoss": 29,
+      "ifWin": 41,
+      "ifLoss": 30,
       "leverage": 11,
       "restAdvantage": {
-        "sabresDays": 1,
+        "sabresDays": 3,
         "oppDays": 2,
-        "summary": "Calgary +1 (Sabres on Back-to-Back)"
+        "summary": "Sabres +1 (3d vs 2d Rest)"
       },
       "specialTeams": {
-        "sabres": "PP: 14.4% (31st) | PK: 73.8% (26th)",
-        "opp": "PP: 20.2% (22nd) | PK: 80.8% (11th)",
-        "advantage": "Calgary Special Teams Edge (+12.8% Net Margin)"
+        "sabres": "PP: 14.0% (31st) | PK: 74.5% (26th)",
+        "opp": "PP: 17.5% (29th) | PK: 79.7% (14th)",
+        "advantage": "Montréal Special Teams Edge (+8.6% Net Margin)"
       }
     },
     "divisionRadar": [
       {
         "team": "Senators",
-        "pct": 92
+        "pct": 91
       },
       {
         "team": "Panthers",
-        "pct": 82
+        "pct": 78
       },
       {
         "team": "Lightning",
-        "pct": 74
+        "pct": 67
       },
       {
         "team": "Sabres",
-        "pct": 34
+        "pct": 35
       }
     ],
     "seedDistribution": [
@@ -1239,15 +1286,15 @@
       },
       {
         "seed": "Div 2",
-        "pct": 5
+        "pct": 6
       },
       {
         "seed": "Div 3",
-        "pct": 9
+        "pct": 10
       },
       {
         "seed": "Wildcard 1",
-        "pct": 8
+        "pct": 7
       },
       {
         "seed": "Wildcard 2",
@@ -1260,11 +1307,11 @@
         "pct": 7
       },
       {
-        "team": "Florida Panthers",
-        "pct": 6
+        "team": "Carolina Hurricanes",
+        "pct": 7
       },
       {
-        "team": "Carolina Hurricanes",
+        "team": "Florida Panthers",
         "pct": 6
       }
     ]

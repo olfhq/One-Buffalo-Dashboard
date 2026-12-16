@@ -132,7 +132,7 @@ function capColor(c) {
   return map[c] || (c ? c.charAt(0).toUpperCase() + c.slice(1) : '');
 }
 
-function buildBillsComboFromText(rawText) {
+function buildBillsComboFromText(rawText, isHomeHint = null) {
   const t = (rawText || '').toLowerCase();
   if (t.includes('nickel city')) {
     return { h: 'blue-charge', j: 'gray', p: 'gray', label: 'Nickel City (All Gray)', tags: ['alternate', 'monochrome'] };
@@ -143,11 +143,21 @@ function buildBillsComboFromText(rawText) {
   if (t.includes('red helmet') && (t.includes('all red') || t.includes('red alternate') || t.includes('color rush'))) {
     return { h: 'red', j: 'red', p: 'red', label: 'Red Helmet · All Red', tags: ['alternate', 'color-rush', 'monochrome'] };
   }
+  if (t.includes('red helmet') && t.includes('blue')) {
+    const allBlue = t.includes('all blue') || t.includes('blue pants');
+    return allBlue
+      ? { h: 'red', j: 'royal', p: 'royal', label: 'Red Helmet · All Blue', tags: ['alternate', 'monochrome'] }
+      : { h: 'red', j: 'royal', p: 'white', label: 'Red Helmet · Royal Blue on White', tags: ['alternate', 'contrast'] };
+  }
   if (t.includes('red helmet') && t.includes('white')) {
     return { h: 'red', j: 'white', p: 'white', label: 'Red Helmet · All White', tags: ['alternate', 'monochrome'] };
   }
   if (t.includes('red helmet')) {
-    return { h: 'red', j: 'white', p: 'white', label: 'Red Helmet · All White', tags: ['alternate', 'monochrome'] };
+    // Infer jersey from home/away context when ColorWay only specifies "Red Helmet"
+    const isHome = isHomeHint !== null ? isHomeHint : /^vs\b/i.test(t.trim());
+    return isHome
+      ? { h: 'red', j: 'royal', p: 'white', label: 'Red Helmet · Royal Blue on White', tags: ['alternate', 'contrast'] }
+      : { h: 'red', j: 'white', p: 'white', label: 'Red Helmet · All White', tags: ['alternate', 'monochrome'] };
   }
   if (t.includes('red alternate') || t.includes('color rush') || t.includes('all red')) {
     return { h: 'red', j: 'red', p: 'red', label: 'Red Helmet · All Red', tags: ['alternate', 'color-rush', 'monochrome'] };
@@ -318,12 +328,15 @@ async function fetchGud2026() {
       const oppIsHome = !g.home;
       const isWhite = oc.j === 'white';
       const oppSuffix = oppCode.toUpperCase().replace(/\.(PNG|GIF)$/i, '').split('_').slice(2).join('_');
+      const isTbaPlaceholder = oppSuffix.includes('TBA');
       if (isWhite && oppIsHome) oppTags.push('white-at-home');
       else if (isWhite) oppTags.push('road-white');
       else oppTags.push('primary-dark');
-      if (oppSuffix.includes('TB') || oppSuffix.includes('AFL')) oppTags.push('throwback', 'alternate');
-      else if (oppSuffix.includes('CR')) oppTags.push('color-rush', 'alternate');
-      else if (oppSuffix.includes('RIV') || oppSuffix.includes('ALT')) oppTags.push('alternate');
+      if (!isTbaPlaceholder) {
+        if (/TB(?!A)|AFL/.test(oppSuffix)) oppTags.push('throwback', 'alternate');
+        else if (oppSuffix.includes('CR')) oppTags.push('color-rush', 'alternate');
+        else if (oppSuffix.includes('RIV') || oppSuffix.includes('ALT')) oppTags.push('alternate');
+      }
 
       const oppLabel = oppTags.includes('white-at-home')
         ? 'White at Home'
@@ -340,7 +353,9 @@ async function fetchGud2026() {
       oppUni = { h: oc.h, j: oc.j, p: oc.p, label: oppLabel, tags: Array.from(new Set(oppTags)), code: oppCode };
     }
 
-    byWeek[g.w] = { buf, oppUni, status: 'confirmed' };
+    const bufSuffix = bufCode.toUpperCase().replace(/\.(PNG|GIF)$/i, '').split('_').slice(2).join('_');
+    const isGudConfirmed = !bufSuffix.includes('TBA');
+    byWeek[g.w] = { buf, oppUni, status: isGudConfirmed ? 'confirmed' : 'expected' };
   }
   return byWeek;
 }
@@ -423,10 +438,10 @@ async function updateBillsUniforms(billsData) {
     } else if (cw && cw.buf && (cw.buf.tags.includes('alternate') || cw.buf.tags.includes('rivalries'))) {
       // ColorWay accurately labels 2026 special looks (Nickel City, Cold Front, Red Helmet)
       buf = cw.buf;
-      status = gud ? 'confirmed' : cw.status;
+      status = (gud && gud.status === 'confirmed') ? 'confirmed' : cw.status;
     } else if (gud && gud.buf) {
       buf = gud.buf;
-      status = 'confirmed';
+      status = gud.status || 'confirmed';
     } else if (cw && cw.buf) {
       buf = cw.buf;
       status = cw.status;

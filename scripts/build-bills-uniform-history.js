@@ -378,9 +378,11 @@ function classifyOpponentTags(oppUni, oppIsHome, code) {
   else if (isWhite) tags.push('road-white');
   else tags.push('primary-dark');
 
-  if (suffix.includes('TB') || suffix.includes('AFL')) tags.push('throwback', 'alternate');
-  else if (suffix.includes('CR')) tags.push('color-rush', 'alternate');
-  else if (suffix.includes('RIV') || suffix.includes('ALT')) tags.push('alternate');
+  if (!suffix.includes('TBA')) {
+    if (/TB(?!A)|AFL/.test(suffix)) tags.push('throwback', 'alternate');
+    else if (suffix.includes('CR')) tags.push('color-rush', 'alternate');
+    else if (suffix.includes('RIV') || suffix.includes('ALT')) tags.push('alternate');
+  }
 
   return tags;
 }

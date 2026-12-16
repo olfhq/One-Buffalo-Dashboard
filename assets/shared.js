@@ -49,12 +49,32 @@
           continue;
         }
         if (diff <= 0) {
-          if (el.innerHTML !== '<span class="live-dot"></span> LIVE NOW') {
-            el.innerHTML = '<span class="live-dot"></span> LIVE NOW';
-            el.style.color = '#10b981';
+          const labelEl = typeof document !== 'undefined' ? document.getElementById(`${id}-label`) : null;
+          if (diff <= -4 * 3600 * 1000) {
+            if (el.textContent !== 'FINAL') {
+              el.textContent = 'FINAL';
+              el.style.color = '#fff';
+            }
+            if (labelEl) {
+              labelEl.textContent = 'FINAL SCORE';
+              labelEl.style.color = 'var(--text-muted)';
+            }
+          } else {
+            if (el.innerHTML !== '<span class="live-dot"></span> LIVE NOW') {
+              el.innerHTML = '<span class="live-dot"></span> LIVE NOW';
+              el.style.color = '#10b981';
+            }
+            if (labelEl && labelEl.textContent !== 'LIVE GAME CLOCK') {
+              labelEl.textContent = 'LIVE GAME CLOCK';
+              labelEl.style.color = '#10b981';
+            }
           }
           activeCountdowns.delete(id);
           continue;
+        }
+
+        if (el.style.color) {
+          el.style.color = '';
         }
 
         const days = Math.floor(diff / (1000 * 60 * 60 * 24));
@@ -76,10 +96,30 @@
       }
     }
 
-    function startCountdown(elementId, targetIso) {
+    function getDefaultCountdownLabel(elementId) {
+      const id = String(elementId || '').toLowerCase();
+      if (id.includes('bills')) return 'Kickoff In';
+      if (id.includes('sabres')) return 'Puck Drop In';
+      if (id.includes('bandits')) return 'Faceoff In';
+      return '';
+    }
+
+    function startCountdown(elementId, targetIso, defaultLabel) {
       if (!elementId || !targetIso) return;
       const targetMs = new Date(targetIso).getTime();
       if (isNaN(targetMs)) return;
+      if (typeof document !== 'undefined' && targetMs > Date.now()) {
+        const el = document.getElementById(elementId);
+        if (el) el.style.color = '';
+        const labelEl = document.getElementById(`${elementId}-label`);
+        if (labelEl) {
+          labelEl.style.color = '';
+          const fallbackLabel = defaultLabel || getDefaultCountdownLabel(elementId);
+          if (fallbackLabel) {
+            labelEl.textContent = fallbackLabel;
+          }
+        }
+      }
       activeCountdowns.set(elementId, targetMs);
       updateAllCountdowns();
       if (!globalCountdownInterval && activeCountdowns.size > 0) {
@@ -910,10 +950,169 @@
       return Boolean(matches);
     }
 
+    // Format any Date or ISO timestamp into YYYY-MM-DD in America/New_York (handles EST/EDT)
+    function getEasternDateKey(input) {
+      try {
+        const d = input instanceof Date ? input : new Date(input);
+        if (isNaN(d.getTime())) return null;
+        const parts = new Intl.DateTimeFormat('en-US', {
+          timeZone: 'America/New_York',
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit'
+        }).formatToParts(d);
+        const y = parts.find(p => p.type === 'year')?.value;
+        const m = parts.find(p => p.type === 'month')?.value;
+        const day = parts.find(p => p.type === 'day')?.value;
+        return (y && m && day) ? `${y}-${m}-${day}` : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    // Keep completed game results until Midnight Eastern Time of game day, then expire to next game
+    function isGameResultExpiredEt(game, nowDate = new Date()) {
+      if (!game || game.statusState === 'in') return false;
+      const iso = resolveGameIso(game);
+      if (!iso) return false;
+      const gameEt = getEasternDateKey(iso);
+      const todayEt = getEasternDateKey(nowDate);
+      if (!gameEt || !todayEt || todayEt <= gameEt) return false;
+
+      if (game.statusState === 'post') return true;
+      const startMs = new Date(iso).getTime();
+      if (!isNaN(startMs) && (nowDate.getTime() - startMs) > 4 * 3600 * 1000) {
+        return true;
+      }
+      return false;
+    }
+
+    // Only allow live scoreboard 'post' events to override the hero card through 11:59:59 PM Eastern Time on game day
+    function shouldDisplayLiveEvent(event, nowDate = new Date()) {
+      if (!event) return false;
+      const comp = event.competitions?.[0];
+      const state = comp?.status?.type?.state;
+      if (state === 'in') return true;
+      if (state === 'post') {
+        const evDate = event.date || comp?.date;
+        if (!evDate) return true;
+        const evEt = getEasternDateKey(evDate);
+        const todayEt = getEasternDateKey(nowDate);
+        return Boolean(evEt && todayEt && todayEt <= evEt);
+      }
+      return false;
+    }
+
+    // Resolve active hero game: keep completed results until Midnight Eastern Time, then flip to next scheduled game
+    function resolveTeamNextGame(teamData, teamKind = 'bills', nowDate = new Date()) {
+      if (!teamData || !teamData.nextGame) return teamData?.nextGame || null;
+      if (!isGameResultExpiredEt(teamData.nextGame, nowDate)) {
+        return teamData.nextGame;
+      }
+
+      if (teamData.upcomingGame && !isGameResultExpiredEt(teamData.upcomingGame, nowDate)) {
+        return {
+          ...teamData.nextGame,
+          ...teamData.upcomingGame,
+          statusState: teamData.upcomingGame.statusState || 'pre',
+          bufScore: '',
+          oppScore: '',
+          liveScore: null
+        };
+      }
+
+      if (Array.isArray(teamData.seasonSchedule)) {
+        const nextSched = teamData.seasonSchedule.find(g => {
+          if (!g || g.isBye || g.statusState === 'post') return false;
+          const candidateIso = g.isoTime || g.date;
+          return !isGameResultExpiredEt({ ...g, isoTime: candidateIso, statusState: g.statusState || 'pre' }, nowDate);
+        });
+        if (nextSched) {
+          const iso = nextSched.isoTime || nextSched.date;
+          const prefix = nextSched.isHome ? 'vs.' : '@';
+          const oppDisplay = teamKind === 'bandits'
+            ? (nextSched.opponent || nextSched.oppShortName || 'Opponent')
+            : (nextSched.oppShortName || nextSched.opponent || 'Opponent');
+          const gameTime = (nextSched.dayOfWeek && nextSched.dateFormatted && nextSched.timeFormatted)
+            ? `${nextSched.dayOfWeek}, ${nextSched.dateFormatted} • ${nextSched.timeFormatted}`
+            : (nextSched.gameTime || '');
+          const bufHalf = (teamData.nextGame.matchupRecords || '').split(/\s+vs\.?\s+/i)[0];
+          const matchupRecords = bufHalf
+            ? `${bufHalf} vs. ${nextSched.oppShortName || nextSched.opponent || oppDisplay}`
+            : '';
+
+          return {
+            ...teamData.nextGame,
+            opponent: `${prefix} ${oppDisplay}`,
+            oppShortName: nextSched.oppShortName || nextSched.opponent || teamData.nextGame.oppShortName,
+            oppFullName: nextSched.opponent || nextSched.oppShortName || teamData.nextGame.oppFullName,
+            oppId: nextSched.oppId || '',
+            oppAbbrev: nextSched.oppAbbrev || '',
+            isHome: Boolean(nextSched.isHome),
+            gameTime,
+            isoTime: iso,
+            matchupRecords,
+            broadcast: nextSched.broadcast || teamData.nextGame.broadcast,
+            venue: nextSched.venue || teamData.nextGame.venue,
+            uniforms: nextSched.uniforms ? { week: nextSched.week, ...nextSched.uniforms } : teamData.nextGame.uniforms,
+            statusState: 'pre',
+            statusDetail: gameTime || 'Scheduled',
+            bufScore: '',
+            oppScore: '',
+            liveScore: null
+          };
+        }
+      }
+
+      return teamData.nextGame;
+    }
+
+    function getMsUntilEasternMidnight(nowDate = new Date()) {
+      try {
+        const parts = new Intl.DateTimeFormat('en-US', {
+          timeZone: 'America/New_York',
+          hour12: false,
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit'
+        }).formatToParts(nowDate);
+        const h = parseInt(parts.find(p => p.type === 'hour')?.value || '0', 10) % 24;
+        const m = parseInt(parts.find(p => p.type === 'minute')?.value || '0', 10);
+        const s = parseInt(parts.find(p => p.type === 'second')?.value || '0', 10);
+        const elapsedMs = ((h * 3600) + (m * 60) + s) * 1000 + nowDate.getMilliseconds();
+        const remainingMs = (24 * 3600 * 1000) - elapsedMs;
+        return Math.max(1000, remainingMs + 750);
+      } catch (e) {
+        return 60 * 1000;
+      }
+    }
+
+    let easternMidnightTimer = null;
+    function scheduleEasternMidnightRollover(onRollover) {
+      if (typeof onRollover !== 'function') return;
+      if (easternMidnightTimer) clearTimeout(easternMidnightTimer);
+      const waitMs = getMsUntilEasternMidnight(new Date());
+      easternMidnightTimer = setTimeout(() => {
+        try {
+          onRollover();
+        } finally {
+          scheduleEasternMidnightRollover(onRollover);
+        }
+      }, waitMs);
+    }
+
     if (typeof module !== 'undefined' && module.exports) {
       module.exports = {
         isSameTeamGame,
         resolveGameIso,
+        getEasternDateKey,
+        isGameResultExpiredEt,
+        shouldDisplayLiveEvent,
+        resolveTeamNextGame,
+        getMsUntilEasternMidnight,
+        startCountdown,
+        stopCountdown,
+        updateAllCountdowns,
         compareEfficiencyRow,
         renderEfficiencyRows,
         renderSeedDistribution,
