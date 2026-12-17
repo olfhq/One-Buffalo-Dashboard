@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T05:03:23.536Z",
+  "updatedAt": "2026-12-17T11:00:39.495Z",
   "source": "http://www.playoffstatus.com and ESPN API",
   "theme": "regular",
   "billsTheme": "regular",
@@ -33,7 +33,7 @@
       "venue": "Highmark Stadium, Orchard Park, NY",
       "roof": "Open-Air Stadium",
       "surface": "Natural Grass",
-      "weather": "30°F, 11mph Wind, 18% PoP",
+      "weather": "30°F, 10mph Wind, 29% PoP",
       "window": "SPECIAL",
       "windowLabel": "NFL on CBS",
       "windowBadge": "NFL on CBS",
@@ -1266,7 +1266,7 @@
         "venue": "Lincoln Financial Field, Philadelphia, PA",
         "roof": "Open-Air Stadium",
         "surface": "Natural Grass (Desso)",
-        "weather": "41°F, 5mph Wind, 0% PoP",
+        "weather": "40°F, 5mph Wind, 0% PoP",
         "window": "SPECIAL",
         "windowLabel": "Sat Football Window",
         "windowBadge": "Marquee Broadcast",
@@ -1293,7 +1293,7 @@
         "venue": "Lambeau Field, Green Bay, WI",
         "roof": "Open-Air Stadium",
         "surface": "Natural Grass (SISGrass)",
-        "weather": "39°F, 12mph Wind, 2% PoP",
+        "weather": "40°F, 12mph Wind, 4% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -1320,7 +1320,7 @@
         "venue": "Nissan Stadium, Nashville, TN",
         "roof": "Open-Air Stadium",
         "surface": "Matrix Helix Turf",
-        "weather": "52°F, 6mph Wind, 0% PoP",
+        "weather": "52°F, 7mph Wind, 0% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -1347,7 +1347,7 @@
         "venue": "MetLife Stadium, East Rutherford, NJ",
         "roof": "Open-Air Stadium",
         "surface": "FieldTurf CORE",
-        "weather": "42°F, 11mph Wind, 1% PoP",
+        "weather": "44°F, 9mph Wind, 0% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -1374,7 +1374,7 @@
         "venue": "Acrisure Stadium, Pittsburgh, PA",
         "roof": "Open-Air Stadium",
         "surface": "Natural Kentucky Bluegrass",
-        "weather": "41°F, 9mph Wind, 13% PoP",
+        "weather": "43°F, 11mph Wind, 9% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -1386,8 +1386,8 @@
         "homeName": "Pittsburgh Steelers",
         "homeRecord": "8-5, L1",
         "homeScore": "0",
-        "homeWinChance": 56,
-        "awayWinChance": 44,
+        "homeWinChance": 55,
+        "awayWinChance": 45,
         "verdict": "SEEDING WATCH",
         "impactClass": "good",
         "target": "Root for Baltimore Ravens",
@@ -1401,7 +1401,7 @@
         "venue": "Raymond James Stadium, Tampa, FL",
         "roof": "Open-Air Stadium",
         "surface": "Natural Bermuda Grass",
-        "weather": "60°F, 6mph Wind, 0% PoP",
+        "weather": "61°F, 7mph Wind, 0% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -1428,7 +1428,7 @@
         "venue": "Northwest Stadium, Landover, MD",
         "roof": "Open-Air Stadium",
         "surface": "Natural Bermuda Grass",
-        "weather": "48°F, 12mph Wind, 0% PoP",
+        "weather": "47°F, 9mph Wind, 0% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -1455,7 +1455,7 @@
         "venue": "Bank of America Stadium, Charlotte, NC",
         "roof": "Open-Air Stadium",
         "surface": "FieldTurf",
-        "weather": "52°F, 4mph Wind, 0% PoP",
+        "weather": "51°F, 5mph Wind, 0% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -1521,8 +1521,8 @@
         "homeName": "Arizona Cardinals",
         "homeRecord": "4-9, W1",
         "homeScore": "0",
-        "homeWinChance": 34,
-        "awayWinChance": 66,
+        "homeWinChance": 33,
+        "awayWinChance": 67,
         "verdict": "AFC EAST WATCH",
         "impactClass": "bad",
         "target": "Root for Arizona Cardinals",
@@ -1617,7 +1617,7 @@
         "venue": "Arrowhead Stadium, Kansas City, MO",
         "roof": "Open-Air Stadium",
         "surface": "Natural Bermuda Grass",
-        "weather": "58°F, 19mph Wind, 3% PoP",
+        "weather": "59°F, 23mph Wind, 3% PoP",
         "window": "MNF",
         "windowLabel": "Monday Night Football",
         "windowBadge": "ESPN / ABC Prime Time",
@@ -1640,9 +1640,9 @@
   },
   "sabres": {
     "team": "Buffalo Sabres",
-    "makePlayoffs": 35,
+    "makePlayoffs": 36,
     "winDivision": 18,
-    "wildcard": 17,
+    "wildcard": 18,
     "tragicNumber": "89 PTS",
     "projectedPoints": 89,
     "cutlinePoints": 97,
@@ -1666,8 +1666,8 @@
       "bufScore": "",
       "oppScore": "",
       "liveScore": null,
-      "ifWin": 41,
-      "ifLoss": 30,
+      "ifWin": 42,
+      "ifLoss": 31,
       "leverage": 11,
       "restAdvantage": {
         "sabresDays": 3,
@@ -1675,40 +1675,40 @@
         "summary": "Sabres +1 (3d vs 2d Rest)"
       },
       "specialTeams": {
-        "sabres": "PP: 14.0% (31st) | PK: 74.5% (26th)",
-        "opp": "PP: 17.5% (29th) | PK: 79.7% (14th)",
-        "advantage": "Montréal Special Teams Edge (+8.6% Net Margin)"
+        "sabres": "PP: 19.5% (17th) | PK: 81.2% (11th)",
+        "opp": "PP: 15.6% (26th) | PK: 78.9% (19th)",
+        "advantage": "Sabres Special Teams Edge (+6.2% Net Margin)"
       },
       "efficiency": [
         {
           "metric": "Goals / Game",
-          "sabres": "3.18 (14th)",
-          "opp": "2.83 (23rd)"
+          "sabres": "3.18 (16th)",
+          "opp": "2.89 (24th)"
         },
         {
           "metric": "Goals Against / Game",
-          "sabres": "3.26 (22nd)",
-          "opp": "2.97 (13th)"
+          "sabres": "3.32 (23rd)",
+          "opp": "2.97 (10th)"
         },
         {
           "metric": "Power Play %",
-          "sabres": "14.0% (31st)",
-          "opp": "17.5% (29th)"
+          "sabres": "19.5% (17th)",
+          "opp": "15.6% (26th)"
         },
         {
           "metric": "Penalty Kill %",
-          "sabres": "74.5% (26th)",
-          "opp": "79.7% (14th)"
+          "sabres": "81.2% (11th)",
+          "opp": "78.9% (19th)"
         },
         {
           "metric": "Shots / Game",
-          "sabres": "26.9 (18th)",
-          "opp": "27.4 (16th)"
+          "sabres": "29.8 (15th)",
+          "opp": "28.5 (20th)"
         },
         {
           "metric": "Faceoff Win %",
-          "sabres": "46.7% (30th)",
-          "opp": "53.1% (7th)"
+          "sabres": "48.2% (22nd)",
+          "opp": "49.8% (16th)"
         }
       ],
       "injuries": [
@@ -1741,6 +1741,13 @@
           "team": "Sabres"
         },
         {
+          "player": "Matt Grzelcyk",
+          "pos": "D",
+          "status": "Injured Reserve",
+          "injury": "Lower Body",
+          "team": "Sabres"
+        },
+        {
           "player": "Ivan Demidov",
           "pos": "RW",
           "status": "Out",
@@ -1766,19 +1773,19 @@
     "divisionRadar": [
       {
         "team": "Senators",
-        "pct": 91
+        "pct": 92
       },
       {
         "team": "Panthers",
-        "pct": 78
+        "pct": 80
       },
       {
         "team": "Lightning",
-        "pct": 67
+        "pct": 69
       },
       {
         "team": "Sabres",
-        "pct": 35
+        "pct": 36
       }
     ],
     "seedDistribution": [
@@ -1796,7 +1803,7 @@
       },
       {
         "seed": "Wildcard 1",
-        "pct": 7
+        "pct": 8
       },
       {
         "seed": "Wildcard 2",
@@ -1806,7 +1813,7 @@
     "opponents": [
       {
         "team": "Ottawa Senators",
-        "pct": 7
+        "pct": 8
       },
       {
         "team": "Carolina Hurricanes",
@@ -4211,10 +4218,10 @@
         "awayRecord": "15-12-7, L1",
         "awayScore": "",
         "homeName": "Vegas Golden Knights",
-        "homeRecord": "19-8-7, OT1",
+        "homeRecord": "19-8-8, OT2",
         "homeScore": "",
-        "homeWinChance": 66,
-        "awayWinChance": 34,
+        "homeWinChance": 65,
+        "awayWinChance": 35,
         "verdict": "WILD CARD WATCH",
         "impactClass": "neutral",
         "target": "Root for Vegas Golden Knights in Regulation",
@@ -4571,10 +4578,10 @@
         "awayRecord": "26-4-3, W5",
         "awayScore": "",
         "homeName": "Vegas Golden Knights",
-        "homeRecord": "19-8-7, OT1",
+        "homeRecord": "19-8-8, OT2",
         "homeScore": "",
-        "homeWinChance": 32,
-        "awayWinChance": 68,
+        "homeWinChance": 31,
+        "awayWinChance": 69,
         "verdict": "WILD CARD WATCH",
         "impactClass": "neutral",
         "target": "Root for Vegas Golden Knights in Regulation",
@@ -5548,11 +5555,11 @@
       },
       {
         "id": "401931362",
-        "isoTime": "2026-12-19T03:00Z",
+        "isoTime": "2026-12-19T02:00Z",
         "dateFormatted": "Dec 18",
-        "timeFormatted": "10:00 PM ET",
+        "timeFormatted": "9:00 PM ET",
         "statusState": "pre",
-        "statusDetail": "10:00 PM ET",
+        "statusDetail": "9:00 PM ET",
         "awayTeam": "Georgia Swarm",
         "awayShort": "Swarm",
         "awayAbbrev": "GA",
@@ -5635,11 +5642,11 @@
       },
       {
         "id": "401931365",
-        "isoTime": "2026-12-20T02:00Z",
+        "isoTime": "2026-12-20T01:00Z",
         "dateFormatted": "Dec 19",
-        "timeFormatted": "9:00 PM ET",
+        "timeFormatted": "8:00 PM ET",
         "statusState": "pre",
-        "statusDetail": "9:00 PM ET",
+        "statusDetail": "8:00 PM ET",
         "awayTeam": "Colorado Mammoth",
         "awayShort": "Mammoth",
         "awayAbbrev": "COL",
