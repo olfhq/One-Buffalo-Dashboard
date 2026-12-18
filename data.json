@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T05:00:51.893Z",
+  "updatedAt": "2026-12-18T11:00:37.138Z",
   "source": "http://www.playoffstatus.com and ESPN API",
   "theme": "regular",
   "billsTheme": "regular",
@@ -9,8 +9,8 @@
   "bills": {
     "team": "Buffalo Bills",
     "makePlayoffs": 100,
-    "winDivision": 100,
-    "seed1": 61,
+    "winDivision": 99,
+    "seed1": 60,
     "magicNumber": "1",
     "clinchAlert": {
       "active": false,
@@ -33,7 +33,7 @@
       "venue": "Highmark Stadium, Orchard Park, NY",
       "roof": "Open-Air Stadium",
       "surface": "Natural Grass",
-      "weather": "30°F, 12mph Wind, 8% PoP",
+      "weather": "31°F, 9mph Wind, 13% PoP",
       "window": "SPECIAL",
       "windowLabel": "NFL on CBS",
       "windowBadge": "NFL on CBS",
@@ -204,7 +204,7 @@
     "divisionRadar": [
       {
         "team": "Bills",
-        "pct": 100
+        "pct": 99
       },
       {
         "team": "Patriots",
@@ -222,7 +222,7 @@
     "seedDistribution": [
       {
         "seed": "#1 Seed",
-        "pct": 61
+        "pct": 60
       },
       {
         "seed": "#2 Seed",
@@ -256,7 +256,7 @@
       },
       {
         "team": "New England Patriots",
-        "pct": 8
+        "pct": 9
       },
       {
         "team": "Pittsburgh Steelers",
@@ -888,7 +888,7 @@
         "venue": "Lincoln Financial Field, Philadelphia, PA",
         "roof": "Open-Air Stadium",
         "surface": "Natural Grass (Desso)",
-        "weather": "37°F, 5mph Wind, 0% PoP",
+        "weather": "35°F, 4mph Wind, 0% PoP",
         "window": "SPECIAL",
         "windowLabel": "Sat Football Window",
         "windowBadge": "Marquee Broadcast",
@@ -915,7 +915,7 @@
         "venue": "Lambeau Field, Green Bay, WI",
         "roof": "Open-Air Stadium",
         "surface": "Natural Grass (SISGrass)",
-        "weather": "38°F, 12mph Wind, 13% PoP",
+        "weather": "39°F, 13mph Wind, 14% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -942,7 +942,7 @@
         "venue": "Nissan Stadium, Nashville, TN",
         "roof": "Open-Air Stadium",
         "surface": "Matrix Helix Turf",
-        "weather": "53°F, 7mph Wind, 0% PoP",
+        "weather": "53°F, 8mph Wind, 0% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -969,7 +969,7 @@
         "venue": "MetLife Stadium, East Rutherford, NJ",
         "roof": "Open-Air Stadium",
         "surface": "FieldTurf CORE",
-        "weather": "44°F, 12mph Wind, 0% PoP",
+        "weather": "44°F, 11mph Wind, 0% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -1023,7 +1023,7 @@
         "venue": "Raymond James Stadium, Tampa, FL",
         "roof": "Open-Air Stadium",
         "surface": "Natural Bermuda Grass",
-        "weather": "62°F, 7mph Wind, 0% PoP",
+        "weather": "63°F, 7mph Wind, 0% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -1077,7 +1077,7 @@
         "venue": "Bank of America Stadium, Charlotte, NC",
         "roof": "Open-Air Stadium",
         "surface": "FieldTurf",
-        "weather": "51°F, 5mph Wind, 0% PoP",
+        "weather": "52°F, 6mph Wind, 0% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -1116,8 +1116,8 @@
         "homeName": "Houston Texans",
         "homeRecord": "5-8, L2",
         "homeScore": "0",
-        "homeWinChance": 61,
-        "awayWinChance": 39,
+        "homeWinChance": 60,
+        "awayWinChance": 40,
         "verdict": "SEEDING WATCH",
         "impactClass": "good",
         "target": "Root for Houston Texans",
@@ -1143,8 +1143,8 @@
         "homeName": "Arizona Cardinals",
         "homeRecord": "4-9, W1",
         "homeScore": "0",
-        "homeWinChance": 32,
-        "awayWinChance": 68,
+        "homeWinChance": 33,
+        "awayWinChance": 67,
         "verdict": "AFC EAST WATCH",
         "impactClass": "bad",
         "target": "Root for Arizona Cardinals",
@@ -1239,7 +1239,7 @@
         "venue": "Arrowhead Stadium, Kansas City, MO",
         "roof": "Open-Air Stadium",
         "surface": "Natural Bermuda Grass",
-        "weather": "58°F, 23mph Wind, 0% PoP",
+        "weather": "59°F, 21mph Wind, 0% PoP",
         "window": "MNF",
         "windowLabel": "Monday Night Football",
         "windowBadge": "ESPN / ABC Prime Time",
@@ -1262,9 +1262,9 @@
   },
   "sabres": {
     "team": "Buffalo Sabres",
-    "makePlayoffs": 36,
+    "makePlayoffs": 37,
     "winDivision": 18,
-    "wildcard": 18,
+    "wildcard": 19,
     "tragicNumber": "89 PTS",
     "projectedPoints": 89,
     "cutlinePoints": 94,
@@ -1288,8 +1288,8 @@
       "bufScore": "",
       "oppScore": "",
       "liveScore": null,
-      "ifWin": 42,
-      "ifLoss": 31,
+      "ifWin": 43,
+      "ifLoss": 32,
       "leverage": 11,
       "restAdvantage": {
         "sabresDays": 3,
@@ -1363,6 +1363,13 @@
           "team": "Sabres"
         },
         {
+          "player": "Matt Grzelcyk",
+          "pos": "D",
+          "status": "Injured Reserve",
+          "injury": "Lower Body",
+          "team": "Sabres"
+        },
+        {
           "player": "Ivan Demidov",
           "pos": "RW",
           "status": "Out",
@@ -1388,19 +1395,19 @@
     "divisionRadar": [
       {
         "team": "Senators",
-        "pct": 92
+        "pct": 94
       },
       {
         "team": "Panthers",
-        "pct": 80
+        "pct": 82
       },
       {
         "team": "Lightning",
-        "pct": 69
+        "pct": 73
       },
       {
         "team": "Sabres",
-        "pct": 36
+        "pct": 37
       }
     ],
     "seedDistribution": [
@@ -1422,7 +1429,7 @@
       },
       {
         "seed": "Wildcard 2",
-        "pct": 10
+        "pct": 11
       }
     ],
     "opponents": [
@@ -5119,6 +5126,35 @@
         "verdict": "TOP-8 CLASH",
         "impactClass": "neutral",
         "target": "Watch #5 @ #3",
+        "why": "Head-to-head battle between Top-8 NLL playoff contenders."
+      },
+      {
+        "id": "401931367",
+        "isoTime": "2026-12-26T22:00Z",
+        "dateFormatted": "Dec 26",
+        "timeFormatted": "5:00 PM ET",
+        "statusState": "pre",
+        "statusDetail": "5:00 PM ET",
+        "awayTeam": "Georgia Swarm",
+        "awayShort": "Swarm",
+        "awayAbbrev": "GA",
+        "awayRecord": "1-0",
+        "awayRank": 4,
+        "awayScore": "0",
+        "awayWinChance": 58,
+        "homeTeam": "Oshawa FireWolves",
+        "homeShort": "FireWolves",
+        "homeAbbrev": "OSH",
+        "homeRecord": "1-0",
+        "homeRank": 5,
+        "homeScore": "0",
+        "homeWinChance": 42,
+        "broadcast": "ESPN+",
+        "venue": "Tribute Communities Centre, Oshawa, ON",
+        "isBanditsGame": false,
+        "verdict": "TOP-8 CLASH",
+        "impactClass": "neutral",
+        "target": "Watch #4 @ #5",
         "why": "Head-to-head battle between Top-8 NLL playoff contenders."
       }
     ],
