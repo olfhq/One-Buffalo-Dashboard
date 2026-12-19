@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T05:00:38.519Z",
+  "updatedAt": "2026-12-19T11:00:41.406Z",
   "source": "http://www.playoffstatus.com and ESPN API",
   "theme": "regular",
   "billsTheme": "regular",
@@ -33,7 +33,7 @@
       "venue": "Highmark Stadium, Orchard Park, NY",
       "roof": "Open-Air Stadium",
       "surface": "Natural Grass",
-      "weather": "28°F, 7mph Wind, 6% PoP",
+      "weather": "31°F, 5mph Wind, 4% PoP",
       "window": "SPECIAL",
       "windowLabel": "NFL on CBS",
       "windowBadge": "NFL on CBS",
@@ -888,7 +888,7 @@
         "venue": "Lincoln Financial Field, Philadelphia, PA",
         "roof": "Open-Air Stadium",
         "surface": "Natural Grass (Desso)",
-        "weather": "37°F, 4mph Wind, 0% PoP",
+        "weather": "37°F, 8mph Wind, 0% PoP",
         "window": "SPECIAL",
         "windowLabel": "Sat Football Window",
         "windowBadge": "Marquee Broadcast",
@@ -915,7 +915,7 @@
         "venue": "Lambeau Field, Green Bay, WI",
         "roof": "Open-Air Stadium",
         "surface": "Natural Grass (SISGrass)",
-        "weather": "39°F, 16mph Wind, 16% PoP",
+        "weather": "36°F, 14mph Wind, 43% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -942,7 +942,7 @@
         "venue": "Nissan Stadium, Nashville, TN",
         "roof": "Open-Air Stadium",
         "surface": "Matrix Helix Turf",
-        "weather": "56°F, 12mph Wind, 0% PoP",
+        "weather": "55°F, 12mph Wind, 1% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -969,7 +969,7 @@
         "venue": "MetLife Stadium, East Rutherford, NJ",
         "roof": "Open-Air Stadium",
         "surface": "FieldTurf CORE",
-        "weather": "42°F, 9mph Wind, 0% PoP",
+        "weather": "42°F, 8mph Wind, 1% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -996,7 +996,7 @@
         "venue": "Acrisure Stadium, Pittsburgh, PA",
         "roof": "Open-Air Stadium",
         "surface": "Natural Kentucky Bluegrass",
-        "weather": "40°F, 10mph Wind, 1% PoP",
+        "weather": "40°F, 8mph Wind, 5% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -1023,7 +1023,7 @@
         "venue": "Raymond James Stadium, Tampa, FL",
         "roof": "Open-Air Stadium",
         "surface": "Natural Bermuda Grass",
-        "weather": "61°F, 5mph Wind, 0% PoP",
+        "weather": "62°F, 5mph Wind, 0% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -1050,7 +1050,7 @@
         "venue": "Northwest Stadium, Landover, MD",
         "roof": "Open-Air Stadium",
         "surface": "Natural Bermuda Grass",
-        "weather": "47°F, 8mph Wind, 0% PoP",
+        "weather": "47°F, 8mph Wind, 2% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -1077,7 +1077,7 @@
         "venue": "Bank of America Stadium, Charlotte, NC",
         "roof": "Open-Air Stadium",
         "surface": "FieldTurf",
-        "weather": "51°F, 9mph Wind, 0% PoP",
+        "weather": "51°F, 10mph Wind, 0% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -1089,8 +1089,8 @@
         "homeName": "Carolina Panthers",
         "homeRecord": "7-6, W1",
         "homeScore": "0",
-        "homeWinChance": 37,
-        "awayWinChance": 63,
+        "homeWinChance": 38,
+        "awayWinChance": 62,
         "verdict": "SEEDING WATCH",
         "impactClass": "good",
         "target": "Root for Carolina Panthers",
@@ -1239,7 +1239,7 @@
         "venue": "Arrowhead Stadium, Kansas City, MO",
         "roof": "Open-Air Stadium",
         "surface": "Natural Bermuda Grass",
-        "weather": "56°F, 23mph Wind, 0% PoP",
+        "weather": "57°F, 21mph Wind, 0% PoP",
         "window": "MNF",
         "windowLabel": "Monday Night Football",
         "windowBadge": "ESPN / ABC Prime Time",
@@ -1262,9 +1262,9 @@
   },
   "sabres": {
     "team": "Buffalo Sabres",
-    "makePlayoffs": 37,
-    "winDivision": 18,
-    "wildcard": 19,
+    "makePlayoffs": 43,
+    "winDivision": 23,
+    "wildcard": 20,
     "tragicNumber": "91 PTS",
     "projectedPoints": 91,
     "cutlinePoints": 94,
@@ -1288,8 +1288,8 @@
       "bufScore": "",
       "oppScore": "",
       "liveScore": null,
-      "ifWin": 43,
-      "ifLoss": 32,
+      "ifWin": 49,
+      "ifLoss": 38,
       "leverage": 11,
       "restAdvantage": {
         "sabresDays": 2,
@@ -1388,7 +1388,7 @@
     "divisionRadar": [
       {
         "team": "Senators",
-        "pct": 94
+        "pct": 90
       },
       {
         "team": "Panthers",
@@ -1400,25 +1400,25 @@
       },
       {
         "team": "Sabres",
-        "pct": 37
+        "pct": 43
       }
     ],
     "seedDistribution": [
       {
         "seed": "Div 1",
-        "pct": 2
+        "pct": 3
       },
       {
         "seed": "Div 2",
-        "pct": 6
+        "pct": 8
       },
       {
         "seed": "Div 3",
-        "pct": 10
+        "pct": 12
       },
       {
         "seed": "Wildcard 1",
-        "pct": 8
+        "pct": 9
       },
       {
         "seed": "Wildcard 2",
@@ -1428,15 +1428,15 @@
     "opponents": [
       {
         "team": "Ottawa Senators",
+        "pct": 9
+      },
+      {
+        "team": "Florida Panthers",
         "pct": 8
       },
       {
         "team": "Carolina Hurricanes",
         "pct": 7
-      },
-      {
-        "team": "Florida Panthers",
-        "pct": 6
       }
     ],
     "seasonSchedule": [
@@ -3446,7 +3446,7 @@
         "statusState": "post",
         "statusDetail": "Final",
         "awayName": "Carolina Hurricanes",
-        "awayRecord": "26-5-3, L1",
+        "awayRecord": "27-5-3, W1",
         "awayScore": "0",
         "homeName": "Utah Mammoth",
         "homeRecord": "20-13-4, W1",
@@ -3563,20 +3563,20 @@
         "window": "FRI",
         "windowLabel": "Friday Night NHL Matchups",
         "windowBadge": "Regional & Streaming Lineup",
-        "statusState": "in",
-        "statusDetail": "0:12 - OT",
+        "statusState": "post",
+        "statusDetail": "Final/OT",
         "awayName": "Carolina Hurricanes",
-        "awayRecord": "26-5-3, L1",
-        "awayScore": "3",
+        "awayRecord": "27-5-3, W1",
+        "awayScore": "4",
         "homeName": "Colorado Avalanche",
-        "homeRecord": "21-9-4, W1",
+        "homeRecord": "21-9-5, OT1",
         "homeScore": "3",
-        "homeWinChance": 37,
-        "awayWinChance": 63,
-        "verdict": "WILD CARD WATCH",
-        "impactClass": "neutral",
+        "homeWinChance": 35,
+        "awayWinChance": 65,
+        "verdict": "RIVAL OT WIN",
+        "impactClass": "bad",
         "target": "Root for Colorado Avalanche in Regulation",
-        "why": "Suppresses Eastern Conference Wild Card contenders from stacking points."
+        "why": "Carolina Hurricanes picked up 2 points in overtime."
       },
       {
         "isoTime": "2026-12-19T03:00:00Z",
@@ -3587,20 +3587,20 @@
         "window": "FRI",
         "windowLabel": "Friday Night NHL Matchups",
         "windowBadge": "Regional & Streaming Lineup",
-        "statusState": "in",
-        "statusDetail": "20:00 - 3rd",
+        "statusState": "post",
+        "statusDetail": "Final/OT",
         "awayName": "New York Islanders",
-        "awayRecord": "15-12-7, L1",
-        "awayScore": "1",
+        "awayRecord": "16-12-7, W1",
+        "awayScore": "3",
         "homeName": "Vegas Golden Knights",
-        "homeRecord": "19-8-8, OT2",
-        "homeScore": "0",
-        "homeWinChance": 65,
-        "awayWinChance": 35,
-        "verdict": "WILD CARD WATCH",
-        "impactClass": "neutral",
+        "homeRecord": "19-8-9, OT3",
+        "homeScore": "2",
+        "homeWinChance": 63,
+        "awayWinChance": 37,
+        "verdict": "RIVAL OT WIN",
+        "impactClass": "bad",
         "target": "Root for Vegas Golden Knights in Regulation",
-        "why": "Suppresses Eastern Conference Wild Card contenders from stacking points."
+        "why": "New York Islanders picked up 2 points in overtime."
       },
       {
         "isoTime": "2026-12-19T17:00:00Z",
@@ -3857,10 +3857,10 @@
         "awayRecord": "18-16-2, L2",
         "awayScore": "",
         "homeName": "New York Islanders",
-        "homeRecord": "15-12-7, L1",
+        "homeRecord": "16-12-7, W1",
         "homeScore": "",
-        "homeWinChance": 55,
-        "awayWinChance": 45,
+        "homeWinChance": 56,
+        "awayWinChance": 44,
         "verdict": "WILD CARD WATCH",
         "impactClass": "neutral",
         "target": "Root for New York Rangers in Regulation",
@@ -3950,13 +3950,13 @@
         "statusState": "pre",
         "statusDetail": "Scheduled",
         "awayName": "Carolina Hurricanes",
-        "awayRecord": "26-5-3, L1",
+        "awayRecord": "27-5-3, W1",
         "awayScore": "",
         "homeName": "Vegas Golden Knights",
-        "homeRecord": "19-8-8, OT2",
+        "homeRecord": "19-8-9, OT3",
         "homeScore": "",
-        "homeWinChance": 35,
-        "awayWinChance": 65,
+        "homeWinChance": 34,
+        "awayWinChance": 66,
         "verdict": "WILD CARD WATCH",
         "impactClass": "neutral",
         "target": "Root for Vegas Golden Knights in Regulation",
@@ -4001,10 +4001,10 @@
         "awayRecord": "19-14-1, L1",
         "awayScore": "",
         "homeName": "New York Islanders",
-        "homeRecord": "15-12-7, L1",
+        "homeRecord": "16-12-7, W1",
         "homeScore": "",
-        "homeWinChance": 51,
-        "awayWinChance": 49,
+        "homeWinChance": 52,
+        "awayWinChance": 48,
         "verdict": "ATLANTIC WATCH",
         "impactClass": "warning",
         "target": "Root for New York Islanders in Regulation",
@@ -4095,10 +4095,10 @@
     "playoffLineRank": 8,
     "inPlayoffSpot": false,
     "projectedWins": 0,
-    "magicNumber": "18",
+    "magicNumber": "17",
     "clinchAlert": {
       "active": false,
-      "scenario": "Chasing Top-8 playoff cutline • Magic # to clinch: 18"
+      "scenario": "Chasing Top-8 playoff cutline • Magic # to clinch: 17"
     },
     "goalsFor": 6,
     "goalsAgainst": 10,
@@ -4142,8 +4142,8 @@
         },
         {
           "metric": "Goals Against / Game",
-          "bandits": "10.0 (6th)",
-          "opp": "10.0 (5th)"
+          "bandits": "10.0 (5th)",
+          "opp": "10.0 (4th)"
         },
         {
           "metric": "Goal Diff / Game",
@@ -4153,7 +4153,7 @@
         {
           "metric": "Win %",
           "bandits": ".000 (10th)",
-          "opp": "1.000 (2nd)"
+          "opp": "1.000 (3rd)"
         },
         {
           "metric": "Home / Road Split",
@@ -4168,6 +4168,26 @@
       ]
     },
     "standings": [
+      {
+        "teamId": "127110",
+        "team": "Las Vegas Desert Dogs",
+        "shortName": "Desert Dogs",
+        "abbrev": "LV",
+        "gp": 2,
+        "wins": 2,
+        "losses": 0,
+        "winPct": "1.000",
+        "gf": 31,
+        "ga": 22,
+        "diff": 9,
+        "gfPerGame": 15.5,
+        "gaPerGame": 11,
+        "diffPerGame": 4.5,
+        "streak": "—",
+        "isBandits": false,
+        "rank": 1,
+        "inPlayoffs": true
+      },
       {
         "teamId": "125432",
         "team": "Vancouver Warriors",
@@ -4185,7 +4205,7 @@
         "diffPerGame": 2.5,
         "streak": "—",
         "isBandits": false,
-        "rank": 1,
+        "rank": 2,
         "inPlayoffs": true
       },
       {
@@ -4203,26 +4223,6 @@
         "gfPerGame": 12,
         "gaPerGame": 10,
         "diffPerGame": 2,
-        "streak": "—",
-        "isBandits": false,
-        "rank": 2,
-        "inPlayoffs": true
-      },
-      {
-        "teamId": "127110",
-        "team": "Las Vegas Desert Dogs",
-        "shortName": "Desert Dogs",
-        "abbrev": "LV",
-        "gp": 1,
-        "wins": 1,
-        "losses": 0,
-        "winPct": "1.000",
-        "gf": 16,
-        "ga": 8,
-        "diff": 8,
-        "gfPerGame": 16,
-        "gaPerGame": 8,
-        "diffPerGame": 8,
         "streak": "—",
         "isBandits": false,
         "rank": 3,
@@ -4333,16 +4333,16 @@
         "team": "Rochester Knighthawks",
         "shortName": "Knighthawks",
         "abbrev": "ROC",
-        "gp": 1,
+        "gp": 2,
         "wins": 0,
-        "losses": 1,
+        "losses": 2,
         "winPct": ".000",
-        "gf": 9,
-        "ga": 12,
-        "diff": -3,
-        "gfPerGame": 9,
-        "gaPerGame": 12,
-        "diffPerGame": -3,
+        "gf": 23,
+        "ga": 27,
+        "diff": -4,
+        "gfPerGame": 11.5,
+        "gaPerGame": 13.5,
+        "diffPerGame": -2,
         "streak": "—",
         "isBandits": false,
         "rank": 9,
@@ -4946,7 +4946,7 @@
         "homeShort": "Warriors",
         "homeAbbrev": "VAN",
         "homeRecord": "2-0",
-        "homeRank": 1,
+        "homeRank": 2,
         "homeScore": "15",
         "homeWinChance": 100,
         "broadcast": "ESPN+",
@@ -4954,7 +4954,7 @@
         "isBanditsGame": false,
         "verdict": "TOP-8 CLASH",
         "impactClass": "neutral",
-        "target": "Watch #6 @ #1",
+        "target": "Watch #6 @ #2",
         "why": "Head-to-head battle between Top-8 NLL playoff contenders."
       },
       {
@@ -4962,22 +4962,22 @@
         "isoTime": "2026-12-19T03:30Z",
         "dateFormatted": "Dec 18",
         "timeFormatted": "10:30 PM ET",
-        "statusState": "in",
-        "statusDetail": "8:31 - 3rd",
+        "statusState": "post",
+        "statusDetail": "Final",
         "awayTeam": "Rochester Knighthawks",
         "awayShort": "Knighthawks",
         "awayAbbrev": "ROC",
-        "awayRecord": "0-1",
+        "awayRecord": "0-2",
         "awayRank": 9,
-        "awayScore": "5",
-        "awayWinChance": 18,
+        "awayScore": "14",
+        "awayWinChance": 0,
         "homeTeam": "Las Vegas Desert Dogs",
         "homeShort": "Desert Dogs",
         "homeAbbrev": "LV",
-        "homeRecord": "1-0",
-        "homeRank": 3,
-        "homeScore": "9",
-        "homeWinChance": 82,
+        "homeRecord": "2-0",
+        "homeRank": 1,
+        "homeScore": "15",
+        "homeWinChance": 100,
         "broadcast": "ESPN+",
         "venue": "Lee's Family Forum, Henderson, NV",
         "isBanditsGame": false,
@@ -5004,7 +5004,7 @@
         "homeShort": "Thunderbirds",
         "homeAbbrev": "HFX",
         "homeRecord": "2-0",
-        "homeRank": 2,
+        "homeRank": 3,
         "homeScore": "0",
         "homeWinChance": 82,
         "broadcast": "ESPN+",
@@ -5101,6 +5101,35 @@
         "impactClass": "neutral",
         "target": "Watch #6 @ #5",
         "why": "Head-to-head battle between Top-8 NLL playoff contenders."
+      },
+      {
+        "id": "401931368",
+        "isoTime": "2026-12-27T23:00Z",
+        "dateFormatted": "Dec 27",
+        "timeFormatted": "6:00 PM ET",
+        "statusState": "pre",
+        "statusDetail": "6:00 PM ET",
+        "awayTeam": "Toronto Rock",
+        "awayShort": "Rock",
+        "awayAbbrev": "TOR",
+        "awayRecord": "0-2",
+        "awayRank": 12,
+        "awayScore": "0",
+        "awayWinChance": 44,
+        "homeTeam": "Buffalo Bandits",
+        "homeShort": "Bandits",
+        "homeAbbrev": "BUF",
+        "homeRecord": "0-1",
+        "homeRank": 10,
+        "homeScore": "0",
+        "homeWinChance": 56,
+        "broadcast": "ESPN+",
+        "venue": "KeyBank Center, Buffalo, NY",
+        "isBanditsGame": true,
+        "verdict": "BANDITS GAME NIGHT",
+        "impactClass": "good",
+        "target": "Root for Buffalo Bandits",
+        "why": "Direct NLL standings impact for Buffalo in the Top-8 playoff race."
       }
     ],
     "teamStats": [
@@ -5111,8 +5140,8 @@
       },
       {
         "metric": "Goals Against / Game",
-        "bandits": "10.0 (6th)",
-        "opp": "10.0 (5th)"
+        "bandits": "10.0 (5th)",
+        "opp": "10.0 (4th)"
       },
       {
         "metric": "Goal Diff / Game",
@@ -5122,7 +5151,7 @@
       {
         "metric": "Win %",
         "bandits": ".000 (10th)",
-        "opp": "1.000 (2nd)"
+        "opp": "1.000 (3rd)"
       },
       {
         "metric": "Home / Road Split",
