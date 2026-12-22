@@ -462,7 +462,7 @@
       'gameday': '#020617',
       'halloween': '#09050e',
       'thanksgiving': '#150a04',
-      'christmas': '#030e07',
+      'christmas': '#121C29',
       'new-years': '#0a0907',
       'bandits-jersey': '#08080a',
       'goathead': '#060606',
@@ -599,6 +599,9 @@
         if (typeof syncThanksgivingTurkeyDrop === 'function') {
           syncThanksgivingTurkeyDrop(targetGlobal);
         }
+        if (typeof syncChristmasDecorations === 'function') {
+          syncChristmasDecorations(targetGlobal);
+        }
       } catch (e) {}
 
       return {
@@ -662,6 +665,262 @@
         } else if (turkeyDrop) {
           turkeyDrop.remove();
         }
+      };
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', mount, { once: true });
+      } else {
+        mount();
+      }
+    }
+
+    // Christmas: snow caps, glowing light strings and little helpers (all decorative, aria-hidden, pointer-events: none via CSS)
+    const XMAS_SKIN = '#F2C9A0';
+    const XMAS_OUT = '#0d1520';
+
+    const XMAS_SNOW_CAPS = [
+      // Organic drift A: fuller left & right mounds, gentle saddle in the middle
+      '<svg viewBox="0 0 400 36" preserveAspectRatio="none" aria-hidden="true" focusable="false">' +
+      '<path d="M-2 17 C2 6, 18 0, 38 4 C54 7, 68 1, 90 5 C112 9, 134 11, 162 11 C188 11, 206 7, 224 9 C244 12, 266 10, 290 6 C312 2, 332 0, 354 4 C374 7, 392 3, 402 14 L402 22 C398 31, 386 30, 380 22 C370 19, 356 26, 342 20 C324 14, 304 22, 286 18 C264 14, 240 20, 218 17 C194 14, 174 22, 152 17 C130 13, 108 21, 88 19 C66 17, 46 27, 28 21 C14 17, 8 30, -2 25 Z" fill="#F4F9FF"/>' +
+      '<path d="M8 10 C22 3, 42 5, 58 7 C76 3, 98 7, 118 10 C98 11, 74 10, 52 11 C32 12, 18 12, 8 10 Z M296 8 C318 2, 344 3, 368 6 C380 7, 390 8, 396 12 C376 11, 348 11, 322 10 C310 10, 302 9, 296 8 Z" fill="#FFFFFF" opacity="0.85"/>' +
+      '<path d="M-2 22 C6 28, 15 20, 28 21 C46 27, 66 17, 88 19 C108 21, 130 13, 152 17 C174 22, 194 14, 218 17 C240 20, 264 14, 286 18 C304 22, 324 14, 342 20 C356 26, 370 19, 380 22 C386 30, 398 31, 402 22 L402 18 C394 26, 386 24, 378 18 C368 16, 356 22, 342 17 C324 12, 304 19, 286 15 C264 12, 240 17, 218 14 C194 12, 174 18, 152 14 C130 11, 108 18, 88 16 C66 14, 46 22, 28 18 C14 16, 8 24, -2 19 Z" fill="#B7D5EE" opacity="0.72"/>' +
+      '</svg>',
+      // Organic drift B: lush central-right pillow for the Spooler to sit on
+      '<svg viewBox="0 0 400 36" preserveAspectRatio="none" aria-hidden="true" focusable="false">' +
+      '<path d="M-2 16 C6 5, 22 2, 42 7 C62 12, 86 10, 114 10 C138 10, 156 2, 186 2 C216 2, 236 5, 258 9 C280 13, 304 8, 326 4 C350 0, 378 1, 402 13 L402 24 C394 33, 382 28, 374 21 C356 17, 338 25, 318 19 C294 13, 272 22, 248 18 C222 14, 198 20, 170 16 C142 13, 118 22, 92 17 C68 13, 44 26, 22 20 C10 17, 4 29, -2 23 Z" fill="#F4F9FF"/>' +
+      '<path d="M148 6 C172 2, 206 2, 234 7 C208 9, 178 9, 148 6 Z M314 7 C340 2, 370 3, 392 9 C368 10, 340 10, 314 7 Z" fill="#FFFFFF" opacity="0.88"/>' +
+      '<path d="M-2 20 C5 27, 12 18, 22 20 C44 26, 68 13, 92 17 C118 22, 142 13, 170 16 C198 20, 222 14, 248 18 C272 22, 294 13, 318 19 C338 25, 356 17, 374 21 C382 28, 394 33, 402 24 L402 19 C393 27, 383 22, 374 17 C356 14, 338 21, 318 16 C294 11, 272 19, 248 15 C222 12, 198 17, 170 13 C142 11, 118 19, 92 14 C68 11, 44 21, 22 17 C12 15, 5 22, -2 17 Z" fill="#B7D5EE" opacity="0.72"/>' +
+      '</svg>',
+      // Organic drift C: heavier right bank with delicate bridge on the left
+      '<svg viewBox="0 0 400 36" preserveAspectRatio="none" aria-hidden="true" focusable="false">' +
+      '<path d="M-2 15 C8 3, 28 1, 52 5 C76 9, 96 3, 120 7 C144 11, 166 13, 196 12 C226 11, 250 11, 278 6 C302 2, 326 0, 352 3 C376 6, 394 2, 402 15 L402 25 C395 34, 384 30, 372 22 C354 16, 332 28, 310 21 C286 14, 260 22, 236 18 C210 14, 184 21, 160 17 C134 13, 108 24, 84 19 C60 15, 36 25, 18 20 C8 18, 2 28, -2 22 Z" fill="#F4F9FF"/>' +
+      '<path d="M12 8 C34 3, 62 4, 86 7 C62 10, 36 10, 12 8 Z M282 7 C312 1, 348 2, 384 7 C354 10, 316 10, 282 7 Z" fill="#FFFFFF" opacity="0.86"/>' +
+      '<path d="M-2 19 C4 26, 10 17, 18 20 C36 25, 60 15, 84 19 C108 24, 134 13, 160 17 C184 21, 210 14, 236 18 C260 22, 286 14, 310 21 C332 28, 354 16, 372 22 C384 30, 395 34, 402 25 L402 20 C394 28, 384 24, 372 18 C354 13, 332 23, 310 17 C286 12, 260 19, 236 15 C210 12, 184 18, 160 14 C134 11, 108 20, 84 16 C60 13, 36 21, 18 17 C10 15, 4 21, -2 16 Z" fill="#B7D5EE" opacity="0.72"/>' +
+      '</svg>'
+    ];
+
+    // Shared pieces for characters
+    function xmasHead(cx, cy, hat, trim) {
+      return '<circle cx="' + cx + '" cy="' + cy + '" r="8" fill="' + XMAS_SKIN + '" stroke="' + XMAS_OUT + '" stroke-width="1.2"/>' +
+        '<circle cx="' + (cx - 3) + '" cy="' + (cy + 1) + '" r="1" fill="' + XMAS_OUT + '"/><circle cx="' + (cx + 3) + '" cy="' + (cy + 1) + '" r="1" fill="' + XMAS_OUT + '"/>' +
+        '<path d="M' + (cx - 8.5) + ' ' + (cy - 2) + ' a8.5 8.5 0 0 1 17 0 z" fill="' + hat + '" stroke="' + XMAS_OUT + '" stroke-width="1.2"/>' +
+        '<rect x="' + (cx - 9) + '" y="' + (cy - 4) + '" width="18" height="4.5" rx="2" fill="' + trim + '" stroke="' + XMAS_OUT + '" stroke-width="1"/>' +
+        '<circle cx="' + cx + '" cy="' + (cy - 11.5) + '" r="3" fill="#fff" stroke="' + XMAS_OUT + '" stroke-width="1"/>';
+    }
+
+    const XMAS_WORKER_SVGS = {
+      ladder:
+        '<svg viewBox="0 0 78 112" aria-hidden="true" focusable="false">' +
+        '<ellipse cx="38" cy="109" rx="30" ry="3" fill="#0b121b" opacity="0.55"/>' +
+        '<g stroke="#8a5a2b" stroke-width="3.2" stroke-linecap="round"><line x1="10" y1="108" x2="26" y2="44"/><line x1="40" y1="108" x2="56" y2="44"/></g>' +
+        '<g stroke="#b9823f" stroke-width="2.6" stroke-linecap="round"><line x1="14" y1="92" x2="44" y2="92"/><line x1="18" y1="76" x2="48" y2="76"/><line x1="22" y1="60" x2="52" y2="60"/><line x1="12" y1="100" x2="42" y2="100"/></g>' +
+        '<g class="xw-body-shift">' +
+        '<rect x="26" y="64" width="7" height="24" rx="3" fill="#243447" stroke="' + XMAS_OUT + '" stroke-width="1"/><rect x="36" y="64" width="7" height="24" rx="3" fill="#243447" stroke="' + XMAS_OUT + '" stroke-width="1"/>' +
+        '<rect x="24" y="85" width="10" height="6" rx="2.5" fill="#6b3f1d"/><rect x="35" y="85" width="10" height="6" rx="2.5" fill="#6b3f1d"/>' +
+        '<line x1="26" y1="50" x2="19" y2="60" stroke="#3d6fa8" stroke-width="5.5" stroke-linecap="round"/><circle cx="18.5" cy="61" r="3" fill="#c0392b"/>' +
+        '<rect x="24" y="40" width="22" height="28" rx="7" fill="#3d6fa8" stroke="' + XMAS_OUT + '" stroke-width="1.2"/>' +
+        '<rect x="25" y="38" width="20" height="6" rx="3" fill="#e04b4b" stroke="' + XMAS_OUT + '" stroke-width="1"/><rect x="38" y="42" width="5" height="12" rx="2.5" fill="#e04b4b"/>' +
+        xmasHead(35, 30, '#d63b3b', '#f1f5f9') +
+        '<g class="xw-arm-reach"><line x1="44" y1="46" x2="56" y2="26" stroke="#3d6fa8" stroke-width="5.5" stroke-linecap="round"/><circle cx="57" cy="24" r="3.2" fill="#c0392b"/>' +
+        '<circle cx="61" cy="18" r="9" fill="#FFD166" opacity="0.25" class="xw-glow-bulb"/><ellipse cx="61" cy="19" rx="3.6" ry="5" fill="#FFD166" class="xw-glow-bulb"/></g>' +
+        '</g></svg>',
+
+      spooler:
+        '<svg viewBox="0 0 148 145" aria-hidden="true" focusable="false">' +
+        '<g class="xw-wire">' +
+        '<path d="M40 48 C18 62, 16 86, 46 88 C74 90, 96 72, 114 88 C128 100, 126 120, 112 132" fill="none" stroke="#16211c" stroke-width="2" stroke-linecap="round"/>' +
+        '<path d="M98 46 C122 50, 138 64, 132 82 C126 98, 108 98, 106 84" fill="none" stroke="#16211c" stroke-width="1.6" stroke-linecap="round"/>' +
+        '<circle cx="24" cy="70" r="7" fill="#FFD166" opacity="0.28" class="xw-glow-bulb"/><ellipse cx="24" cy="70" rx="2.8" ry="3.9" fill="#FFD166" class="xw-glow-bulb"/>' +
+        '<circle cx="48" cy="88" r="7" fill="#FF5A5F" opacity="0.28" class="xw-glow-bulb"/><ellipse cx="48" cy="88" rx="2.8" ry="3.9" fill="#FF5A5F" class="xw-glow-bulb"/>' +
+        '<circle cx="80" cy="80" r="7" fill="#4ECDC4" opacity="0.26" class="xw-glow-bulb"/><ellipse cx="80" cy="80" rx="2.8" ry="3.9" fill="#4ECDC4" class="xw-glow-bulb"/>' +
+        '<circle cx="114" cy="88" r="8" fill="#FFD166" opacity="0.3" class="xw-glow-bulb"/><ellipse cx="114" cy="88" rx="3" ry="4.2" fill="#FFD166" class="xw-glow-bulb"/>' +
+        '<circle cx="126" cy="110" r="7" fill="#64B5F6" opacity="0.28" class="xw-glow-bulb"/><ellipse cx="126" cy="110" rx="2.8" ry="3.9" fill="#64B5F6" class="xw-glow-bulb"/>' +
+        '<circle cx="112" cy="132" r="8" fill="#FFD166" opacity="0.32" class="xw-glow-bulb"/><ellipse cx="112" cy="132" rx="3" ry="4.2" fill="#FFD166" class="xw-glow-bulb"/>' +
+        '<circle cx="131" cy="71" r="6" fill="#FF5A5F" opacity="0.25" class="xw-glow-bulb"/><ellipse cx="131" cy="71" rx="2.4" ry="3.4" fill="#FF5A5F" class="xw-glow-bulb"/>' +
+        '</g>' +
+        '<g class="xw-boot-a"><rect x="74" y="54" width="7" height="18" rx="3" fill="#2d4a6f" stroke="' + XMAS_OUT + '" stroke-width="1"/><rect x="72" y="69" width="11" height="7" rx="3" fill="#6b3f1d" stroke="' + XMAS_OUT + '" stroke-width="1"/></g>' +
+        '<g class="xw-boot-b"><rect x="82" y="54" width="7" height="18" rx="3" fill="#2d4a6f" stroke="' + XMAS_OUT + '" stroke-width="1"/><rect x="80" y="69" width="11" height="7" rx="3" fill="#6b3f1d" stroke="' + XMAS_OUT + '" stroke-width="1"/></g>' +
+        '<rect x="60" y="50" width="28" height="8" rx="4" fill="#2d4a6f" stroke="' + XMAS_OUT + '" stroke-width="1"/>' +
+        '<rect x="58" y="26" width="24" height="30" rx="8" fill="#3f9d6b" stroke="' + XMAS_OUT + '" stroke-width="1.2"/>' +
+        '<rect x="60" y="24" width="20" height="6" rx="3" fill="#FFD166" stroke="' + XMAS_OUT + '" stroke-width="1"/>' +
+        xmasHead(70, 16, '#b5333f', '#f1f5f9') +
+        '<line x1="81" y1="36" x2="96" y2="45" stroke="#3f9d6b" stroke-width="5" stroke-linecap="round"/><circle cx="97" cy="46" r="3" fill="#c0392b"/>' +
+        '<g class="xw-reel"><circle cx="46" cy="44" r="9.5" fill="#d9a441" stroke="' + XMAS_OUT + '" stroke-width="1.2"/><circle cx="46" cy="44" r="3.2" fill="#7a5320"/>' +
+        '<path d="M46 35.5 L46 52.5 M37.5 44 L54.5 44" stroke="#7a5320" stroke-width="1.4"/></g>' +
+        '<line x1="60" y1="38" x2="50" y2="44" stroke="#3f9d6b" stroke-width="5" stroke-linecap="round"/>' +
+        '<g class="xw-crank"><line x1="46" y1="44" x2="46" y2="34.5" stroke="#7a5320" stroke-width="2"/><circle cx="46" cy="33.5" r="2.4" fill="#c0392b"/></g>' +
+        '<circle cx="49" cy="45" r="3" fill="#c0392b"/>' +
+        '</svg>',
+
+      plug:
+        '<svg viewBox="0 0 74 86" aria-hidden="true" focusable="false">' +
+        '<ellipse cx="40" cy="83" rx="26" ry="3" fill="#0b121b" opacity="0.55"/>' +
+        '<path d="M30 54 Q14 62 8 52 Q4 46 10 40" fill="none" stroke="#0d1812" stroke-width="2" stroke-linecap="round"/>' +
+        '<g class="xw-lean">' +
+        '<rect x="34" y="62" width="8" height="16" rx="3" fill="#243447" stroke="' + XMAS_OUT + '" stroke-width="1"/><rect x="46" y="64" width="8" height="14" rx="3" fill="#243447" stroke="' + XMAS_OUT + '" stroke-width="1"/>' +
+        '<rect x="32" y="75" width="12" height="7" rx="3" fill="#6b3f1d"/><rect x="45" y="75" width="12" height="7" rx="3" fill="#6b3f1d"/>' +
+        '<rect x="32" y="40" width="26" height="28" rx="8" fill="#c0392b" stroke="' + XMAS_OUT + '" stroke-width="1.2"/>' +
+        '<rect x="34" y="38" width="22" height="6" rx="3" fill="#FFD166" stroke="' + XMAS_OUT + '" stroke-width="1"/><rect x="48" y="42" width="5" height="12" rx="2.5" fill="#FFD166"/>' +
+        xmasHead(42, 29, '#4a86b8', '#f1f5f9') +
+        '<line x1="33" y1="52" x2="18" y2="50" stroke="#c0392b" stroke-width="5.5" stroke-linecap="round"/>' +
+        '<circle cx="16" cy="50" r="3.2" fill="#2d6d5f"/>' +
+        '<rect x="9" y="45" width="8" height="9" rx="2" fill="#e8e3d3" stroke="' + XMAS_OUT + '" stroke-width="1"/><line x1="6" y1="47" x2="9" y2="47" stroke="#aaa" stroke-width="1.6"/><line x1="6" y1="52" x2="9" y2="52" stroke="#aaa" stroke-width="1.6"/>' +
+        '</g>' +
+        '<circle cx="5" cy="49" r="9" fill="#FFD166" opacity="0.3" class="xw-plug-glow"/>' +
+        '<g fill="#FFE9A8"><path class="xw-spark" d="M3 38 l1.5 3.5 3.5 1.5 -3.5 1.5 -1.5 3.5 -1.5 -3.5 -3.5 -1.5 3.5 -1.5z"/>' +
+        '<path class="xw-spark xw-spark-2" d="M12 33 l1 2.4 2.4 1 -2.4 1 -1 2.4 -1 -2.4 -2.4 -1 2.4 -1z"/>' +
+        '<path class="xw-spark xw-spark-3" d="M-2 46 l1 2.4 2.4 1 -2.4 1 -1 2.4 -1 -2.4 -2.4 -1 2.4 -1z"/></g>' +
+        '</svg>',
+
+      puller:
+        '<svg viewBox="0 0 118 118" aria-hidden="true" focusable="false">' +
+        '<ellipse cx="78" cy="113" rx="34" ry="3" fill="#0b121b" opacity="0.55"/>' +
+        '<g><rect x="90" y="100" width="22" height="12" rx="2" fill="#9a6a33" stroke="' + XMAS_OUT + '" stroke-width="1"/><rect x="97" y="96.5" width="8" height="4.5" rx="2" fill="none" stroke="#6b4521" stroke-width="1.6"/><rect x="90" y="104.5" width="22" height="1.6" fill="#6b4521"/></g>' +
+        '<path d="M48 66 C34 62, 22 44, 10 20" fill="none" stroke="#16211c" stroke-width="2" stroke-linecap="round"/>' +
+        '<path d="M48 66 C34 78, 22 92, 6 98" fill="none" stroke="#16211c" stroke-width="1.8" stroke-linecap="round"/>' +
+        '<circle cx="30" cy="52" r="7" fill="#4ECDC4" opacity="0.28" class="xw-glow-bulb"/><ellipse cx="30" cy="52" rx="2.6" ry="3.7" fill="#4ECDC4" class="xw-glow-bulb"/>' +
+        '<circle cx="14" cy="28" r="8" fill="#FFD166" opacity="0.32" class="xw-glow-bulb"/><ellipse cx="14" cy="28" rx="2.8" ry="4" fill="#FFD166" class="xw-glow-bulb"/>' +
+        '<circle cx="24" cy="84" r="7" fill="#FF5A5F" opacity="0.28" class="xw-glow-bulb"/><ellipse cx="24" cy="84" rx="2.6" ry="3.7" fill="#FF5A5F" class="xw-glow-bulb"/>' +
+        '<circle cx="8" cy="98" r="7" fill="#64B5F6" opacity="0.28" class="xw-glow-bulb"/><ellipse cx="8" cy="98" rx="2.6" ry="3.7" fill="#64B5F6" class="xw-glow-bulb"/>' +
+        '<g class="xw-lean2">' +
+        '<rect x="70" y="84" width="8" height="24" rx="3" fill="#243447" stroke="' + XMAS_OUT + '" stroke-width="1"/><rect x="82" y="84" width="8" height="24" rx="3" fill="#243447" stroke="' + XMAS_OUT + '" stroke-width="1"/>' +
+        '<rect x="67" y="105" width="12" height="7" rx="3" fill="#6b3f1d"/><rect x="81" y="105" width="12" height="7" rx="3" fill="#6b3f1d"/>' +
+        '<rect x="68" y="58" width="26" height="30" rx="8" fill="#3d6fa8" stroke="' + XMAS_OUT + '" stroke-width="1.2"/>' +
+        '<rect x="70" y="56" width="22" height="6" rx="3" fill="#e0a43a" stroke="' + XMAS_OUT + '" stroke-width="1"/><rect x="84" y="60" width="5" height="14" rx="2.5" fill="#e0a43a"/>' +
+        xmasHead(81, 47, '#e0a43a', '#f1f5f9') +
+        '<g class="xw-loop">' +
+        '<ellipse cx="101" cy="79" rx="11" ry="15" fill="none" stroke="#16211c" stroke-width="2" transform="rotate(-12 101 79)"/>' +
+        '<ellipse cx="99" cy="81" rx="8" ry="13" fill="none" stroke="#16211c" stroke-width="1.6" transform="rotate(10 99 81)"/>' +
+        '<ellipse cx="104" cy="82" rx="9" ry="12" fill="none" stroke="#16211c" stroke-width="1.5" transform="rotate(-24 104 82)"/>' +
+        '<circle cx="108" cy="72" r="7" fill="#FFD166" opacity="0.32" class="xw-glow-bulb"/><ellipse cx="108" cy="72" rx="2.6" ry="3.7" fill="#FFD166" class="xw-glow-bulb"/>' +
+        '<circle cx="111" cy="86" r="7" fill="#FF5A5F" opacity="0.28" class="xw-glow-bulb"/><ellipse cx="111" cy="86" rx="2.6" ry="3.7" fill="#FF5A5F" class="xw-glow-bulb"/>' +
+        '<circle cx="96" cy="93" r="7" fill="#4ECDC4" opacity="0.28" class="xw-glow-bulb"/><ellipse cx="96" cy="93" rx="2.5" ry="3.5" fill="#4ECDC4" class="xw-glow-bulb"/>' +
+        '<circle cx="94" cy="70" r="6" fill="#64B5F6" opacity="0.28" class="xw-glow-bulb"/><ellipse cx="94" cy="70" rx="2.3" ry="3.3" fill="#64B5F6" class="xw-glow-bulb"/>' +
+        '<circle cx="104" cy="91" r="6" fill="#FFD166" opacity="0.3" class="xw-glow-bulb"/><ellipse cx="104" cy="91" rx="2.4" ry="3.4" fill="#FFD166" class="xw-glow-bulb"/>' +
+        '</g>' +
+        '<g class="xw-tug"><line x1="70" y1="68" x2="52" y2="66" stroke="#3d6fa8" stroke-width="5.5" stroke-linecap="round"/><circle cx="49" cy="66" r="3.3" fill="#c0392b"/></g>' +
+        '</g>' +
+        '</svg>',
+
+      screwer:
+        '<svg viewBox="0 0 76 94" aria-hidden="true" focusable="false">' +
+        '<ellipse cx="34" cy="91" rx="26" ry="3" fill="#0b121b" opacity="0.55"/>' +
+        '<rect x="24" y="62" width="8" height="24" rx="3" fill="#243447" stroke="' + XMAS_OUT + '" stroke-width="1"/><rect x="35" y="62" width="8" height="24" rx="3" fill="#243447" stroke="' + XMAS_OUT + '" stroke-width="1"/>' +
+        '<rect x="21" y="83" width="12" height="7" rx="3" fill="#6b3f1d"/><rect x="34" y="83" width="12" height="7" rx="3" fill="#6b3f1d"/>' +
+        '<rect x="20" y="36" width="26" height="30" rx="8" fill="#d6454a" stroke="' + XMAS_OUT + '" stroke-width="1.2"/>' +
+        '<rect x="22" y="34" width="22" height="6" rx="3" fill="#f1f5f9" stroke="' + XMAS_OUT + '" stroke-width="1"/>' +
+        '<line x1="22" y1="48" x2="14" y2="58" stroke="#d6454a" stroke-width="5.5" stroke-linecap="round"/><circle cx="13" cy="59" r="3" fill="#2d6d5f"/>' +
+        '<g class="xw-head">' + xmasHead(33, 25, '#f1f5f9', '#d6454a') + '</g>' +
+        '<g class="xw-twist"><line x1="45" y1="46" x2="60" y2="30" stroke="#d6454a" stroke-width="5.5" stroke-linecap="round"/><circle cx="61" cy="28" r="3.2" fill="#2d6d5f"/></g>' +
+        '<g class="xw-bulb-adj"><circle cx="66" cy="22" r="9" fill="#64B5F6" opacity="0.3"/><ellipse cx="66" cy="23" rx="3.6" ry="5" fill="#64B5F6"/></g>' +
+        '</svg>'
+    };
+
+    function buildXmasLightsFrame(card) {
+      const W = 400;
+      const H = 520;
+      const colors = ['gold', 'red', 'green', 'blue'];
+      const swags = [];
+
+      // Gentle draped catenary swags around all 4 edges (x, y in 0..400 x 0..520)
+      const addEdge = (pts, bulges, countPerSwag) => {
+        for (let i = 0; i < pts.length - 1; i++) {
+          const p0 = pts[i];
+          const p2 = pts[i + 1];
+          const b = bulges[i];
+          swags.push({ p0, p1: b, p2, count: countPerSwag });
+        }
+      };
+
+      // Top edge (left to right, sagging gently down over the snow cap)
+      addEdge(
+        [[10, 12], [104, 10], [202, 13], [300, 10], [390, 12]],
+        [[56, 26], [154, 23], [250, 27], [346, 24]],
+        3
+      );
+      // Right edge (top to bottom, waving slightly)
+      addEdge(
+        [[390, 12], [389, 112], [391, 212], [388, 312], [391, 412], [390, 508]],
+        [[398, 62], [383, 162], [398, 262], [383, 362], [398, 460]],
+        3
+      );
+      // Bottom edge (right to left, sagging slightly downward)
+      addEdge(
+        [[390, 508], [296, 510], [198, 507], [102, 510], [10, 508]],
+        [[344, 520], [248, 517], [150, 521], [56, 518]],
+        3
+      );
+      // Left edge (bottom to top, waving slightly)
+      addEdge(
+        [[10, 508], [11, 408], [9, 308], [12, 208], [9, 108], [10, 12]],
+        [[2, 458], [17, 358], [2, 258], [17, 158], [2, 60]],
+        3
+      );
+
+      let pathD = '';
+      let bulbsHtml = '';
+      let n = 0;
+      const evalQuad = (p0, p1, p2, t) => {
+        const u = 1 - t;
+        return [
+          u * u * p0[0] + 2 * u * t * p1[0] + t * t * p2[0],
+          u * u * p0[1] + 2 * u * t * p1[1] + t * t * p2[1]
+        ];
+      };
+
+      swags.forEach((s, idx) => {
+        if (idx === 0) pathD += `M${s.p0[0]} ${s.p0[1]}`;
+        pathD += ` Q${s.p1[0]} ${s.p1[1]} ${s.p2[0]} ${s.p2[1]}`;
+        for (let j = 0; j < s.count; j++) {
+          const t = (j + 0.5) / s.count;
+          const [bx, by] = evalQuad(s.p0, s.p1, s.p2, t);
+          const tilt = ((n % 5) - 2) * 14;
+          bulbsHtml += '<span class="xmas-bulb xmas-bulb-' + colors[n % 4] + ' xmas-t' + (((n * 3) % 4) + 1) +
+            '" style="left:' + (bx / W * 100).toFixed(2) + '%;top:' + (by / H * 100).toFixed(2) + '%;--xr:' + tilt + 'deg"></span>';
+          n++;
+        }
+      });
+
+      return '<svg class="xmas-wire-svg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true" focusable="false">' +
+        '<path d="' + pathD + '" fill="none" stroke="#16211c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>' +
+        '</svg>' + bulbsHtml;
+    }
+
+    function pickXmasWorkers(card, index) {
+      const id = card.id || '';
+      if (id === 'bills-card') return ['ladder', 'screwer'];
+      if (id === 'sabres-card') return ['spooler', 'plug'];
+      if (id === 'bandits-card') return ['puller'];
+      const slots = [['ladder', 'spooler'], ['plug', 'puller'], ['screwer']];
+      return slots[index % 3];
+    }
+
+    function syncChristmasDecorations(theme) {
+      if (typeof document === 'undefined') return;
+      const mount = () => {
+        if (!document.body) return;
+        const activeTheme = document.documentElement.getAttribute('data-global-theme') ||
+          document.documentElement.getAttribute('data-theme') || theme;
+        const isChristmas = document.documentElement.getAttribute('data-theme') === 'christmas' || activeTheme === 'christmas';
+        if (!isChristmas) {
+          document.querySelectorAll('.xmas-decor').forEach(el => el.remove());
+          return;
+        }
+        document.querySelectorAll('.card').forEach((card, index) => {
+          if (card.querySelector(':scope > .xmas-decor')) return;
+          const make = (cls, inner) => {
+            const el = document.createElement('div');
+            el.className = 'xmas-decor ' + cls;
+            el.setAttribute('aria-hidden', 'true');
+            el.innerHTML = inner;
+            card.appendChild(el);
+          };
+          make('xmas-snow-cap', XMAS_SNOW_CAPS[index % XMAS_SNOW_CAPS.length]);
+          make('xmas-lights-frame', buildXmasLightsFrame(card));
+          pickXmasWorkers(card, index).forEach(kind => {
+            make('xmas-worker xmas-worker-' + (kind === 'ladder' ? 'ladder' : kind === 'spooler' ? 'spooler' : kind === 'plug' ? 'plug' : kind === 'puller' ? 'puller' : 'screwer'), XMAS_WORKER_SVGS[kind]);
+          });
+        });
       };
 
       if (document.readyState === 'loading') {
