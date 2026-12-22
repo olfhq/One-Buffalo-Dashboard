@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T05:00:38.216Z",
+  "updatedAt": "2026-12-22T05:18:33.360Z",
   "source": "http://www.playoffstatus.com and ESPN API",
   "theme": "regular",
   "billsTheme": null,
@@ -11,10 +11,12 @@
     "makePlayoffs": 100,
     "winDivision": 100,
     "seed1": 67,
-    "magicNumber": "1",
+    "magicNumber": "3",
+    "magicNumberLabel": "For #1 Bye",
+    "magicNumberTitle": "AFC East clinched! Magic number to clinch the AFC #1 Seed and First-Round Bye",
     "clinchAlert": {
-      "active": false,
-      "scenario": "No clinching scenarios available this week."
+      "active": true,
+      "scenario": "AFC East Clinched • Clinch Spot #1 - First Round Bye: Bills beat the Broncos, and Jaguars lose to or tie the Cowboys"
     },
     "nextGame": {
       "opponent": "@ Broncos",
@@ -43,8 +45,8 @@
       "oppScore": "",
       "liveScore": null,
       "ifWin": 99,
-      "ifLoss": 90,
-      "leverage": 9,
+      "ifLoss": 42,
+      "leverage": 57,
       "restAdvantage": {
         "billsDays": 6,
         "oppDays": 5,
@@ -159,6 +161,8 @@
           "team": "Bills"
         }
       ],
+      "leverageLabel": "#1 Bye Leverage Impact",
+      "leverageShortLabel": "Bye",
       "uniforms": {
         "week": 16,
         "status": "confirmed",
@@ -833,8 +837,8 @@
         "bufScore": null,
         "oppScore": null,
         "result": null,
-        "broadcast": "NBC",
-        "primeTime": "SNF",
+        "broadcast": "CBS",
+        "primeTime": null,
         "uniforms": {
           "status": "confirmed",
           "buf": {
@@ -1364,7 +1368,7 @@
         "verdict": "SEEDING WATCH",
         "impactClass": "good",
         "target": "Root for Indianapolis Colts",
-        "why": "A Cincinnati Bengals loss knocks down the higher-seeded AFC contender in conference tiebreakers."
+        "why": "A Cincinnati Bengals loss knocks down the higher-standing AFC team in conference tiebreakers."
       },
       {
         "isoTime": "2026-12-27T01:00Z",
@@ -1494,8 +1498,8 @@
         "homeName": "New York Jets",
         "homeRecord": "5-9, W1",
         "homeScore": "0",
-        "homeWinChance": 62,
-        "awayWinChance": 38,
+        "homeWinChance": 54,
+        "awayWinChance": 46,
         "verdict": "AFC EAST WATCH",
         "impactClass": "bad",
         "target": "Root for New York Jets",
@@ -1553,7 +1557,7 @@
         "verdict": "SEEDING WATCH",
         "impactClass": "good",
         "target": "Root for Baltimore Ravens",
-        "why": "A Cleveland Browns loss knocks down the higher-seeded AFC contender in conference tiebreakers."
+        "why": "A Cleveland Browns loss knocks down the higher-standing AFC team in conference tiebreakers."
       },
       {
         "isoTime": "2026-12-27T21:05Z",
@@ -1580,7 +1584,7 @@
         "verdict": "SEEDING WATCH",
         "impactClass": "good",
         "target": "Root for Tennessee Titans",
-        "why": "A Las Vegas Raiders loss knocks down the higher-seeded AFC contender in conference tiebreakers."
+        "why": "A Las Vegas Raiders loss knocks down the higher-standing AFC team in conference tiebreakers."
       },
       {
         "isoTime": "2026-12-27T21:25Z",
@@ -1602,8 +1606,8 @@
         "homeName": "Kansas City Chiefs",
         "homeRecord": "9-5, L2",
         "homeScore": "0",
-        "homeWinChance": 41,
-        "awayWinChance": 59,
+        "homeWinChance": 40,
+        "awayWinChance": 60,
         "verdict": "SEEDING WATCH",
         "impactClass": "good",
         "target": "Root for San Francisco 49ers",
@@ -1693,9 +1697,9 @@
       "bufScore": "",
       "oppScore": "",
       "liveScore": null,
-      "ifWin": 54,
+      "ifWin": 51,
       "ifLoss": 43,
-      "leverage": 11,
+      "leverage": 8,
       "restAdvantage": {
         "sabresDays": 2,
         "oppDays": 2,
@@ -1789,6 +1793,13 @@
           "team": "Sabres"
         },
         {
+          "player": "Matt Grzelcyk",
+          "pos": "D",
+          "status": "Injured Reserve",
+          "injury": "Lower Body",
+          "team": "Sabres"
+        },
+        {
           "player": "Evgeni Malkin",
           "pos": "C",
           "status": "Day-To-Day",
@@ -1828,6 +1839,13 @@
           "pos": "D",
           "status": "Injured Reserve",
           "injury": "Upper Body",
+          "team": "Pittsburgh"
+        },
+        {
+          "player": "Ryan Graves",
+          "pos": "D",
+          "status": "Injured Reserve",
+          "injury": "Knee",
           "team": "Pittsburgh"
         }
       ]
@@ -3939,7 +3957,7 @@
         "windowLabel": "Monday Night NHL Action",
         "windowBadge": "Early Week Matchups",
         "statusState": "in",
-        "statusDetail": "19:16 - 3rd",
+        "statusDetail": "10:53 - 3rd",
         "awayName": "Carolina Hurricanes",
         "awayRecord": "27-5-3, W1",
         "awayScore": "0",

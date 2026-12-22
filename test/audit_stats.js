@@ -37,6 +37,22 @@ if (bSeed1Item) {
   check('Bills seed1 matches seedDistribution #1 Seed', b.seed1 === bSeed1Item.pct, `seed1=${b.seed1}, dist=${bSeed1Item.pct}`);
 }
 
+// Bills clinched magic number & leverage regression checks
+if (b.winDivision === 100) {
+  check(
+    'Bills clinched AFC East magicNumberLabel updated',
+    b.magicNumberLabel === 'For #1 Bye' || b.magicNumberLabel === '#1 Bye Clinched',
+    `magicNumber=${b.magicNumber}, magicNumberLabel=${b.magicNumberLabel}`
+  );
+}
+if (b.makePlayoffs === 100 && b.seed1 < 100) {
+  check(
+    'Bills clinched playoffs leverage reflects #1 Bye or AFC East',
+    b.nextGame.leverageLabel === '#1 Bye Leverage Impact' || b.nextGame.leverageLabel === 'AFC East Leverage Impact',
+    `label=${b.nextGame.leverageLabel}, ifWin=${b.nextGame.ifWin}, ifLoss=${b.nextGame.ifLoss}, leverage=${b.nextGame.leverage}`
+  );
+}
+
 // 2. SABRES DATA.JSON INTERNAL CONSISTENCY
 const s = data.sabres;
 const sSeedSum = s.seedDistribution.reduce((acc, s) => acc + (s.pct || 0), 0);

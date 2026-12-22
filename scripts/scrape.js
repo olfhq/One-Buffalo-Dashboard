@@ -111,45 +111,114 @@ function calculateLiveNflWinChance(bufScore, oppScore, statusDetail, preGameProb
 }
 
 // Scrape dynamic Bills Playoff Leverage (If Win / If Lose / Swing) from PlayoffStatus.com
-async function fetchBillsLeverage(oppShortName, billsCurrentPlayoffPct) {
-  const base = billsCurrentPlayoffPct || 79;
+async function fetchBillsLeverage(oppShortName, billsCurrentPlayoffPct, billsWinDivPct = null, billsSeed1Pct = null) {
+  const byeClinched = billsSeed1Pct === 100;
+  const divClinched = billsWinDivPct === 100;
+  const poClinched = billsCurrentPlayoffPct === 100;
+
+  let mode = 'playoffs';
+  let leverageLabel = 'Playoff Leverage Impact';
+  let leverageShortLabel = 'PO';
+  let base = billsCurrentPlayoffPct ?? 79;
+
+  if (byeClinched) {
+    return {
+      ifWin: 100,
+      ifLoss: 100,
+      leverage: 0,
+      leverageLabel: '#1 Bye Clinched',
+      leverageShortLabel: 'Bye'
+    };
+  } else if (divClinched) {
+    mode = 'bye';
+    leverageLabel = '#1 Bye Leverage Impact';
+    leverageShortLabel = 'Bye';
+    base = billsSeed1Pct ?? 50;
+  } else if (poClinched) {
+    mode = 'division';
+    leverageLabel = 'AFC East Leverage Impact';
+    leverageShortLabel = 'Div';
+    base = billsWinDivPct ?? 50;
+  }
+
   let leverageData = {
-    ifWin: Math.min(99, base + 6),
-    ifLoss: Math.max(50, base - 10),
-    leverage: 16
+    ifWin: Math.min(99, Math.round(base + 6)),
+    ifLoss: Math.max(mode === 'playoffs' ? 50 : 1, Math.round(base - 10)),
+    leverage: 16,
+    leverageLabel,
+    leverageShortLabel
   };
-  leverageData.leverage = leverageData.ifWin - leverageData.ifLoss;
+  leverageData.leverage = Math.abs(leverageData.ifWin - leverageData.ifLoss);
 
   try {
     const html = await fetchHtml('http://www.playoffstatus.com/nfl/billsmig.html');
     const $ = cheerio.load(html);
+    const oppRegex = new RegExp(`\\b${oppShortName}\\b`, 'i');
 
+    let winRow = null;
     $('tr').each((_, el) => {
-      const text = $(el).text();
-      const oppRegex = new RegExp(`\\b${oppShortName}\\b`, 'i');
-      if (oppRegex.test(text) || (oppShortName === 'Ravens' && text.includes('Baltimore'))) {
-        const cells = $(el).find('td').map((_, td) => $(td).text().trim()).get();
-        const pcts = cells.map(parseCellPct).filter(n => n >= 0 && n <= 100);
+      if (winRow) return;
+      const text = $(el).text().replace(/\s+/g, ' ').trim();
+      if (/Bills\s+Wins/i.test(text) && (oppRegex.test(text) || (oppShortName === 'Ravens' && text.includes('Baltimore')))) {
+        winRow = $(el);
+      }
+    });
+    if (!winRow) {
+      $('tr').each((_, el) => {
+        if (winRow) return;
+        const text = $(el).text().replace(/\s+/g, ' ').trim();
+        if (/Bills\s+Wins/i.test(text)) {
+          winRow = $(el);
+        }
+      });
+    }
 
-        // billsmig.html presents 8 seed columns for "If Win" (8th is No POs)
-        // and 8 seed columns for "If Lose" (16th is No POs) at the end of the row
-        if (pcts.length >= 16) {
-          const tail = pcts.slice(-16);
-          const winNoPo = tail[7];   // 8th percentage in 16-col block is No POs if win
-          const lossNoPo = tail[15]; // 16th percentage in 16-col block is No POs if loss
-          const winTotal = Math.round(100 - winNoPo);
-          const lossTotal = Math.round(100 - lossNoPo);
+    if (winRow) {
+      let lossRow = null;
+      let cursor = winRow.next('tr');
+      for (let i = 0; i < 3 && cursor.length > 0; i++) {
+        const cText = cursor.text().replace(/\s+/g, ' ').trim();
+        if (!/Current\s+Probabilities/i.test(cText) && /\bWins\b/i.test(cText)) {
+          lossRow = cursor;
+          break;
+        }
+        cursor = cursor.next('tr');
+      }
 
-          if (winTotal >= lossTotal && winTotal > 0) {
+      if (lossRow) {
+        const winCells = winRow.find('td').map((_, td) => $(td).text().trim()).get();
+        const lossCells = lossRow.find('td').map((_, td) => $(td).text().trim()).get();
+
+        if (winCells.length >= 8 && lossCells.length >= 8) {
+          const winArr = winCells.slice(-8).map(parseCellPct);
+          const lossArr = lossCells.slice(-8).map(parseCellPct);
+
+          let winTotal = 0;
+          let lossTotal = 0;
+
+          if (mode === 'bye') {
+            winTotal = winArr[0] === 99.5 ? 99 : Math.round(winArr[0]);
+            lossTotal = lossArr[0] === 99.5 ? 99 : Math.round(lossArr[0]);
+          } else if (mode === 'division') {
+            winTotal = Math.min(100, Math.round(winArr.slice(0, 4).reduce((a, b) => a + b, 0)));
+            lossTotal = Math.min(100, Math.round(lossArr.slice(0, 4).reduce((a, b) => a + b, 0)));
+          } else {
+            winTotal = Math.min(100, Math.max(0, Math.round(100 - winArr[7])));
+            lossTotal = Math.min(100, Math.max(0, Math.round(100 - lossArr[7])));
+          }
+
+          if (winTotal >= lossTotal && winTotal >= 0 && lossTotal >= 0) {
             leverageData = {
               ifWin: winTotal,
               ifLoss: lossTotal,
-              leverage: Math.abs(winTotal - lossTotal)
+              leverage: Math.abs(winTotal - lossTotal),
+              leverageLabel,
+              leverageShortLabel
             };
           }
         }
       }
-    });
+    }
   } catch (err) {
     console.warn('Bills MIG leverage scrape fallback:', err.message);
   }
@@ -169,24 +238,50 @@ async function fetchSabresLeverage(oppShortName, sabresCurrentPlayoffPct) {
   try {
     const html = await fetchHtml('http://www.playoffstatus.com/nhl/sabresmig.html');
     const $ = cheerio.load(html);
+    const oppRegex = oppShortName ? new RegExp(`\\b${oppShortName}\\b`, 'i') : null;
 
-    $('tr').each((_, el) => {
-      const text = $(el).text();
-      const oppRegex = new RegExp(`\\b${oppShortName}\\b`, 'i');
-      if (oppShortName && oppRegex.test(text)) {
-        const cells = $(el).find('td').map((_, td) => $(td).text().trim()).get();
-        const pcts = cells.map(parseCellPct).filter(n => n >= 0 && n <= 100);
+    let winRow = null;
+    if (oppRegex) {
+      $('tr').each((_, el) => {
+        if (winRow) return;
+        const text = $(el).text().replace(/\s+/g, ' ').trim();
+        if (/Sabres\s+Wins/i.test(text) && oppRegex.test(text)) {
+          winRow = $(el);
+        }
+      });
+    }
+    if (!winRow) {
+      $('tr').each((_, el) => {
+        if (winRow) return;
+        const text = $(el).text().replace(/\s+/g, ' ').trim();
+        if (/Sabres\s+Wins/i.test(text)) {
+          winRow = $(el);
+        }
+      });
+    }
 
-        // sabresmig.html presents 6 columns for "If Win" (Div 1-3, WC 1-2, No POs)
-        // and 6 columns for "If Lose" at the end of the row
-        if (pcts.length >= 12) {
-          const tail = pcts.slice(-12);
-          const winNoPo = tail[5];
-          const lossNoPo = tail[11];
-          const winTotal = Math.round(100 - winNoPo);
-          const lossTotal = Math.round(100 - lossNoPo);
+    if (winRow) {
+      let lossRow = null;
+      let cursor = winRow.next('tr');
+      for (let i = 0; i < 3 && cursor.length > 0; i++) {
+        const cText = cursor.text().replace(/\s+/g, ' ').trim();
+        if (!/Current\s+Probabilities/i.test(cText) && /\bWins\b/i.test(cText)) {
+          lossRow = cursor;
+          break;
+        }
+        cursor = cursor.next('tr');
+      }
 
-          if (winTotal >= lossTotal && winTotal >= base && lossTotal <= base) {
+      if (lossRow) {
+        const winCells = winRow.find('td').map((_, td) => $(td).text().trim()).get();
+        const lossCells = lossRow.find('td').map((_, td) => $(td).text().trim()).get();
+        if (winCells.length >= 2 && lossCells.length >= 2) {
+          const winNoPo = parseCellPct(winCells[winCells.length - 1]);
+          const lossNoPo = parseCellPct(lossCells[lossCells.length - 1]);
+          const winTotal = Math.min(100, Math.max(0, Math.round(100 - winNoPo)));
+          const lossTotal = Math.min(100, Math.max(0, Math.round(100 - lossNoPo)));
+
+          if (winTotal >= lossTotal && winTotal > 0) {
             leverageData = {
               ifWin: winTotal,
               ifLoss: lossTotal,
@@ -195,11 +290,57 @@ async function fetchSabresLeverage(oppShortName, sabresCurrentPlayoffPct) {
           }
         }
       }
-    });
+    }
   } catch (err) {
     console.warn('Sabres MIG leverage scrape fallback:', err.message);
   }
   return leverageData;
+}
+
+// Parse PlayoffStatus Clinching Options HTML (#hasties / #noties h3 + p layout)
+function parsePlayoffStatusClinch(html) {
+  const $ = cheerio.load(html);
+  const root = $('#hasties').length ? $('#hasties') : ($('#noties').length ? $('#noties') : $('body'));
+  const cases = [];
+  const clinchedSpots = [];
+
+  root.find('h3').each((_, el) => {
+    const spotTitle = $(el).text().replace(/\s+/g, ' ').trim();
+    const numMatch = spotTitle.match(/Spot\s*#(\d+)/i);
+    const spotNum = numMatch ? parseInt(numMatch[1], 10) : 99;
+    let firstCase = null;
+    let alreadyWon = false;
+
+    let sib = $(el).next();
+    while (sib.length && !sib.is('h3')) {
+      const txt = sib.text().replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
+      if (/already won this spot/i.test(txt)) {
+        alreadyWon = true;
+      } else if (!firstCase && /\bCase\s+1\b/i.test(txt) && !/No clinching cases/i.test(txt)) {
+        const cleaned = txt.replace(/^Case\s+1\s*/i, '').trim();
+        if (cleaned.length > 5) firstCase = cleaned;
+      }
+      sib = sib.next();
+    }
+
+    if (alreadyWon) {
+      clinchedSpots.push({ spotNum, spotTitle });
+    } else if (firstCase) {
+      cases.push({ spotNum, spotTitle, caseText: firstCase });
+    }
+  });
+
+  // Fallback for older table-based clinch pages
+  if (cases.length === 0 && clinchedSpots.length === 0) {
+    $('tr').each((_, el) => {
+      const text = $(el).text().replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
+      if (text.includes('Case') && !text.includes('No clinching cases') && text.length > 10) {
+        cases.push({ spotNum: 99, spotTitle: 'Playoff Spot', caseText: text });
+      }
+    });
+  }
+
+  return { cases, clinchedSpots };
 }
 
 // NFL Stadium, Broadcast, and Window Metadata Helpers
@@ -806,7 +947,7 @@ async function fetchNflScoreboard() {
         const opponent = contender === awayName ? homeName : awayName;
 
         target = `Root for ${opponent}`;
-        why = `A ${contender} loss knocks down the higher-seeded AFC contender in conference tiebreakers.`;
+        why = `A ${contender} loss knocks down the higher-standing AFC team in conference tiebreakers.`;
         verdict = 'SEEDING WATCH';
         impactClass = 'good';
 
@@ -2473,14 +2614,15 @@ async function fetchNextGameSchedule() {
 
           const findStats = (id) => {
             const entry = allTeams.find(t => t.team?.id === id);
-            if (!entry) return { display: '', w: 0, l: 0, pf: null, pa: null };
+            if (!entry) return { display: '', w: 0, l: 0, pf: null, pa: null, clincher: '' };
             const wlt = entry.stats?.find(s => s.name === 'overall')?.displayValue || '';
             const streak = entry.stats?.find(s => s.name === 'streak')?.displayValue || '';
             const w = parseInt(entry.stats?.find(s => s.name === 'wins')?.value || '0');
             const l = parseInt(entry.stats?.find(s => s.name === 'losses')?.value || '0');
             const pf = getStatVal(entry, 'pointsFor');
             const pa = getStatVal(entry, 'pointsAgainst');
-            return { display: streak ? `${wlt}, ${streak}` : wlt, w, l, pf, pa };
+            const clincher = String(entry.stats?.find(s => s.name === 'clincher')?.displayValue || '').trim().toLowerCase();
+            return { display: streak ? `${wlt}, ${streak}` : wlt, w, l, pf, pa, clincher };
           };
 
           const bufStats = findStats('2');
@@ -2488,10 +2630,11 @@ async function fetchNextGameSchedule() {
 
           bufRecord = bufStats.display;
           oppRecord = oppStats.display;
+          billsSchedule.clincher = bufStats.clincher || '';
           if (bufStats.w + bufStats.l > 0) { bufWins = bufStats.w; bufLosses = bufStats.l; }
           if (oppStats.w + oppStats.l > 0) { oppWins = oppStats.w; oppLosses = oppStats.l; }
 
-          // Dynamically calculate AFC East Magic Number from live division records (Patriots=17, Dolphins=15, Jets=20)
+          // Dynamically calculate AFC East & #1 Bye Magic Numbers from live records (Patriots=17, Dolphins=15, Jets=20)
           const eastRivalIds = ['17', '15', '20'];
           const rivalLosses = eastRivalIds
             .map(id => findStats(id))
@@ -2499,8 +2642,26 @@ async function fetchNextGameSchedule() {
             .map(st => st.l);
           if (rivalLosses.length > 0) {
             const minRivalLosses = Math.min(...rivalLosses);
-            const magic = Math.max(1, 18 - bufWins - minRivalLosses);
-            billsSchedule.magicNumber = String(magic);
+            const afcEastMagic = (bufStats.clincher === 'z' || bufStats.clincher === '*')
+              ? 0
+              : Math.max(0, 18 - bufWins - minRivalLosses);
+            billsSchedule.afcEastMagic = afcEastMagic;
+            billsSchedule.magicNumber = String(afcEastMagic);
+          }
+
+          const afcNode = (standData.children || []).find(c => /american/i.test(c.name || ''));
+          const afcEntries = afcNode?.standings?.entries || [];
+          const afcRivalLosses = afcEntries
+            .filter(e => e.team?.id && e.team.id !== '2')
+            .map(e => {
+              const w = parseInt(e.stats?.find(s => s.name === 'wins')?.value || '0');
+              const l = parseInt(e.stats?.find(s => s.name === 'losses')?.value || '0');
+              return w + l > 0 ? l : null;
+            })
+            .filter(v => v !== null);
+          if (afcRivalLosses.length > 0) {
+            const minAfcLosses = Math.min(...afcRivalLosses);
+            billsSchedule.byeMagic = bufStats.clincher === '*' ? 0 : Math.max(0, 18 - bufWins - minAfcLosses);
           }
 
           // Dynamically compute Points/Game rank across all 32 NFL teams if pointsFor available
@@ -3683,13 +3844,16 @@ async function scrapePlayoffStatus() {
   const sabresUrl = 'http://www.playoffstatus.com/nhl/sabresstandings.html';
   const billsClinchUrl = 'http://www.playoffstatus.com/nfl/billsclinch.html';
   const sabresClinchUrl = 'http://www.playoffstatus.com/nhl/sabresclinch.html';
+  const billsMagicUrl = 'http://www.playoffstatus.com/nfl/afcwinmagicnumbers.html';
 
   let billsData = {
     team: 'Buffalo Bills',
     makePlayoffs: 79,
     winDivision: 53,
     seed1: 17,
-    magicNumber: billsSchedule.magicNumber || '10',
+    magicNumber: billsSchedule.magicNumber ?? '10',
+    magicNumberLabel: 'For AFC East',
+    magicNumberTitle: 'Magic number to clinch the AFC East division title',
     clinchAlert: { active: false, scenario: 'No clinching scenarios available this week.' },
     nextGame: {
       opponent: billsSchedule.opponent,
@@ -3907,49 +4071,115 @@ async function scrapePlayoffStatus() {
     console.warn('Bills standings parse fallback:', err.message);
   }
 
-  // 3. Scrape Opponent Leverage from PlayoffStatus billsmig.html
-  const migLeverage = await fetchBillsLeverage(billsSchedule.oppShortName, billsData.makePlayoffs);
+  // 3. Scrape Bills Magic Numbers from PlayoffStatus afcwinmagicnumbers.html
+  let afcEastMagic = Number.isFinite(billsSchedule.afcEastMagic) ? billsSchedule.afcEastMagic : null;
+  let byeMagic = Number.isFinite(billsSchedule.byeMagic) ? billsSchedule.byeMagic : null;
+  try {
+    const mnHtml = await fetchHtml(billsMagicUrl);
+    const $mn = cheerio.load(mnHtml);
+    $mn('tr').each((_, el) => {
+      const cells = $mn(el).find('td').map((__, td) => $mn(td).text().replace(/\s+/g, ' ').trim()).get();
+      if (cells.length >= 10 && /^Bills\b/i.test(cells[0])) {
+        const parseMn = (v) => (/^\d+$/.test(v) ? parseInt(v, 10) : null);
+        const parsedBye = parseMn(cells[6]);
+        const parsedDiv = parseMn(cells[9]);
+        if (parsedBye !== null) byeMagic = parsedBye;
+        if (parsedDiv !== null) afcEastMagic = parsedDiv;
+      }
+    });
+  } catch (err) {
+    console.warn('Bills magic numbers scrape fallback:', err.message);
+  }
+
+  const clincher = (billsSchedule.clincher || '').toLowerCase();
+  const isByeClinched = billsData.seed1 === 100 || byeMagic === 0 || clincher === '*';
+  const isDivClinched = isByeClinched || billsData.winDivision === 100 || afcEastMagic === 0 || clincher === 'z';
+  const isPoClinched = isDivClinched || billsData.makePlayoffs === 100 || ['x', 'y', 'z', '*'].includes(clincher);
+
+  if (isByeClinched) {
+    billsData.magicNumber = '✓';
+    billsData.magicNumberLabel = '#1 Bye Clinched';
+    billsData.magicNumberTitle = 'Buffalo Bills have clinched the AFC #1 Seed and First-Round Bye';
+  } else if (isDivClinched && byeMagic !== null) {
+    billsData.magicNumber = String(byeMagic);
+    billsData.magicNumberLabel = 'For #1 Bye';
+    billsData.magicNumberTitle = 'AFC East clinched! Magic number to clinch the AFC #1 Seed and First-Round Bye';
+  } else if (afcEastMagic !== null) {
+    billsData.magicNumber = String(afcEastMagic);
+    billsData.magicNumberLabel = 'For AFC East';
+    billsData.magicNumberTitle = 'Magic number to clinch the AFC East division title';
+  }
+
+  // 4. Scrape Opponent Leverage from PlayoffStatus billsmig.html
+  const migLeverage = await fetchBillsLeverage(
+    billsSchedule.oppShortName,
+    billsData.makePlayoffs,
+    billsData.winDivision,
+    billsData.seed1
+  );
   billsData.nextGame.ifWin = migLeverage.ifWin;
   billsData.nextGame.ifLoss = migLeverage.ifLoss;
   billsData.nextGame.leverage = migLeverage.leverage;
+  billsData.nextGame.leverageLabel = migLeverage.leverageLabel;
+  billsData.nextGame.leverageShortLabel = migLeverage.leverageShortLabel;
 
-  // 4. Bills Clinching Scenarios Scrape
+  // 5. Bills Clinching Scenarios Scrape
   try {
     const clinchHtml = await fetchHtml(billsClinchUrl);
-    const $ = cheerio.load(clinchHtml);
-    const scenarios = [];
+    const parsedClinch = parsePlayoffStatusClinch(clinchHtml);
+    const priorityCases = parsedClinch.cases.filter(c => c.spotNum <= 4);
+    const topCase = priorityCases[0] || parsedClinch.cases[0] || null;
 
-    $('tr').each((_, el) => {
-      const text = $(el).text();
-      if (text.includes('Case') && !text.includes('No clinching cases')) {
-        const cleaned = text.replace(/\s+/g, ' ').trim();
-        if (cleaned.length > 10) scenarios.push(cleaned);
-      }
-    });
-
-    if (scenarios.length > 0) {
-      billsData.clinchAlert = { active: true, scenario: scenarios[0] };
+    if (topCase) {
+      const prefix = isDivClinched ? 'AFC East Clinched • ' : '';
+      billsData.clinchAlert = {
+        active: true,
+        scenario: `${prefix}Clinch ${topCase.spotTitle}: ${topCase.caseText}`
+      };
+    } else if (isByeClinched) {
+      billsData.clinchAlert = {
+        active: true,
+        scenario: 'Buffalo Bills have clinched the AFC #1 Seed & First-Round Bye!'
+      };
+    } else if (isDivClinched) {
+      billsData.clinchAlert = {
+        active: true,
+        scenario: byeMagic !== null
+          ? `Buffalo Bills have clinched the AFC East title! Chasing #1 Seed Bye (Magic #: ${byeMagic}).`
+          : 'Buffalo Bills have clinched the AFC East title!'
+      };
+    } else if (isPoClinched) {
+      billsData.clinchAlert = {
+        active: true,
+        scenario: 'Buffalo Bills have clinched a playoff berth!'
+      };
     }
   } catch (err) {
     console.warn('Bills clinch check fallback:', err.message);
+    if (isByeClinched) {
+      billsData.clinchAlert = { active: true, scenario: 'Buffalo Bills have clinched the AFC #1 Seed & First-Round Bye!' };
+    } else if (isDivClinched) {
+      billsData.clinchAlert = {
+        active: true,
+        scenario: byeMagic !== null
+          ? `Buffalo Bills have clinched the AFC East title! Chasing #1 Seed Bye (Magic #: ${byeMagic}).`
+          : 'Buffalo Bills have clinched the AFC East title!'
+      };
+    }
   }
 
-  // 5. Sabres Clinching Scenarios Scrape
+  // 6. Sabres Clinching Scenarios Scrape
   try {
     const clinchHtml = await fetchHtml(sabresClinchUrl);
-    const $ = cheerio.load(clinchHtml);
-    const scenarios = [];
-
-    $('tr').each((_, el) => {
-      const text = $(el).text();
-      if (text.includes('Case') && !text.includes('No clinching cases')) {
-        const cleaned = text.replace(/\s+/g, ' ').trim();
-        if (cleaned.length > 10) scenarios.push(cleaned);
-      }
-    });
-
-    if (scenarios.length > 0) {
-      sabresData.clinchAlert = { active: true, scenario: scenarios[0] };
+    const parsedSabresClinch = parsePlayoffStatusClinch(clinchHtml);
+    if (parsedSabresClinch.cases.length > 0 && !sabresSchedule.clinched && !sabresSchedule.eliminated) {
+      const top = parsedSabresClinch.cases[0];
+      sabresData.clinchAlert = {
+        active: true,
+        scenario: top.spotTitle && top.spotTitle !== 'Playoff Spot'
+          ? `Clinch ${top.spotTitle}: ${top.caseText}`
+          : top.caseText
+      };
     }
   } catch (err) {
     console.warn('Sabres clinch check fallback:', err.message);

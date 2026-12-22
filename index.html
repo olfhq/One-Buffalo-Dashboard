@@ -498,7 +498,7 @@
           </div>
 
           <div class="metric-panel" style="align-items: flex-end;">
-            <span class="metric-label">Playoff Leverage Impact</span>
+            <span class="metric-label" id="bills-leverage-label">Playoff Leverage Impact</span>
             <div class="impact-badges-group">
               <span class="pill pill-win" id="bills-if-win">Win: --%</span>
               <span class="pill pill-loss" id="bills-if-loss">Loss: --%</span>
@@ -522,10 +522,10 @@
           <div class="stat-val" id="bills-bye-pct">--%</div>
           <div class="stat-label">#1 Bye</div>
         </div>
-        <div class="stat-box" title="Magic number to clinch the AFC East division title">
+        <div class="stat-box" id="bills-magic-box" title="Magic number to clinch the AFC East division title">
           <div class="stat-val" id="bills-magic-num" style="color: var(--accent-blue);">--</div>
           <div class="stat-label">Magic #</div>
-          <div class="stat-sublabel">To Clinch</div>
+          <div class="stat-sublabel" id="bills-magic-sublabel">To Clinch</div>
         </div>
       </div>
 
@@ -1099,7 +1099,7 @@
       const statusEl = document.getElementById('update-status');
 
       const FALLBACK_DATA = {
-  "updatedAt": "2026-12-22T05:00:38.216Z",
+  "updatedAt": "2026-12-22T05:18:33.360Z",
   "source": "http://www.playoffstatus.com and ESPN API",
   "theme": "regular",
   "billsTheme": null,
@@ -1111,10 +1111,12 @@
     "makePlayoffs": 100,
     "winDivision": 100,
     "seed1": 67,
-    "magicNumber": "1",
+    "magicNumber": "3",
+    "magicNumberLabel": "For #1 Bye",
+    "magicNumberTitle": "AFC East clinched! Magic number to clinch the AFC #1 Seed and First-Round Bye",
     "clinchAlert": {
-      "active": false,
-      "scenario": "No clinching scenarios available this week."
+      "active": true,
+      "scenario": "AFC East Clinched • Clinch Spot #1 - First Round Bye: Bills beat the Broncos, and Jaguars lose to or tie the Cowboys"
     },
     "nextGame": {
       "opponent": "@ Broncos",
@@ -1143,8 +1145,8 @@
       "oppScore": "",
       "liveScore": null,
       "ifWin": 99,
-      "ifLoss": 90,
-      "leverage": 9,
+      "ifLoss": 42,
+      "leverage": 57,
       "restAdvantage": {
         "billsDays": 6,
         "oppDays": 5,
@@ -1154,7 +1156,9 @@
         "bills": "-7 (15 Takeaways / 22 Giveaways)",
         "opp": "+1 (15 Takeaways / 14 Giveaways)",
         "advantage": "Broncos (+8 Differential Margin)"
-      }
+      },
+      "leverageLabel": "#1 Bye Leverage Impact",
+      "leverageShortLabel": "Bye"
     },
     "divisionRadar": [
       {
@@ -1247,9 +1251,9 @@
       "bufScore": "",
       "oppScore": "",
       "liveScore": null,
-      "ifWin": 54,
+      "ifWin": 51,
       "ifLoss": 43,
-      "leverage": 11,
+      "leverage": 8,
       "restAdvantage": {
         "sabresDays": 2,
         "oppDays": 2,
@@ -1388,7 +1392,13 @@
       document.getElementById('bills-playoff-pct').textContent = `${b.makePlayoffs}%`;
       document.getElementById('bills-div-pct').textContent = `${b.winDivision}%`;
       document.getElementById('bills-bye-pct').textContent = `${b.seed1}%`;
-      document.getElementById('bills-magic-num').textContent = b.magicNumber || '--';
+      document.getElementById('bills-magic-num').textContent = (b.magicNumber !== undefined && b.magicNumber !== null && b.magicNumber !== '') ? b.magicNumber : '--';
+      const bMagicSubEl = document.getElementById('bills-magic-sublabel');
+      if (bMagicSubEl) bMagicSubEl.textContent = b.magicNumberLabel || 'To Clinch';
+      const bMagicBoxEl = document.getElementById('bills-magic-box');
+      if (bMagicBoxEl) bMagicBoxEl.title = b.magicNumberTitle || 'Magic number to clinch the AFC East division title';
+      const bLevLabelEl = document.getElementById('bills-leverage-label');
+      if (bLevLabelEl) bLevLabelEl.textContent = b.nextGame.leverageLabel || 'Playoff Leverage Impact';
 
       document.getElementById('bills-game-time').textContent = b.nextGame.gameTime || '';
       document.getElementById('bills-broadcast').textContent = (typeof b.nextGame.broadcast === 'object' ? b.nextGame.broadcast?.network : b.nextGame.broadcast) || 'CBS';
@@ -1413,7 +1423,7 @@
         }
       }
 
-      const bLeverage = b.nextGame.leverage || (b.nextGame.ifWin - b.nextGame.ifLoss);
+      const bLeverage = b.nextGame.leverage ?? (b.nextGame.ifWin - b.nextGame.ifLoss);
       document.getElementById('bills-leverage').textContent = `±${bLeverage}%`;
 
       const bPrefixEl = document.getElementById('bills-matchup-prefix');
