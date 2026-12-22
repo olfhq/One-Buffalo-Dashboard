@@ -2032,10 +2032,15 @@ html[data-theme="thanksgiving"] .card:hover {
 /* 8. CHRISTMAS (Winter Twilight, Glowing Light Strings, Snow Caps & Little Helpers)
    Decorative layers are injected by syncChristmasDecorations() in assets/shared.js.
    Every decorative layer is pointer-events: none and sits outside the card content flow. */
+html[data-theme="christmas"] {
+  overflow-x: hidden;
+  overflow-x: clip;
+}
 html[data-theme="christmas"] body {
   background: radial-gradient(ellipse at 50% 0%, #1B2838 0%, #121C29 68%, #0E1621 100%) fixed !important;
   background-color: #121C29 !important;
   overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* Parallax snowfall — far layer (slow, small, faint) */
@@ -2129,7 +2134,8 @@ html[data-theme="christmas"] .tab-content .card {
 }
 
 /* ---- Injected decorative layers ---- */
-.xmas-decor {
+.xmas-decor,
+.xmas-decor * {
   pointer-events: none !important;
   user-select: none;
 }
@@ -2319,9 +2325,44 @@ html[data-theme="christmas"] .tab-content .card {
   50% { opacity: 1; filter: brightness(1.45); }
 }
 
-/* Keep small screens clutter-free: no characters, lights and snow caps remain */
+/* Scale down and tuck characters inward on mobile viewports (keep animations active) */
 @media (max-width: 768px) {
-  .xmas-worker { display: none !important; }
+  html[data-theme="christmas"] .container {
+    gap: 2.75rem;
+    padding-top: 1.25rem;
+  }
+  html[data-theme="christmas"] .tab-content {
+    padding-top: 1.5rem;
+  }
+  .xmas-worker {
+    transform: scale(0.65);
+  }
+  .xmas-worker-ladder {
+    top: -14px;
+    left: -18px;
+    transform-origin: top left;
+  }
+  .xmas-worker-spooler {
+    top: -42px;
+    left: 50%;
+    margin-left: -74px;
+    transform-origin: top center;
+  }
+  .xmas-worker-plug {
+    top: min(44%, 240px);
+    right: -18px;
+    transform-origin: center right;
+  }
+  .xmas-worker-puller {
+    bottom: -12px;
+    right: -18px;
+    transform-origin: bottom right;
+  }
+  .xmas-worker-screwer {
+    bottom: -10px;
+    left: -18px;
+    transform-origin: bottom left;
+  }
 }
 
 /* 8. NEW-YEARS (Champagne Gold Foil Shimmer Sweep) */
