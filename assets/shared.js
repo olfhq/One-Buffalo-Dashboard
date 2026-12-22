@@ -816,50 +816,25 @@
         '</svg>'
     };
 
-    function buildXmasLightsFrame(card) {
+    let xmasResizeObserver = null;
+
+    function buildXmasHorizontalEdge(isTop) {
       const W = 400;
-      const H = 520;
       const colors = ['gold', 'red', 'green', 'blue'];
-      const swags = [];
+      const swags = isTop
+        ? [
+            { p0: [9, 10], p1: [57, 25], p2: [105, 10], count: 3 },
+            { p0: [105, 10], p1: [154, 22], p2: [203, 11], count: 3 },
+            { p0: [203, 11], p1: [252, 25], p2: [301, 10], count: 3 },
+            { p0: [301, 10], p1: [346, 23], p2: [391, 10], count: 3 }
+          ]
+        : [
+            { p0: [9, 14], p1: [57, 26], p2: [105, 14], count: 3 },
+            { p0: [105, 14], p1: [154, 24], p2: [203, 15], count: 3 },
+            { p0: [203, 15], p1: [252, 26], p2: [301, 14], count: 3 },
+            { p0: [301, 14], p1: [346, 25], p2: [391, 14], count: 3 }
+          ];
 
-      // Gentle draped catenary swags around all 4 edges (x, y in 0..400 x 0..520)
-      const addEdge = (pts, bulges, countPerSwag) => {
-        for (let i = 0; i < pts.length - 1; i++) {
-          const p0 = pts[i];
-          const p2 = pts[i + 1];
-          const b = bulges[i];
-          swags.push({ p0, p1: b, p2, count: countPerSwag });
-        }
-      };
-
-      // Top edge (left to right, sagging gently down over the snow cap)
-      addEdge(
-        [[10, 12], [104, 10], [202, 13], [300, 10], [390, 12]],
-        [[56, 26], [154, 23], [250, 27], [346, 24]],
-        3
-      );
-      // Right edge (top to bottom, waving slightly)
-      addEdge(
-        [[390, 12], [389, 112], [391, 212], [388, 312], [391, 412], [390, 508]],
-        [[398, 62], [383, 162], [398, 262], [383, 362], [398, 460]],
-        3
-      );
-      // Bottom edge (right to left, sagging slightly downward)
-      addEdge(
-        [[390, 508], [296, 510], [198, 507], [102, 510], [10, 508]],
-        [[344, 520], [248, 517], [150, 521], [56, 518]],
-        3
-      );
-      // Left edge (bottom to top, waving slightly)
-      addEdge(
-        [[10, 508], [11, 408], [9, 308], [12, 208], [9, 108], [10, 12]],
-        [[2, 458], [17, 358], [2, 258], [17, 158], [2, 60]],
-        3
-      );
-
-      let pathD = '';
-      let bulbsHtml = '';
-      let n = 0;
       const evalQuad = (p0, p1, p2, t) => {
         const u = 1 - t;
         return [
@@ -868,6 +843,9 @@
         ];
       };
 
+      let pathD = '';
+      let bulbsHtml = '';
+      let n = isTop ? 0 : 2;
       swags.forEach((s, idx) => {
         if (idx === 0) pathD += `M${s.p0[0]} ${s.p0[1]}`;
         pathD += ` Q${s.p1[0]} ${s.p1[1]} ${s.p2[0]} ${s.p2[1]}`;
@@ -876,14 +854,67 @@
           const [bx, by] = evalQuad(s.p0, s.p1, s.p2, t);
           const tilt = ((n % 5) - 2) * 14;
           bulbsHtml += '<span class="xmas-bulb xmas-bulb-' + colors[n % 4] + ' xmas-t' + (((n * 3) % 4) + 1) +
-            '" style="left:' + (bx / W * 100).toFixed(2) + '%;top:' + (by / H * 100).toFixed(2) + '%;--xr:' + tilt + 'deg"></span>';
+            '" style="left:' + (bx / W * 100).toFixed(2) + '%;top:' + by.toFixed(1) + 'px;--xr:' + tilt + 'deg"></span>';
           n++;
         }
       });
 
-      return '<svg class="xmas-wire-svg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true" focusable="false">' +
-        '<path d="' + pathD + '" fill="none" stroke="#16211c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>' +
-        '</svg>' + bulbsHtml;
+      const cls = isTop ? 'xmas-edge-top' : 'xmas-edge-bottom';
+      return '<div class="' + cls + '">' +
+        '<svg viewBox="0 0 ' + W + ' 26" preserveAspectRatio="none" aria-hidden="true" focusable="false">' +
+        '<path d="' + pathD + '" fill="none" stroke="#16211c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>' +
+        '</svg>' + bulbsHtml + '</div>';
+    }
+
+    function syncXmasSideBulbs(card) {
+      const frame = card.querySelector(':scope > .xmas-lights-frame');
+      if (!frame) return;
+      const h = card.offsetHeight || 0;
+      if (h === 0) return;
+      const prevH = parseInt(frame.dataset.xmasSideH || '0', 10);
+      if (prevH && Math.abs(h - prevH) <= 24) return;
+      frame.dataset.xmasSideH = String(h);
+
+      const leftEl = frame.querySelector('.xmas-edge-left');
+      const rightEl = frame.querySelector('.xmas-edge-right');
+      if (!leftEl || !rightEl) return;
+
+      const colors = ['gold', 'red', 'green', 'blue'];
+      const usableH = Math.max(40, h + 8); // matches top: 8px; bottom: 8px inside inset: -12px frame
+      const count = Math.max(3, Math.floor(usableH / 46));
+      const step = usableH / count;
+
+      const buildSide = (seedOffset, flip) => {
+        let html = '';
+        for (let i = 0; i < count; i++) {
+          const y = (i + 0.5) * step;
+          const phase = y % 120;
+          let x;
+          if (phase < 60) {
+            const t = phase / 60;
+            x = 11 + 18 * t * (1 - t);
+          } else {
+            const t = (phase - 60) / 60;
+            x = 11 - 18 * t * (1 - t);
+          }
+          if (flip) x = 22 - x;
+          const n = i + seedOffset;
+          const tilt = (flip ? 70 : -70) + (((n % 3) - 1) * 14);
+          html += '<span class="xmas-bulb xmas-bulb-' + colors[n % 4] + ' xmas-t' + (((n * 3) % 4) + 1) +
+            '" style="left:' + x.toFixed(1) + 'px;top:' + y.toFixed(1) + 'px;--xr:' + tilt + 'deg"></span>';
+        }
+        return html;
+      };
+
+      leftEl.innerHTML = buildSide(3, false);
+      rightEl.innerHTML = buildSide(1, true);
+    }
+
+    function buildXmasLightsFrame() {
+      return buildXmasHorizontalEdge(true) +
+        buildXmasHorizontalEdge(false) +
+        '<div class="xmas-edge-left"></div>' +
+        '<div class="xmas-edge-right"></div>';
     }
 
     function pickXmasWorkers(card, index) {
@@ -903,11 +934,23 @@
           document.documentElement.getAttribute('data-theme') || theme;
         const isChristmas = document.documentElement.getAttribute('data-theme') === 'christmas' || activeTheme === 'christmas';
         if (!isChristmas) {
+          if (xmasResizeObserver) {
+            xmasResizeObserver.disconnect();
+            xmasResizeObserver = null;
+          }
           document.querySelectorAll('.xmas-decor').forEach(el => el.remove());
           return;
         }
+        if (typeof ResizeObserver === 'function' && !xmasResizeObserver) {
+          xmasResizeObserver = new ResizeObserver(entries => {
+            entries.forEach(entry => syncXmasSideBulbs(entry.target));
+          });
+        }
         document.querySelectorAll('.card').forEach((card, index) => {
-          if (card.querySelector(':scope > .xmas-decor')) return;
+          if (card.querySelector(':scope > .xmas-decor')) {
+            syncXmasSideBulbs(card);
+            return;
+          }
           const make = (cls, inner) => {
             const el = document.createElement('div');
             el.className = 'xmas-decor ' + cls;
@@ -916,7 +959,11 @@
             card.appendChild(el);
           };
           make('xmas-snow-cap', XMAS_SNOW_CAPS[index % XMAS_SNOW_CAPS.length]);
-          make('xmas-lights-frame', buildXmasLightsFrame(card));
+          make('xmas-lights-frame', buildXmasLightsFrame());
+          syncXmasSideBulbs(card);
+          if (xmasResizeObserver) {
+            xmasResizeObserver.observe(card);
+          }
           pickXmasWorkers(card, index).forEach(kind => {
             make('xmas-worker xmas-worker-' + (kind === 'ladder' ? 'ladder' : kind === 'spooler' ? 'spooler' : kind === 'plug' ? 'plug' : kind === 'puller' ? 'puller' : 'screwer'), XMAS_WORKER_SVGS[kind]);
           });
