@@ -939,6 +939,7 @@
             xmasResizeObserver = null;
           }
           document.querySelectorAll('.xmas-decor').forEach(el => el.remove());
+          syncXmasHoliday(false);
           return;
         }
         if (typeof ResizeObserver === 'function' && !xmasResizeObserver) {
@@ -968,6 +969,7 @@
             make('xmas-worker xmas-worker-' + (kind === 'ladder' ? 'ladder' : kind === 'spooler' ? 'spooler' : kind === 'plug' ? 'plug' : kind === 'puller' ? 'puller' : 'screwer'), XMAS_WORKER_SVGS[kind]);
           });
         });
+        syncXmasHoliday(true);
       };
 
       if (document.readyState === 'loading') {
@@ -975,6 +977,514 @@
       } else {
         mount();
       }
+    }
+
+    // ==========================================================================
+    // CHRISTMAS EVE (Dec 24) & CHRISTMAS DAY (Dec 25) — date-gated holiday layers
+    // Reuses the Christmas theme's outline/skin palette. Every node is aria-hidden,
+    // pointer-events: none (via .xmas-decor) and removed again when the theme changes.
+    // Overrides for previews/testing: ?xmasDate=12-24|12-25, ?xmasScene=1-4,
+    // or data-xmas-date / data-xmas-day-scene attributes on <html>.
+    // ==========================================================================
+    const XMAS_BUFFALO_COLORS = ['#00338D', '#C60C30', '#F15D22', '#FFB81C'];
+    const XMAS_GIFT_STROKE = 'stroke="' + XMAS_OUT + '" stroke-width="1.2" stroke-linejoin="round"';
+
+    const XMAS_GIFTS = [
+      { // Classic Square Box (Bills)
+        id: 'bills-box', team: 'bills', spark: '#00338D', w: 40, h: 40,
+        inner:
+          '<g class="xmas-gift-body"><rect x="4" y="15" width="32" height="23" rx="2" fill="#00338D" ' + XMAS_GIFT_STROKE + '/>' +
+          '<rect x="4.6" y="32" width="30.8" height="5.4" fill="#C60C30"/><rect x="17" y="15" width="6" height="23" fill="#F1F5F9"/></g>' +
+          '<g class="xmas-gift-lid"><rect x="2" y="9" width="36" height="8" rx="2" fill="#00338D" ' + XMAS_GIFT_STROKE + '/>' +
+          '<rect x="2.6" y="14.4" width="34.8" height="2.4" fill="#C60C30"/><rect x="17" y="9" width="6" height="8" fill="#F1F5F9"/>' +
+          '<ellipse cx="14" cy="6.5" rx="6" ry="3.6" fill="#F1F5F9" ' + XMAS_GIFT_STROKE + ' transform="rotate(-18 14 6.5)"/>' +
+          '<ellipse cx="26" cy="6.5" rx="6" ry="3.6" fill="#F1F5F9" ' + XMAS_GIFT_STROKE + ' transform="rotate(18 26 6.5)"/>' +
+          '<circle cx="20" cy="8" r="2.6" fill="#F1F5F9" ' + XMAS_GIFT_STROKE + '/></g>' +
+          '<rect class="xmas-gift-sheen" x="17" y="15" width="6" height="23" fill="#FFF3C4"/>'
+      },
+      { // Long Rectangular Box (Sabres)
+        id: 'sabres-box', team: 'sabres', spark: '#FFB81C', w: 64, h: 32,
+        inner:
+          '<g class="xmas-gift-body"><rect x="3" y="12" width="58" height="18" rx="2" fill="#002654" ' + XMAS_GIFT_STROKE + '/>' +
+          '<rect x="3.6" y="18" width="56.8" height="4.4" fill="#FFB81C"/><rect x="29" y="12" width="6" height="18" fill="#F1F5F9"/></g>' +
+          '<g class="xmas-gift-lid"><rect x="1" y="7" width="62" height="7" rx="2" fill="#002654" ' + XMAS_GIFT_STROKE + '/>' +
+          '<rect x="1.6" y="9.6" width="60.8" height="2.4" fill="#FFB81C"/><rect x="29" y="7" width="6" height="7" fill="#F1F5F9"/>' +
+          '<ellipse cx="26" cy="4.6" rx="6" ry="3.2" fill="#F1F5F9" ' + XMAS_GIFT_STROKE + ' transform="rotate(-16 26 4.6)"/>' +
+          '<ellipse cx="38" cy="4.6" rx="6" ry="3.2" fill="#F1F5F9" ' + XMAS_GIFT_STROKE + ' transform="rotate(16 38 4.6)"/>' +
+          '<circle cx="32" cy="6" r="2.5" fill="#F1F5F9" ' + XMAS_GIFT_STROKE + '/></g>' +
+          '<rect class="xmas-gift-sheen" x="3.6" y="18" width="56.8" height="4.4" fill="#FFF3C4"/>'
+      },
+      { // Cylindrical Tube / Hatbox (Bandits)
+        id: 'bandits-tube', team: 'bandits', spark: '#F15D22', w: 34, h: 46,
+        inner:
+          '<g class="xmas-gift-body"><ellipse cx="17" cy="40" rx="12" ry="4.6" fill="#F15D22" ' + XMAS_GIFT_STROKE + '/>' +
+          '<rect x="5" y="12" width="24" height="28" fill="#F15D22"/><rect x="5" y="22" width="24" height="9" fill="#111111"/>' +
+          '<path d="M5 12 V40 M29 12 V40" stroke="' + XMAS_OUT + '" stroke-width="1.2" fill="none"/>' +
+          '<path d="M5.6 40 A11.4 4.2 0 0 0 28.4 40" fill="none" stroke="#FFB81C" stroke-width="2.2"/></g>' +
+          '<g class="xmas-gift-lid"><ellipse cx="17" cy="12" rx="12.6" ry="4.8" fill="#FFB81C" ' + XMAS_GIFT_STROKE + '/>' +
+          '<ellipse cx="17" cy="11.6" rx="8.4" ry="3" fill="#F1F5F9" stroke="' + XMAS_OUT + '" stroke-width="0.8"/></g>' +
+          '<rect class="xmas-gift-sheen" x="5" y="22" width="24" height="9" fill="#FFF3C4"/>'
+      },
+      { // Flat Wide Parcel (Bills / Ice)
+        id: 'ice-parcel', team: 'bills', spark: '#C60C30', w: 66, h: 26,
+        inner:
+          '<g class="xmas-gift-body"><rect x="2" y="10" width="62" height="14" rx="3" fill="#F1F5F9" ' + XMAS_GIFT_STROKE + '/>' +
+          '<rect x="27.5" y="10.6" width="3.4" height="12.8" fill="#00338D"/><rect x="33" y="10.6" width="2.6" height="12.8" fill="#C60C30"/>' +
+          '<path d="M4 17 H62" stroke="#C9D8EA" stroke-width="1" stroke-dasharray="2 3"/></g>' +
+          '<g class="xmas-gift-lid"><rect x="1" y="7" width="64" height="5" rx="2" fill="#F1F5F9" ' + XMAS_GIFT_STROKE + '/>' +
+          '<ellipse cx="27" cy="4.4" rx="6" ry="3.2" fill="#00338D" ' + XMAS_GIFT_STROKE + ' transform="rotate(-16 27 4.4)"/>' +
+          '<ellipse cx="39" cy="4.4" rx="6" ry="3.2" fill="#C60C30" ' + XMAS_GIFT_STROKE + ' transform="rotate(16 39 4.4)"/>' +
+          '<circle cx="33" cy="6" r="2.5" fill="#00338D" ' + XMAS_GIFT_STROKE + '/></g>' +
+          '<rect class="xmas-gift-sheen" x="27.5" y="10.6" width="8" height="12.8" fill="#FFF3C4"/>'
+      },
+      { // Tied Gift Sack / Candy-Wrapped Roll (Sabres / Bandits)
+        id: 'candy-sack', team: 'bandits', spark: '#FFB81C', w: 52, h: 44,
+        inner:
+          '<g class="xmas-gift-body"><path d="M12 14 L3 6 L3 38 L12 30 Z" fill="#F1F5F9" ' + XMAS_GIFT_STROKE + '/>' +
+          '<path d="M40 14 L49 6 L49 38 L40 30 Z" fill="#F1F5F9" ' + XMAS_GIFT_STROKE + '/>' +
+          '<rect x="11" y="10" width="30" height="24" rx="10" fill="#002654" ' + XMAS_GIFT_STROKE + '/>' +
+          '<rect x="17" y="12" width="4" height="20" fill="#F15D22"/><rect x="25" y="12" width="4" height="20" fill="#F1F5F9"/>' +
+          '<rect x="33" y="12" width="4" height="20" fill="#F15D22"/></g>' +
+          '<g class="xmas-gift-lid"><rect x="9" y="12" width="4" height="20" rx="1.5" fill="#FFB81C" ' + XMAS_GIFT_STROKE + '/>' +
+          '<rect x="39" y="12" width="4" height="20" rx="1.5" fill="#FFB81C" ' + XMAS_GIFT_STROKE + '/>' +
+          '<path d="M11 12 q-5 -8 -9 -3 q3 4 9 3z M41 12 q5 -8 9 -3 q-3 4 -9 3z" fill="#FFB81C" ' + XMAS_GIFT_STROKE + '/></g>' +
+          '<rect class="xmas-gift-sheen" x="25" y="12" width="4" height="20" fill="#FFF3C4"/>'
+      }
+    ];
+
+    function xmasGiftSvg(g) {
+      return '<svg viewBox="0 0 ' + g.w + ' ' + g.h + '" width="' + g.w + '" height="' + g.h + '" aria-hidden="true" focusable="false">' + g.inner + '</svg>';
+    }
+
+    // ---- State ----
+    let xmasHolidayKey = '';
+    let xmasHolidayStarted = false;
+    let xmasHolidayTimers = [];
+    let xmasPassTimers = [];
+    let xmasHolidayInterval = null;
+    let xmasGiftCursor = 0;
+    let xmasLastDayGift = '';
+    let xmasTabListenerBound = false;
+
+    function xmasPrefersReducedMotion() {
+      try {
+        return typeof window !== 'undefined' && typeof window.matchMedia === 'function' &&
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      } catch (e) { return false; }
+    }
+
+    function xmasLater(fn, ms) {
+      const id = setTimeout(fn, ms);
+      xmasHolidayTimers.push(id);
+      return id;
+    }
+
+    function xmasRand(min, max) { return min + Math.random() * (max - min); }
+
+    // Date gate: 'eve' on Dec 24, 'day' on Dec 25 (America/New_York), else 'standard'.
+    function resolveXmasHolidayMode() {
+      let raw = '';
+      try {
+        if (typeof window !== 'undefined' && window.location && window.location.search) {
+          raw = new URLSearchParams(window.location.search).get('xmasDate') || '';
+        }
+      } catch (e) {}
+      if (!raw) raw = document.documentElement.getAttribute('data-xmas-date') || '';
+      raw = raw.toLowerCase().trim();
+      if (raw === '12-24' || raw === 'eve') return 'eve';
+      if (raw === '12-25' || raw === 'day') return 'day';
+      const key = (typeof getEasternDateKey === 'function' ? getEasternDateKey(new Date()) : '') || '';
+      if (/-12-24$/.test(key)) return 'eve';
+      if (/-12-25$/.test(key)) return 'day';
+      return 'standard';
+    }
+
+    // Random scene per page load; stays stable across repeated applyTheme() calls.
+    function resolveXmasDayScene() {
+      let q = '';
+      try {
+        if (typeof window !== 'undefined' && window.location && window.location.search) {
+          q = new URLSearchParams(window.location.search).get('xmasScene') || '';
+        }
+      } catch (e) {}
+      if (/^[1-4]$/.test(q)) return q;
+      const existing = document.documentElement.getAttribute('data-xmas-day-scene') || '';
+      if (/^[1-4]$/.test(existing)) return existing;
+      return String(Math.floor(Math.random() * 4) + 1);
+    }
+
+    function xmasHolidayTeardown() {
+      xmasHolidayTimers.forEach(clearTimeout);
+      xmasPassTimers.forEach(clearTimeout);
+      xmasHolidayTimers = [];
+      xmasPassTimers = [];
+      if (xmasHolidayInterval) {
+        clearInterval(xmasHolidayInterval);
+        xmasHolidayInterval = null;
+      }
+      document.querySelectorAll('.xmas-holiday').forEach(el => el.remove());
+      document.querySelectorAll('.xmas-worker-react, .xmas-worker-peek').forEach(el => {
+        el.classList.remove('xmas-worker-react', 'xmas-worker-peek');
+      });
+      document.querySelectorAll('.xmas-gift-popping, .xmas-gift-cascade-open').forEach(el => {
+        el.classList.remove('xmas-gift-popping', 'xmas-gift-cascade-open');
+      });
+      document.documentElement.removeAttribute('data-xmas-mode');
+      document.documentElement.removeAttribute('data-xmas-day-scene');
+      if (document.body) document.body.removeAttribute('data-xmas-day-scene');
+      xmasHolidayKey = '';
+      xmasHolidayStarted = false;
+    }
+
+    function xmasWorkerCue(card, cls, ms, refX) {
+      const workers = Array.from(card.querySelectorAll(':scope > .xmas-worker'));
+      if (!workers.length) return;
+      let pick = workers[Math.floor(Math.random() * workers.length)];
+      if (typeof refX === 'number') {
+        let best = Infinity;
+        workers.forEach(w => {
+          const r = w.getBoundingClientRect();
+          const d = Math.abs(r.left + r.width / 2 - refX);
+          if (d < best) { best = d; pick = w; }
+        });
+      }
+      pick.classList.remove(cls);
+      void pick.offsetWidth;
+      pick.classList.add(cls);
+      xmasLater(() => pick.classList.remove(cls), ms);
+    }
+
+    // Tiny particle burst: snowflakes + confetti + optional glint star
+    function xmasBurst(parent, opts) {
+      const box = document.createElement('span');
+      box.className = 'xmas-burst';
+      let html = '';
+      const spread = opts.spread || 46;
+      for (let i = 0; i < (opts.confetti || 0); i++) {
+        const c = XMAS_BUFFALO_COLORS[i % 4];
+        html += '<span class="xmas-confetti" style="--c:' + c + ';--dx:' + xmasRand(-spread, spread).toFixed(0) + 'px;--dy:' +
+          (-xmasRand(26, 70)).toFixed(0) + 'px;--rot:' + xmasRand(-320, 320).toFixed(0) + 'deg;animation-delay:' + (i * 0.02).toFixed(2) + 's"></span>';
+      }
+      for (let i = 0; i < (opts.flakes || 0); i++) {
+        html += '<span class="xmas-flake" style="--dx:' + xmasRand(-spread, spread).toFixed(0) + 'px;--dy:' +
+          (-xmasRand(8, opts.flakeRise || 46)).toFixed(0) + 'px;animation-delay:' + (i * 0.03).toFixed(2) + 's"></span>';
+      }
+      if (opts.glint) html += '<span class="xmas-glint" style="--c:' + opts.glint + '"></span>';
+      box.innerHTML = html;
+      parent.appendChild(box);
+      xmasLater(() => box.remove(), 2200);
+    }
+
+    // ---------------- Christmas Eve ----------------
+    function xmasBisonSvg(tx, ty, lead, delay) {
+      const O = XMAS_OUT;
+      const nose = lead
+        ? '<circle class="xmas-nose-glow" cx="92" cy="38" r="9" fill="#FF3B30" opacity="0.38"/><circle cx="92" cy="38" r="3.5" fill="#FF3B30" stroke="' + O + '" stroke-width="0.8"/>'
+        : '<circle cx="92" cy="38" r="1.7" fill="#1a1008"/>';
+      return '<g transform="translate(' + tx + ' ' + ty + ')"><g class="xmas-bison" style="animation-delay:' + delay + 's">' +
+        '<path d="M9 26 C1 26 -2 34 2 42" fill="none" stroke="#3a2314" stroke-width="2.4" stroke-linecap="round"/>' +
+        '<ellipse cx="2" cy="43.5" rx="2.4" ry="3.6" fill="#2a190d" stroke="' + O + '" stroke-width="0.8"/>' +
+        '<g class="xmas-bison-legs-b" style="animation-delay:' + delay + 's" fill="none" stroke="#3a2314" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round">' +
+        '<path d="M19 40 L11 51 L16 58"/><path d="M28 41 L30 53 L36 57"/></g>' +
+        '<g class="xmas-bison-legs-a" style="animation-delay:' + delay + 's" fill="none" stroke="#2a190d" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round">' +
+        '<path d="M58 42 L69 51 L77 49"/><path d="M52 43 L58 55 L65 57"/></g>' +
+        '<path d="M8 30 C6 18 18 10 32 10 C44 3 58 5 64 16 C72 18 80 24 80 32 C80 40 74 44 66 44 L22 44 C12 44 8 38 8 30 Z" fill="#4A2E1B" stroke="' + O + '" stroke-width="1.2"/>' +
+        '<path d="M60 13 C70 13 82 22 84 34 C82 41 76 47 68 43 C64 34 58 24 60 13 Z" fill="#6B4226" stroke="' + O + '" stroke-width="1"/>' +
+        '<path d="M63 20 q4 4 2 10 M68 22 q4 5 1 12 M73 27 q3 4 0 9" fill="none" stroke="#3a2314" stroke-width="1" stroke-linecap="round"/>' +
+        '<path d="M60 17 C66 26 66 36 62 44" fill="none" stroke="#C60C30" stroke-width="3" stroke-linecap="round"/>' +
+        '<circle cx="63" cy="44" r="2.2" fill="#FFB81C" stroke="' + O + '" stroke-width="0.8"/>' +
+        '<path d="M77 29 C75 21 83 19 87 24" fill="none" stroke="' + O + '" stroke-width="4.4" stroke-linecap="round"/>' +
+        '<path d="M77 29 C75 21 83 19 87 24" fill="none" stroke="#EADFC4" stroke-width="2.6" stroke-linecap="round"/>' +
+        '<ellipse cx="80" cy="36" rx="9" ry="8.5" fill="#4A2E1B" stroke="' + O + '" stroke-width="1.1"/>' +
+        '<ellipse cx="88" cy="39" rx="5.4" ry="4.6" fill="#5a3a22" stroke="' + O + '" stroke-width="0.9"/>' +
+        '<path d="M77 43 C76 51 84 53 86 47 C84 47 80 46 77 43 Z" fill="#3a2314"/>' +
+        '<circle cx="82" cy="33" r="1.3" fill="#fff" stroke="' + O + '" stroke-width="0.6"/><circle cx="82.3" cy="33" r="0.6" fill="' + O + '"/>' +
+        nose + '</g></g>';
+    }
+
+    function xmasTrailParticles() {
+      let out = '';
+      const flake = 'M0 -3.2V3.2M-2.8 -1.6L2.8 1.6M-2.8 1.6L2.8 -1.6';
+      const star = 'M0 -3.6 L1 -1 L3.6 0 L1 1 L0 3.6 L-1 1 L-3.6 0 L-1 -1Z';
+      for (let i = 0; i < 20; i++) {
+        const x = 18 + (i * 12.2) % 232;
+        const y = 66 + ((i * 37) % 50);
+        const delay = -((i * 0.37) % 1.9).toFixed(2);
+        if (i % 2 === 0) {
+          out += '<g transform="translate(' + x.toFixed(0) + ' ' + y + ')"><g class="xmas-trail-p" style="animation-delay:' + delay + 's">' +
+            '<path d="' + flake + '" stroke="#E2F0FF" stroke-width="0.95" stroke-linecap="round" fill="none"/></g></g>';
+        } else {
+          const c = XMAS_BUFFALO_COLORS[(i >> 1) % 4];
+          out += '<g transform="translate(' + x.toFixed(0) + ' ' + y + ')"><g class="xmas-trail-p xmas-trail-spark" style="animation-delay:' + delay + 's">' +
+            '<circle r="5" fill="' + c + '" opacity="0.28"/><path d="' + star + '" fill="' + c + '" stroke="#fff" stroke-width="0.35"/></g></g>';
+        }
+      }
+      return out;
+    }
+
+    function buildXmasSleighRig() {
+      const O = XMAS_OUT;
+      return '<svg viewBox="0 0 720 140" aria-hidden="true" focusable="false">' +
+        '<g>' + xmasTrailParticles() + '</g>' +
+        '<g fill="none" stroke="#FFB81C" stroke-width="1" stroke-linecap="round" opacity="0.85">' +
+        '<path d="M367 87 Q430 74 473 100"/><path d="M367 87 Q470 66 563 100"/><path d="M367 87 Q520 58 653 100"/></g>' +
+        xmasBisonSvg(410, 62, false, -0.34) +
+        xmasBisonSvg(500, 62, false, -0.17) +
+        xmasBisonSvg(590, 62, true, 0) +
+        '<g transform="translate(262 40)">' +
+        '<path d="M6 44 C-3 26 13 9 30 15 C43 21 41 36 39 44 Z" fill="#8a5a2b" stroke="' + O + '" stroke-width="1.2"/>' +
+        '<path d="M21 15 q5 -8 11 -3" fill="none" stroke="#FFB81C" stroke-width="2.2" stroke-linecap="round"/>' +
+        '<rect x="12" y="30" width="10" height="12" fill="#00338D" stroke="' + O + '" stroke-width="1"/><rect x="26" y="26" width="9" height="16" fill="#F15D22" stroke="' + O + '" stroke-width="1"/>' +
+        '<g class="xmas-santa-wave"><line x1="66" y1="28" x2="55" y2="9" stroke="#d63b3b" stroke-width="5.5" stroke-linecap="round"/>' +
+        '<circle cx="54" cy="7" r="3.3" fill="#f1f5f9" stroke="' + O + '" stroke-width="1"/></g>' +
+        '<rect x="62" y="22" width="28" height="28" rx="9" fill="#d63b3b" stroke="' + O + '" stroke-width="1.2"/>' +
+        '<line x1="86" y1="30" x2="104" y2="46" stroke="#d63b3b" stroke-width="5.5" stroke-linecap="round"/>' +
+        '<circle cx="105" cy="47" r="3.2" fill="#f1f5f9" stroke="' + O + '" stroke-width="1"/>' +
+        xmasHead(76, 14, '#d63b3b', '#f1f5f9') +
+        '<path d="M68.5 16 C69 27 83 27 83.5 16 C80 20.5 72 20.5 68.5 16 Z" fill="#fff" stroke="' + O + '" stroke-width="1"/>' +
+        '<path d="M4 44 L116 44 C118 66 104 74 84 74 L30 74 C12 74 4 62 4 44 Z" fill="#C60C30" stroke="' + O + '" stroke-width="1.2"/>' +
+        '<path d="M10 53 L110 53" stroke="#F1F5F9" stroke-width="2.6" stroke-linecap="round"/>' +
+        '<path d="M12 61 L108 61" stroke="#00338D" stroke-width="4.4" stroke-linecap="round"/>' +
+        '<path d="M4 44 L116 44" stroke="#FFB81C" stroke-width="3.6" stroke-linecap="round"/>' +
+        '<path d="M116 44 C128 44 132 34 124 28" fill="none" stroke="#FFB81C" stroke-width="3.4" stroke-linecap="round"/>' +
+        '<path d="M-2 78 C-2 85 8 85 14 83 L112 83 C130 83 134 70 126 63" fill="none" stroke="#FFB81C" stroke-width="3.2" stroke-linecap="round"/>' +
+        '<path d="M30 74 V83 M90 74 V83" stroke="#FFB81C" stroke-width="2.4" stroke-linecap="round"/>' +
+        '</g></svg>';
+    }
+
+    function xmasSpawnDrop(card, gift, dx, leftPct, fall, workerRefX) {
+      const wrap = document.createElement('div');
+      wrap.className = 'xmas-decor xmas-holiday xmas-drop-wrap';
+      wrap.setAttribute('aria-hidden', 'true');
+      const spins = [540, -420, 720, -600, 480];
+      const rests = [-6, 5, -3, 7, 4];
+      const idx = XMAS_GIFTS.indexOf(gift);
+      const spin = spins[idx % 5] * xmasRand(0.9, 1.1);
+      const spinDur = (0.85 + (idx % 5) * 0.06).toFixed(2);
+      wrap.style.cssText = 'left:' + leftPct.toFixed(1) + '%;--dx:' + dx.toFixed(0) + 'px;--fall:' + fall.toFixed(0) +
+        'px;--spin:' + spin.toFixed(0) + 'deg;--rest:' + rests[idx % 5] + 'deg;--spin-dur:' + spinDur + 's';
+      wrap.innerHTML =
+        '<div class="xmas-drop-x"><div class="xmas-drop-y">' +
+        '<svg class="xmas-drop-ribbon" viewBox="0 0 38 18" width="38" height="18" aria-hidden="true" focusable="false"><path d="M38 9 C30 1 24 17 16 9 S6 5 0 11" fill="none" stroke="' + gift.spark + '" stroke-width="2.6" stroke-linecap="round"/>' +
+        '<path d="M38 9 C30 1 24 17 16 9 S6 5 0 11" fill="none" stroke="#F1F5F9" stroke-width="0.9" stroke-linecap="round" stroke-dasharray="3 4"/></svg>' +
+        '<div class="xmas-drop-spin" style="left:' + (-gift.w / 2) + 'px;width:' + gift.w + 'px;height:' + gift.h + 'px">' + xmasGiftSvg(gift) + '</div>' +
+        '</div></div>';
+      card.appendChild(wrap);
+      // Impact: squash + bounce is CSS; puff + glint + worker cameo fire at touchdown
+      xmasPassTimers.push(setTimeout(() => {
+        xmasBurst(wrap, { flakes: 4, flakeRise: 26, spread: 22, glint: gift.spark });
+        xmasWorkerCue(card, 'xmas-worker-react', 1900, workerRefX);
+      }, 1050));
+      xmasPassTimers.push(setTimeout(() => wrap.remove(), 5300));
+    }
+
+    function runXmasEvePass() {
+      const layer = document.getElementById('xmas-eve-sleigh-layer');
+      if (!layer || (typeof document !== 'undefined' && document.hidden)) return;
+      const rig = layer.querySelector('.xmas-sleigh-rig');
+      if (!rig) return;
+      xmasPassTimers.forEach(clearTimeout);
+      xmasPassTimers = [];
+      rig.classList.remove('is-flying');
+      void rig.offsetWidth;
+      rig.classList.add('is-flying');
+
+      const T = 9000;
+      const FALL = 1050;
+      const vw = window.innerWidth;
+      const rigW = rig.offsetWidth || 720;
+      const santaOff = rigW * (330 / 720);
+      const speed = (vw + rigW) / T; // px per ms
+      const santaX = t => -rigW + santaOff + speed * t;
+
+      const cards = Array.from(document.querySelectorAll('.card')).filter(c => {
+        const r = c.getBoundingClientRect();
+        return r.width > 40 && r.height > 40 && r.bottom > 60 && r.top < window.innerHeight - 40 && r.right > 0 && r.left < vw;
+      }).sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left || a.getBoundingClientRect().top - b.getBoundingClientRect().top);
+
+      cards.slice(0, 4).forEach((card, i) => {
+        const r = card.getBoundingClientRect();
+        const landX = Math.min(vw - 30, Math.max(30, r.left + r.width * xmasRand(0.3, 0.7)));
+        let t = (landX - speed * FALL + rigW - santaOff) / speed;
+        t = Math.min(T - 600, Math.max(500, t)) + i * 160;
+        const dx = Math.max(40, landX - santaX(t));
+        const leftPct = Math.min(88, Math.max(12, ((landX - r.left) / r.width) * 100));
+        const fall = Math.min(380, Math.max(90, r.top - 55));
+        const gift = XMAS_GIFTS[xmasGiftCursor++ % XMAS_GIFTS.length];
+        xmasPassTimers.push(setTimeout(() => xmasSpawnDrop(card, gift, dx, leftPct, fall, landX), t));
+      });
+    }
+
+    function xmasEnsureEve() {
+      if (xmasPrefersReducedMotion()) return;
+      if (!document.getElementById('xmas-eve-sleigh-layer')) {
+        const layer = document.createElement('div');
+        layer.id = 'xmas-eve-sleigh-layer';
+        layer.className = 'xmas-decor xmas-holiday xmas-eve-sleigh-layer';
+        layer.setAttribute('aria-hidden', 'true');
+        layer.innerHTML = '<div class="xmas-sleigh-rig">' + buildXmasSleighRig() + '</div>';
+        document.body.appendChild(layer);
+      }
+      if (!xmasHolidayStarted) {
+        xmasHolidayStarted = true;
+        xmasLater(runXmasEvePass, 1200);
+        xmasHolidayInterval = setInterval(() => { if (!document.hidden) runXmasEvePass(); }, 16000);
+      }
+    }
+
+    // ---------------- Christmas Day ----------------
+    const XMAS_GIFT_SLOTS = {
+      1: [40],
+      2: [22, 66],
+      3: [20, 52, 82],
+      5: [14, 30, 52, 70, 86]
+    };
+
+    function xmasBuildSanta() {
+      const O = XMAS_OUT;
+      return '<svg viewBox="0 0 96 84" width="96" height="84" aria-hidden="true" focusable="false">' +
+        '<rect x="24" y="40" width="48" height="46" rx="16" fill="#d63b3b" stroke="' + O + '" stroke-width="1.2"/>' +
+        '<rect x="26" y="38" width="44" height="7" rx="3.5" fill="#f1f5f9" stroke="' + O + '" stroke-width="1"/>' +
+        '<line x1="28" y1="52" x2="21" y2="51" stroke="#d63b3b" stroke-width="5.5" stroke-linecap="round"/>' +
+        '<rect x="13" y="44" width="9" height="9" rx="1.6" fill="#f1f5f9" stroke="' + O + '" stroke-width="1"/>' +
+        '<path d="M13 47 q-4.4 1.6 0 5" fill="none" stroke="' + O + '" stroke-width="1.2" stroke-linecap="round"/>' +
+        '<path class="xmas-steam" d="M16.5 42 q-3 -4 0 -7 q3 -3 0 -7" fill="none" stroke="#E2F0FF" stroke-width="1.1" stroke-linecap="round"/>' +
+        '<path class="xmas-steam xmas-steam-2" d="M20 42 q-3 -4 0 -7 q3 -3 0 -7" fill="none" stroke="#E2F0FF" stroke-width="1.1" stroke-linecap="round"/>' +
+        xmasHead(48, 27, '#d63b3b', '#f1f5f9') +
+        '<path d="M39.5 29 C40 41 56 41 56.5 29 C53 33.5 43 33.5 39.5 29 Z" fill="#fff" stroke="' + O + '" stroke-width="1"/>' +
+        '<g class="xmas-santa-hand"><line x1="68" y1="50" x2="84" y2="31" stroke="#d63b3b" stroke-width="5.5" stroke-linecap="round"/>' +
+        '<circle cx="85.5" cy="29" r="3.4" fill="#f1f5f9" stroke="' + O + '" stroke-width="1"/></g>' +
+        '<path d="M2 84 C12 73 30 71 48 75 C66 71 84 73 94 84 Z" fill="#F4F9FF"/>' +
+        '<path d="M2 84 C12 76 26 76 40 79 C58 76 80 77 94 84 Z" fill="#B7D5EE" opacity="0.72"/></svg>';
+    }
+
+    function xmasEnsureDay(scene) {
+      const cards = Array.from(document.querySelectorAll('.card')).filter(c => {
+        const r = c.getBoundingClientRect();
+        return r.width > 40 && r.height > 40;
+      }).slice(0, 3);
+      const n = cards.length;
+      if (!n) return;
+      const counts = n === 1 ? [5] : n === 2 ? [3, 2] : [2, 2, 1];
+      let offset = 0;
+      cards.forEach((card, ci) => {
+        const count = counts[ci];
+        if (!card.querySelector(':scope > .xmas-day-gifts')) {
+          const box = document.createElement('div');
+          box.className = 'xmas-decor xmas-holiday xmas-day-gifts';
+          box.setAttribute('aria-hidden', 'true');
+          const slots = XMAS_GIFT_SLOTS[count] || XMAS_GIFT_SLOTS[2];
+          const tilts = [-2, 1.5, -1, 2.2, -1.6];
+          let html = '';
+          for (let k = 0; k < count; k++) {
+            const g = XMAS_GIFTS[(offset + k) % XMAS_GIFTS.length];
+            html += '<div class="xmas-perched-gift" data-gift="' + g.id + '" data-team="' + g.team + '" data-spark="' + g.spark +
+              '" style="left:' + slots[k] + '%;--tilt:' + tilts[(offset + k) % 5] + 'deg"><div class="xmas-perched-inner">' + xmasGiftSvg(g) + '</div></div>';
+          }
+          const sparkCols = ['#FFB81C', '#F15D22', '#00338D', '#C60C30'];
+          for (let s = 0; s < 3; s++) {
+            html += '<span class="xmas-day-sparkle" style="left:' + (12 + s * 38 + (ci * 7) % 11) + '%;--c:' + sparkCols[(ci + s) % 4] +
+              ';animation-delay:' + (-(ci * 4 + s * 5.3)).toFixed(1) + 's"></span>';
+          }
+          box.innerHTML = html;
+          card.appendChild(box);
+        }
+        offset += count;
+      });
+      if (scene === '3' && !document.querySelector('.xmas-santa-checkin')) {
+        const first = document.getElementById('bills-card') && cards.indexOf(document.getElementById('bills-card')) !== -1
+          ? document.getElementById('bills-card') : cards[0];
+        const santa = document.createElement('div');
+        santa.className = 'xmas-decor xmas-holiday xmas-santa-checkin';
+        santa.setAttribute('aria-hidden', 'true');
+        santa.innerHTML = xmasBuildSanta();
+        first.appendChild(santa);
+      }
+    }
+
+    function runXmasDayEffect() {
+      if (typeof document === 'undefined' || document.hidden) return;
+      const scene = document.documentElement.getAttribute('data-xmas-day-scene');
+      if (scene !== '1' && scene !== '4') return;
+      const gifts = Array.from(document.querySelectorAll('.xmas-perched-gift')).filter(g => {
+        const r = g.getBoundingClientRect();
+        return r.width > 0 && r.bottom > 0 && r.top < window.innerHeight && !g.classList.contains('xmas-gift-popping') && !g.classList.contains('xmas-gift-cascade-open');
+      });
+      if (!gifts.length) return;
+      const pool = gifts.length > 1
+        ? gifts.filter(g => g.getAttribute('data-gift') !== xmasLastDayGift)
+        : gifts;
+      const choices = pool.length ? pool : gifts;
+      const gift = choices[Math.floor(Math.random() * choices.length)];
+      xmasLastDayGift = gift.getAttribute('data-gift') || '';
+      const card = gift.closest('.card');
+      const refX = gift.getBoundingClientRect().left;
+      if (scene === '1') {
+        gift.classList.add('xmas-gift-popping');
+        xmasLater(() => xmasBurst(gift, { confetti: 12, flakes: 7, spread: 52 }), 520);
+        if (card) xmasWorkerCue(card, 'xmas-worker-peek', 2300, refX);
+        xmasLater(() => gift.classList.remove('xmas-gift-popping'), 2400);
+      } else {
+        gift.classList.add('xmas-gift-cascade-open');
+        const star = document.createElement('span');
+        star.className = 'xmas-star-rise';
+        star.style.setProperty('--c', gift.getAttribute('data-spark') || '#FFB81C');
+        xmasLater(() => gift.appendChild(star), 700);
+        xmasLater(() => { star.remove(); gift.classList.remove('xmas-gift-cascade-open'); }, 4300);
+      }
+    }
+
+    function xmasStartDayTimers(scene) {
+      if (xmasHolidayStarted || xmasPrefersReducedMotion()) { xmasHolidayStarted = true; return; }
+      xmasHolidayStarted = true;
+      if (scene === '1') {
+        const loop = () => { runXmasDayEffect(); xmasLater(loop, xmasRand(5000, 8000)); };
+        xmasLater(loop, 1800);
+      } else if (scene === '4') {
+        const loop = () => { runXmasDayEffect(); xmasLater(loop, xmasRand(5000, 8000)); };
+        xmasLater(loop, 1800);
+      }
+    }
+
+    function syncXmasHoliday(active) {
+      if (typeof document === 'undefined' || !document.body) return;
+      const root = document.documentElement;
+      const mode = active ? resolveXmasHolidayMode() : 'standard';
+      if (mode === 'standard') {
+        if (xmasHolidayKey) xmasHolidayTeardown();
+        return;
+      }
+      const scene = mode === 'day' ? resolveXmasDayScene() : '';
+      const key = mode + ':' + scene;
+      if (key !== xmasHolidayKey) {
+        xmasHolidayTeardown();
+        xmasHolidayKey = key;
+        root.setAttribute('data-xmas-mode', mode);
+        if (scene) {
+          root.setAttribute('data-xmas-day-scene', scene);
+          document.body.setAttribute('data-xmas-day-scene', scene);
+        }
+      }
+      if (mode === 'eve') {
+        xmasEnsureEve();
+      } else {
+        xmasEnsureDay(scene);
+        xmasStartDayTimers(scene);
+        if (!xmasTabListenerBound) {
+          xmasTabListenerBound = true;
+          document.addEventListener('click', e => {
+            if (xmasHolidayKey.indexOf('day:') === 0 && e.target && e.target.closest && e.target.closest('.tab-btn')) {
+              setTimeout(() => xmasEnsureDay(document.documentElement.getAttribute('data-xmas-day-scene')), 300);
+            }
+          });
+        }
+      }
+    }
+
+    if (typeof window !== 'undefined') {
+      // Preview / QA helpers
+      window.triggerXmasEvePass = runXmasEvePass;
+      window.triggerXmasDayEffect = runXmasDayEffect;
     }
 
     if (typeof document !== 'undefined') {
