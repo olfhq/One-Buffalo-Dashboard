@@ -1179,26 +1179,24 @@
     function xmasBisonSvg(tx, ty, lead, delay) {
       const O = XMAS_OUT;
       const nose = lead
-        ? '<circle class="xmas-nose-glow" cx="92" cy="38" r="9" fill="#FF3B30" opacity="0.38"/><circle cx="92" cy="38" r="3.5" fill="#FF3B30" stroke="' + O + '" stroke-width="0.8"/>'
-        : '<circle cx="92" cy="38" r="1.7" fill="#1a1008"/>';
+        ? '<circle class="xmas-nose-glow" cx="86" cy="41.5" r="8.5" fill="#FF3B30" opacity="0.4"/><circle cx="86" cy="41.5" r="3.2" fill="#FF3B30" stroke="' + O + '" stroke-width="0.8"/>'
+        : '';
       return '<g transform="translate(' + tx + ' ' + ty + ')"><g class="xmas-bison" style="animation-delay:' + delay + 's">' +
-        '<path d="M9 26 C1 26 -2 34 2 42" fill="none" stroke="#3a2314" stroke-width="2.4" stroke-linecap="round"/>' +
-        '<ellipse cx="2" cy="43.5" rx="2.4" ry="3.6" fill="#2a190d" stroke="' + O + '" stroke-width="0.8"/>' +
-        '<g class="xmas-bison-legs-b" style="animation-delay:' + delay + 's" fill="none" stroke="#3a2314" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round">' +
-        '<path d="M19 40 L11 51 L16 58"/><path d="M28 41 L30 53 L36 57"/></g>' +
-        '<g class="xmas-bison-legs-a" style="animation-delay:' + delay + 's" fill="none" stroke="#2a190d" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round">' +
-        '<path d="M58 42 L69 51 L77 49"/><path d="M52 43 L58 55 L65 57"/></g>' +
-        '<path d="M8 30 C6 18 18 10 32 10 C44 3 58 5 64 16 C72 18 80 24 80 32 C80 40 74 44 66 44 L22 44 C12 44 8 38 8 30 Z" fill="#4A2E1B" stroke="' + O + '" stroke-width="1.2"/>' +
-        '<path d="M60 13 C70 13 82 22 84 34 C82 41 76 47 68 43 C64 34 58 24 60 13 Z" fill="#6B4226" stroke="' + O + '" stroke-width="1"/>' +
-        '<path d="M63 20 q4 4 2 10 M68 22 q4 5 1 12 M73 27 q3 4 0 9" fill="none" stroke="#3a2314" stroke-width="1" stroke-linecap="round"/>' +
-        '<path d="M60 17 C66 26 66 36 62 44" fill="none" stroke="#C60C30" stroke-width="3" stroke-linecap="round"/>' +
-        '<circle cx="63" cy="44" r="2.2" fill="#FFB81C" stroke="' + O + '" stroke-width="0.8"/>' +
-        '<path d="M77 29 C75 21 83 19 87 24" fill="none" stroke="' + O + '" stroke-width="4.4" stroke-linecap="round"/>' +
-        '<path d="M77 29 C75 21 83 19 87 24" fill="none" stroke="#EADFC4" stroke-width="2.6" stroke-linecap="round"/>' +
-        '<ellipse cx="80" cy="36" rx="9" ry="8.5" fill="#4A2E1B" stroke="' + O + '" stroke-width="1.1"/>' +
-        '<ellipse cx="88" cy="39" rx="5.4" ry="4.6" fill="#5a3a22" stroke="' + O + '" stroke-width="0.9"/>' +
-        '<path d="M77 43 C76 51 84 53 86 47 C84 47 80 46 77 43 Z" fill="#3a2314"/>' +
-        '<circle cx="82" cy="33" r="1.3" fill="#fff" stroke="' + O + '" stroke-width="0.6"/><circle cx="82.3" cy="33" r="0.6" fill="' + O + '"/>' +
+        '<path d="M10 28 C3 26 -2 30 -6 36" fill="none" stroke="' + O + '" stroke-width="4.4" stroke-linecap="round"/>' +
+        '<path d="M10 28 C3 26 -2 30 -6 36" fill="none" stroke="#633C22" stroke-width="2.4" stroke-linecap="round"/>' +
+        '<path d="M-5 34 C-9 36 -11 40 -7 43 C-4 41 -3 38 -5 34 Z" fill="#4A2E1B" stroke="' + O + '" stroke-width="0.9" stroke-linejoin="round"/>' +
+        '<g class="xmas-bison-legs-b" style="animation-delay:' + delay + 's">' +
+        '<path d="M16 36 L10 47 L15 55 L19 56 L17 47 L23 39 Z" fill="#362012" stroke="' + O + '" stroke-width="1" stroke-linejoin="round"/>' +
+        '<path d="M23 37 L21 48 L29 57 L35 58 L31 53 L26 47 L29 39 Z" fill="#4A2E1B" stroke="' + O + '" stroke-width="1" stroke-linejoin="round"/></g>' +
+        '<g class="xmas-bison-legs-a" style="animation-delay:' + delay + 's">' +
+        '<path d="M51 39 C49 46 52 50 54 57 L60 57 L59 49 L59 40 Z" fill="#362012" stroke="' + O + '" stroke-width="1" stroke-linejoin="round"/>' +
+        '<path d="M45 38 C43 46 46 51 47 57 L53 57 L53 49 C55 46 56 43 56 39 Z" fill="#4A2E1B" stroke="' + O + '" stroke-width="1" stroke-linejoin="round"/></g>' +
+        '<path d="M8 31 C11 22 22 14 32 9 C42 4 53 4 62 11 C66 13 69 12 73 12 C83 12 91 20 91 31 C91 36 88 39 85 41 C84 44 81 45 77 44 C75 47 73 49 71 48 C70 46 71 44 70 42 C66 43 60 44 55 43 C46 41 37 40 31 42 C25 41 18 42 12 39 C8 37 7 34 8 31 Z" fill="#4A2E1B" stroke="' + O + '" stroke-width="1.2" stroke-linejoin="round"/>' +
+        '<path d="M44 8 C54 7 63 12 69 15 C78 15 86 21 86 30 C82 35 73 37 64 38 C56 33 49 24 44 8 Z" fill="#633C22" opacity="0.72"/>' +
+        '<path d="M56 17 q4 4 2 10 M62 19 q4 5 1 11 M68 23 q3 4 0 8" fill="none" stroke="#362012" stroke-width="1" stroke-linecap="round"/>' +
+        '<path d="M58 14 C64 23 65 32 61 42" fill="none" stroke="#C60C30" stroke-width="2.6" stroke-linecap="round"/>' +
+        '<circle cx="62" cy="42" r="2.1" fill="#FFB81C" stroke="' + O + '" stroke-width="0.8"/>' +
+        '<ellipse cx="81" cy="34.5" rx="2.1" ry="2.4" fill="#F8FAFC" stroke="' + O + '" stroke-width="0.6" transform="rotate(-14 81 34.5)"/>' +
         nose + '</g></g>';
     }
 
@@ -1227,10 +1225,10 @@
       return '<svg viewBox="0 0 720 140" aria-hidden="true" focusable="false">' +
         '<g>' + xmasTrailParticles() + '</g>' +
         '<g fill="none" stroke="#FFB81C" stroke-width="1" stroke-linecap="round" opacity="0.85">' +
-        '<path d="M367 87 Q430 74 473 100"/><path d="M367 87 Q470 66 563 100"/><path d="M367 87 Q520 58 653 100"/></g>' +
-        xmasBisonSvg(410, 62, false, -0.34) +
-        xmasBisonSvg(500, 62, false, -0.17) +
-        xmasBisonSvg(590, 62, true, 0) +
+        '<path d="M367 87 Q430 74 458 100"/><path d="M367 87 Q470 66 560 100"/><path d="M367 87 Q520 58 662 100"/></g>' +
+        xmasBisonSvg(396, 62, false, -0.34) +
+        xmasBisonSvg(498, 62, false, -0.17) +
+        xmasBisonSvg(600, 62, true, 0) +
         '<g transform="translate(262 40)">' +
         '<path d="M6 44 C-3 26 13 9 30 15 C43 21 41 36 39 44 Z" fill="#8a5a2b" stroke="' + O + '" stroke-width="1.2"/>' +
         '<path d="M21 15 q5 -8 11 -3" fill="none" stroke="#FFB81C" stroke-width="2.2" stroke-linecap="round"/>' +

@@ -1,5 +1,5 @@
 // Service Worker for One Buffalo Tracker
-const CACHE_NAME = 'one-buffalo-v18';
+const CACHE_NAME = 'one-buffalo-v19';
 
 const PRECACHE_ASSETS = [
   './',
