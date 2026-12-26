@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T05:00:49.180Z",
+  "updatedAt": "2026-12-26T05:01:52.893Z",
   "source": "http://www.playoffstatus.com and ESPN API",
   "theme": "christmas",
   "billsTheme": null,
@@ -1383,6 +1383,13 @@
         {
           "player": "Noah Ostlund",
           "pos": "C",
+          "status": "Injured Reserve",
+          "injury": "Lower Body",
+          "team": "Sabres"
+        },
+        {
+          "player": "Matt Grzelcyk",
+          "pos": "D",
           "status": "Injured Reserve",
           "injury": "Lower Body",
           "team": "Sabres"
