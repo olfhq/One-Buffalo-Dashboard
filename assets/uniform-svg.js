@@ -119,16 +119,18 @@
    * Renders compact 3-dot swatches (Helmet / Jersey / Pants) for Schedule rows.
    */
   function renderSwatches(uni, prefixLabel = '') {
+    const escAttr = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     if (!uni || !uni.j) {
-      return `<span class="uni-swatch-group uni-swatch-tbd" title="${prefixLabel ? prefixLabel + ': ' : ''}Uniform TBD"><span class="uni-dot uni-dot-tbd"></span><span class="uni-dot uni-dot-tbd"></span><span class="uni-dot uni-dot-tbd"></span></span>`;
+      const tbdLabel = `${prefixLabel ? prefixLabel + ': ' : ''}Uniform TBD`;
+      return `<span class="uni-swatch-group uni-swatch-tbd" role="img" aria-label="${escAttr(tbdLabel)}" title="${escAttr(tbdLabel)}"><span class="uni-dot uni-dot-tbd" aria-hidden="true"></span><span class="uni-dot uni-dot-tbd" aria-hidden="true"></span><span class="uni-dot uni-dot-tbd" aria-hidden="true"></span><span class="sr-only">${escAttr(tbdLabel)}</span></span>`;
     }
     const title = `${prefixLabel ? prefixLabel + ': ' : ''}${uni.label || 'Uniform'} (H: ${uni.h}, J: ${uni.j}, P: ${uni.p})`;
     const dot = (tok, part) => {
       const hex = getHex(tok);
       const border = isLightColor(tok) ? '1px solid rgba(100,116,139,0.75)' : '1px solid rgba(255,255,255,0.28)';
-      return `<span class="uni-dot" style="background:${hex};border:${border};" title="${part}: ${tok}"></span>`;
+      return `<span class="uni-dot" aria-hidden="true" style="background:${hex};border:${border};" title="${escAttr(part)}: ${escAttr(tok)}"></span>`;
     };
-    return `<span class="uni-swatch-group" title="${title.replace(/"/g, '&quot;')}">${dot(uni.h, 'Helmet')}${dot(uni.j, 'Jersey')}${dot(uni.p, 'Pants')}</span>`;
+    return `<span class="uni-swatch-group" role="img" aria-label="${escAttr(title)}" title="${escAttr(title)}">${dot(uni.h, 'Helmet')}${dot(uni.j, 'Jersey')}${dot(uni.p, 'Pants')}<span class="sr-only">${escAttr(title)}</span></span>`;
   }
 
   global.UniformSVG = {

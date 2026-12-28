@@ -5,9 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Live Buffalo Bills playoff odds, AFC East division radar, matchup intelligence, injury wire, and weekly NFL rooting guide.">
   <link rel="canonical" href="https://onebuffalotracker.fyi/bills.html">
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <meta http-equiv="Pragma" content="no-cache">
-  <meta http-equiv="Expires" content="0">
 
   <!-- PWA & Mobile App Meta Tags -->
   <link rel="manifest" href="./manifest.json">
@@ -126,9 +123,12 @@
       gap: 4px;
     }
     .hub-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
       font-size: 0.76rem;
       font-weight: 700;
-      padding: 0.32rem 0.7rem;
+      padding: 0.4rem 0.75rem;
       border-radius: 16px;
       color: var(--text-muted);
       text-decoration: none;
@@ -269,7 +269,7 @@
     .clinch-alert-active {
       background: rgba(245, 158, 11, 0.12);
       border: 1px solid rgba(245, 158, 11, 0.4);
-      color: #fbbf24;
+      color: var(--status-warn, #fbbf24);
       font-weight: 600;
     }
 
@@ -314,10 +314,10 @@
     }
 
     .tv-badge {
-      font-size: 0.65rem;
+      font-size: 0.7rem;
       font-weight: 800;
       letter-spacing: 0.5px;
-      padding: 0.1rem 0.4rem;
+      padding: 0.12rem 0.42rem;
       border-radius: 4px;
       background: rgba(56, 189, 248, 0.15);
       border: 1px solid rgba(56, 189, 248, 0.35);
@@ -370,10 +370,8 @@
       background: rgba(16, 185, 129, 0.3);
       color: #fff;
     }
-    .card-live-border {
-      border: 1px solid rgba(16, 185, 129, 0.5) !important;
-      border-left: 5px solid #10b981 !important;
-      box-shadow: 0 4px 20px rgba(16, 185, 129, 0.2) !important;
+    .pinned-bills-card.card-live-border {
+      border-left: 5px solid var(--status-good, #10b981);
     }
 
     .countdown-box {
@@ -396,7 +394,7 @@
       color: var(--accent-blue);
     }
     .countdown-label {
-      font-size: 0.65rem;
+      font-size: 0.7rem;
       text-transform: uppercase;
       color: var(--text-muted);
       letter-spacing: 0.5px;
@@ -414,13 +412,13 @@
 
     .metric-panel { display: flex; flex-direction: column; gap: 0.25rem; }
     .metric-label {
-      font-size: 0.65rem;
+      font-size: 0.7rem;
       text-transform: uppercase;
       letter-spacing: 0.5px;
       color: var(--text-muted);
       font-weight: 700;
     }
-    .win-chance-value { font-size: 1.15rem; font-weight: 800; color: #34d399; line-height: 1.1; }
+    .win-chance-value { font-size: 1.15rem; font-weight: 800; color: var(--status-good, #34d399); line-height: 1.1; }
 
     .impact-badges-group { display: flex; gap: 0.35rem; align-items: center; flex-wrap: wrap; }
     @media (max-width: 420px) {
@@ -433,8 +431,8 @@
       font-weight: 700;
       white-space: nowrap;
     }
-    .pill-win { background: rgba(16, 185, 129, 0.18); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
-    .pill-loss { background: rgba(239, 68, 68, 0.18); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); }
+    .pill-win { background: rgba(16, 185, 129, 0.18); color: var(--status-good, #34d399); border: 1px solid rgba(16, 185, 129, 0.3); }
+    .pill-loss { background: rgba(239, 68, 68, 0.18); color: var(--status-bad, #f87171); border: 1px solid rgba(239, 68, 68, 0.3); }
     .pill-swing {
       background: rgba(56, 189, 248, 0.15);
       color: var(--accent-blue);
@@ -442,7 +440,7 @@
     }
     .pill-chance {
       background: rgba(56, 189, 248, 0.18);
-      color: #38bdf8;
+      color: var(--status-info, #38bdf8);
       border: 1px solid rgba(56, 189, 248, 0.35);
     }
 
@@ -465,7 +463,7 @@
     }
     .stat-val { font-size: 1.35rem; font-weight: 800; color: #fff; line-height: 1.1; }
     .stat-label {
-      font-size: 0.68rem;
+      font-size: 0.7rem;
       color: var(--text-muted);
       margin-top: 0.25rem;
       text-transform: uppercase;
@@ -486,13 +484,21 @@
       text-transform: uppercase;
       letter-spacing: 0.5px;
       color: var(--text-muted);
-      margin-bottom: 0.5rem;
+      margin: 0 0 0.5rem 0;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
     }
 
     /* TALE OF THE TAPE MATRIX TABLE */
+    .intel-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      min-height: 220px;
+    }
     .intel-table {
       width: 100%;
       border-collapse: collapse;
@@ -514,7 +520,7 @@
     }
     .intel-table tr:last-child td { border-bottom: none; }
     .intel-col-metric { font-weight: 600; color: #cbd5e1; }
-    .intel-col-buf { font-weight: 800; color: #38bdf8; }
+    .intel-col-buf { font-weight: 800; color: var(--status-info, #38bdf8); }
     .intel-col-opp { font-weight: 700; color: #fff; text-align: right; }
 
     /* CONTEXT CARDS (REST & TURNOVER) */
@@ -546,13 +552,13 @@
     }
     .context-card-note {
       font-size: 0.75rem;
-      color: #34d399;
+      color: var(--status-good, #34d399);
       font-weight: 600;
     }
 
     /* INJURY WIRE SPLIT LAYOUT & CARDS */
     .availability-badge {
-      font-size: 0.68rem;
+      font-size: 0.7rem;
       font-weight: 700;
       color: var(--text-muted);
       background: rgba(255, 255, 255, 0.05);
@@ -599,7 +605,7 @@
       letter-spacing: 0.5px;
     }
     .buf-col-header .injury-column-name {
-      color: #38bdf8;
+      color: var(--status-info, #38bdf8);
     }
     .opp-col-header .injury-column-name {
       color: #cbd5e1;
@@ -611,7 +617,7 @@
       display: inline-block;
     }
     .buf-dot {
-      background: #38bdf8;
+      background: var(--status-info, #38bdf8);
       box-shadow: 0 0 8px rgba(56, 189, 248, 0.6);
     }
     .opp-dot {
@@ -619,7 +625,7 @@
       box-shadow: 0 0 6px rgba(148, 163, 184, 0.4);
     }
     .injury-column-count {
-      font-size: 0.68rem;
+      font-size: 0.7rem;
       font-weight: 700;
       color: var(--text-muted);
       background: rgba(255, 255, 255, 0.05);
@@ -669,11 +675,11 @@
       border-bottom-left-radius: 10px;
       background: var(--status-accent, #64748b);
     }
-    .injury-card.status-probable { --status-accent: #38bdf8; }
-    .injury-card.status-questionable { --status-accent: #fbbf24; }
-    .injury-card.status-active { --status-accent: #34d399; }
-    .injury-card.status-out { --status-accent: #f87171; }
-    .injury-card.status-suspension { --status-accent: #c084fc; }
+    .injury-card.status-probable { --status-accent: var(--status-info, #38bdf8); }
+    .injury-card.status-questionable { --status-accent: var(--status-warn, #fbbf24); }
+    .injury-card.status-active { --status-accent: var(--status-good, #34d399); }
+    .injury-card.status-out { --status-accent: var(--status-bad, #f87171); }
+    .injury-card.status-suspension { --status-accent: var(--status-purple, #c084fc); }
 
     .injury-card-top {
       display: flex;
@@ -682,7 +688,7 @@
       gap: 0.5rem;
     }
     .injury-team-badge {
-      font-size: 0.68rem;
+      font-size: 0.7rem;
       font-weight: 800;
       letter-spacing: 0.6px;
       padding: 0.18rem 0.45rem;
@@ -697,11 +703,11 @@
     }
     .injury-team-badge.team-buf {
       background: rgba(56, 189, 248, 0.12);
-      color: #38bdf8;
+      color: var(--status-info, #38bdf8);
       border: 1px solid rgba(56, 189, 248, 0.35);
     }
     .injury-status-pill {
-      font-size: 0.65rem;
+      font-size: 0.7rem;
       font-weight: 800;
       letter-spacing: 0.4px;
       text-transform: uppercase;
@@ -720,48 +726,48 @@
     }
     .pill-probable {
       background: rgba(56, 189, 248, 0.12);
-      color: #38bdf8;
+      color: var(--status-info, #38bdf8);
       border: 1px solid rgba(56, 189, 248, 0.3);
     }
     .pill-probable .status-dot {
-      background: #38bdf8;
-      box-shadow: 0 0 6px #38bdf8;
+      background: var(--status-info, #38bdf8);
+      box-shadow: 0 0 6px var(--status-info, #38bdf8);
     }
     .pill-questionable {
       background: rgba(245, 158, 11, 0.12);
-      color: #fbbf24;
+      color: var(--status-warn, #fbbf24);
       border: 1px solid rgba(245, 158, 11, 0.3);
     }
     .pill-questionable .status-dot {
-      background: #fbbf24;
-      box-shadow: 0 0 6px #fbbf24;
+      background: var(--status-warn, #fbbf24);
+      box-shadow: 0 0 6px var(--status-warn, #fbbf24);
     }
     .pill-out {
       background: rgba(239, 68, 68, 0.12);
-      color: #f87171;
+      color: var(--status-bad, #f87171);
       border: 1px solid rgba(239, 68, 68, 0.3);
     }
     .pill-out .status-dot {
-      background: #f87171;
-      box-shadow: 0 0 6px #f87171;
+      background: var(--status-bad, #f87171);
+      box-shadow: 0 0 6px var(--status-bad, #f87171);
     }
     .pill-active {
       background: rgba(16, 185, 129, 0.12);
-      color: #34d399;
+      color: var(--status-good, #34d399);
       border: 1px solid rgba(16, 185, 129, 0.3);
     }
     .pill-active .status-dot {
-      background: #34d399;
-      box-shadow: 0 0 6px #34d399;
+      background: var(--status-good, #34d399);
+      box-shadow: 0 0 6px var(--status-good, #34d399);
     }
     .pill-suspension {
       background: rgba(168, 85, 247, 0.12);
-      color: #c084fc;
+      color: var(--status-purple, #c084fc);
       border: 1px solid rgba(168, 85, 247, 0.3);
     }
     .pill-suspension .status-dot {
-      background: #c084fc;
-      box-shadow: 0 0 6px #c084fc;
+      background: var(--status-purple, #c084fc);
+      box-shadow: 0 0 6px var(--status-purple, #c084fc);
     }
 
     .injury-card-main {
@@ -801,14 +807,14 @@
       font-size: 0.7rem;
       font-weight: 600;
       background: rgba(56, 189, 248, 0.08);
-      color: #7dd3fc;
+      color: var(--status-info, #7dd3fc);
       border: 1px solid rgba(56, 189, 248, 0.2);
       padding: 0.15rem 0.45rem;
       border-radius: 4px;
       letter-spacing: 0.2px;
     }
     .injury-starter-tag {
-      color: #38bdf8;
+      color: var(--status-info, #38bdf8);
       font-weight: 600;
       display: inline-flex;
       align-items: center;
@@ -816,7 +822,7 @@
     }
 
     /* DISTRIBUTION BARS */
-    .dist-bar-wrap { display: flex; flex-direction: column; gap: 0.4rem; }
+    .dist-bar-wrap { display: flex; flex-direction: column; gap: 0.4rem; min-height: 170px; }
     .dist-row { display: flex; align-items: center; font-size: 0.8rem; }
     .dist-name { width: 85px; color: var(--text-muted); }
     .dist-track {
@@ -830,9 +836,9 @@
     .dist-fill-bills { height: 100%; background: var(--accent-blue); border-radius: 4px; }
     .dist-pct { width: 35px; text-align: right; font-weight: 600; }
 
-    .radar-wrap { display: flex; gap: 0.5rem; }
+    .radar-wrap { display: flex; flex-wrap: wrap; gap: 0.5rem; min-height: 60px; }
     .radar-item {
-      flex: 1;
+      flex: 1 1 110px;
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid var(--card-border);
       border-radius: 6px;
@@ -851,7 +857,7 @@
       border-radius: 6px;
       font-size: 0.8rem;
     }
-    .opp-pct { font-weight: 700; color: #f59e0b; margin-left: 0.3rem; }
+    .opp-pct { font-weight: 700; color: var(--status-warn, #f59e0b); margin-left: 0.3rem; }
 
     /* OUT-OF-TOWN SCOREBOARD ROOTING CARDS */
     .score-card {
@@ -866,9 +872,9 @@
       gap: 0.65rem;
     }
 
-    .score-card-good { border-left: 5px solid var(--accent-green); }
-    .score-card-bad { border-left: 5px solid #f87171; }
-    .score-card-warning { border-left: 5px solid #f59e0b; }
+    .score-card-good { border-left: 5px solid var(--status-good, var(--accent-green)); }
+    .score-card-bad { border-left: 5px solid var(--status-bad, #f87171); }
+    .score-card-warning { border-left: 5px solid var(--status-warn, #f59e0b); }
     .score-card-neutral { border-left: 5px solid #64748b; }
 
     .score-card-header {
@@ -892,57 +898,28 @@
     .game-status-badge {
       font-size: 0.7rem;
       font-weight: 800;
-      color: #38bdf8;
+      color: var(--status-info, #38bdf8);
       text-transform: uppercase;
     }
-    .game-status-live { color: #10b981; }
+    .game-status-live { color: var(--status-good, #10b981); }
 
-    .live-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background-color: #10b981;
-      display: inline-block;
-      margin-right: 4px;
-      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
-      animation: liveDotPulse 1.8s infinite;
-      vertical-align: middle;
-    }
-    @keyframes liveDotPulse {
-      0% {
-        transform: scale(0.95);
-        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
-      }
-      70% {
-        transform: scale(1);
-        box-shadow: 0 0 0 6px rgba(16, 185, 129, 0);
-      }
-      100% {
-        transform: scale(0.95);
-        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
-      }
-    }
     .live-score-highlight {
-      color: #10b981;
+      color: var(--status-good, #10b981);
       font-weight: 800;
     }
     .live-pulse-badge {
       display: inline-flex;
       align-items: center;
       gap: 0.3rem;
-      font-size: 0.65rem;
-      font-weight: 800;
+      font-size: 0.7rem;
       letter-spacing: 0.5px;
-      padding: 0.1rem 0.45rem;
+      padding: 0.12rem 0.45rem;
       border-radius: 4px;
-      background: rgba(16, 185, 129, 0.2);
-      border: 1px solid rgba(16, 185, 129, 0.5);
-      color: #34d399;
       text-transform: uppercase;
     }
 
     .verdict-badge {
-      font-size: 0.65rem;
+      font-size: 0.7rem;
       font-weight: 800;
       letter-spacing: 0.5px;
       padding: 0.15rem 0.5rem;
@@ -950,9 +927,9 @@
       text-transform: uppercase;
       white-space: nowrap;
     }
-    .verdict-good { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); }
-    .verdict-bad { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.4); }
-    .verdict-warning { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); }
+    .verdict-good { background: rgba(16, 185, 129, 0.2); color: var(--status-good, #34d399); border: 1px solid rgba(16, 185, 129, 0.4); }
+    .verdict-bad { background: rgba(239, 68, 68, 0.2); color: var(--status-bad, #f87171); border: 1px solid rgba(239, 68, 68, 0.4); }
+    .verdict-warning { background: rgba(245, 158, 11, 0.2); color: var(--status-warn, #fbbf24); border: 1px solid rgba(245, 158, 11, 0.4); }
     .verdict-neutral { background: rgba(100, 116, 139, 0.2); color: #94a3b8; border: 1px solid rgba(100, 116, 139, 0.4); }
 
     .score-teams-grid {
@@ -1016,7 +993,7 @@
     }
 
     .card-win-pill {
-      font-size: 0.65rem;
+      font-size: 0.7rem;
       font-weight: 800;
       padding: 0.12rem 0.45rem;
       border-radius: 4px;
@@ -1029,7 +1006,7 @@
     }
     .card-win-live {
       background: rgba(16, 185, 129, 0.18);
-      color: #34d399;
+      color: var(--status-good, #34d399);
       border: 1px solid rgba(16, 185, 129, 0.35);
     }
     .card-win-post {
@@ -1039,7 +1016,7 @@
     }
     .card-win-pre {
       background: rgba(56, 189, 248, 0.12);
-      color: #7dd3fc;
+      color: var(--status-info, #7dd3fc);
       border: 1px solid rgba(56, 189, 248, 0.25);
     }
 
@@ -1047,7 +1024,7 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 1.15rem;
       font-weight: 800;
-      color: #38bdf8;
+      color: var(--status-info, #38bdf8);
       min-width: 28px;
       text-align: right;
     }
@@ -1100,8 +1077,8 @@
     .pinned-tag {
       background: rgba(198, 12, 48, 0.25);
       border: 1px solid rgba(198, 12, 48, 0.5);
-      color: #f87171;
-      font-size: 0.65rem;
+      color: var(--status-bad, #f87171);
+      font-size: 0.7rem;
       font-weight: 800;
       padding: 0.1rem 0.45rem;
       border-radius: 4px;
@@ -1182,7 +1159,7 @@
     }
 
     .window-badge {
-      font-size: 0.68rem;
+      font-size: 0.7rem;
       font-weight: 700;
       color: var(--accent-blue);
       background: rgba(56, 189, 248, 0.1);
@@ -1255,6 +1232,16 @@
       background: rgba(100, 116, 139, 0.3);
       border-color: rgba(148, 163, 184, 0.4);
       color: #cbd5e1;
+    }
+    .tv-netflix {
+      background: rgba(229, 9, 20, 0.25);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
+    .tv-peacock {
+      background: rgba(139, 92, 246, 0.25);
+      border-color: rgba(167, 139, 250, 0.45);
+      color: #c4b5fd;
     }
 
     .pill-stadium {
@@ -1332,12 +1319,14 @@
     }
 
     /* FAST CSS FILTERING FOR SLATE (ZERO JS RE-RENDERING ON CLICK) */
+    #bills-scoreboard-grid[data-filter="upcoming"] .pinned-bills-card[data-game-state="post"],
     #bills-scoreboard-grid[data-filter="upcoming"] .divider-upcoming,
     #bills-scoreboard-grid[data-filter="upcoming"] .divider-results,
     #bills-scoreboard-grid[data-filter="upcoming"] .slate-section-results {
       display: none !important;
     }
-    #bills-scoreboard-grid[data-filter="results"] .pinned-bills-card,
+    #bills-scoreboard-grid[data-filter="results"] .pinned-bills-card[data-game-state="pre"],
+    #bills-scoreboard-grid[data-filter="results"] .pinned-bills-card[data-game-state="in"],
     #bills-scoreboard-grid[data-filter="results"] .divider-upcoming,
     #bills-scoreboard-grid[data-filter="results"] .slate-section-upcoming,
     #bills-scoreboard-grid[data-filter="results"] .divider-results {
@@ -1378,9 +1367,9 @@
 
     .team-winner { color: #fff; font-weight: 800; }
     .team-loser { color: var(--text-muted); opacity: 0.75; }
-    .points-winner { color: #34d399 !important; font-weight: 800; }
+    .points-winner { color: var(--status-good, #34d399) !important; font-weight: 800; }
     .score-team-upcoming { color: var(--text-muted); font-size: 0.85rem; }
-    .game-status-upcoming { color: #38bdf8; font-weight: 800; }
+    .game-status-upcoming { color: var(--status-info, #38bdf8); font-weight: 800; }
 
     /* FULL SEASON SCHEDULE STYLING */
     .schedule-list {
@@ -1485,17 +1474,22 @@
     }
     .result-pill-w {
       background: rgba(16, 185, 129, 0.2);
-      color: #10b981;
+      color: var(--status-good, #10b981);
       border: 1px solid rgba(16, 185, 129, 0.4);
     }
     .result-pill-l {
       background: rgba(239, 68, 68, 0.2);
-      color: #ef4444;
+      color: var(--status-bad, #ef4444);
       border: 1px solid rgba(239, 68, 68, 0.4);
+    }
+    .result-pill-t {
+      background: rgba(148, 163, 184, 0.2);
+      color: var(--text-muted);
+      border: 1px solid rgba(148, 163, 184, 0.45);
     }
     .result-pill-otl {
       background: rgba(245, 158, 11, 0.2);
-      color: #f59e0b;
+      color: var(--status-warn, #f59e0b);
       border: 1px solid rgba(245, 158, 11, 0.4);
     }
     .result-score {
@@ -1515,28 +1509,31 @@
       border: 1px solid var(--card-border);
     }
     .schedule-primetime-badge {
-      font-size: 0.68rem;
+      font-size: 0.7rem;
       font-weight: 800;
       padding: 0.2rem 0.45rem;
       border-radius: 5px;
       background: rgba(245, 158, 11, 0.15);
-      color: #fbbf24;
+      color: var(--status-warn, #fbbf24);
       border: 1px solid rgba(245, 158, 11, 0.35);
       letter-spacing: 0.5px;
       text-transform: uppercase;
     }
     .schedule-next-badge {
       display: inline-block;
-      font-size: 0.62rem;
+      font-size: 0.7rem;
       font-weight: 800;
-      padding: 0.1rem 0.35rem;
+      padding: 0.1rem 0.38rem;
       border-radius: 4px;
       background: var(--accent-blue);
-      color: #fff;
+      color: var(--accent-pill-ink, #090d16);
       letter-spacing: 0.5px;
       text-transform: uppercase;
     }
     @media (max-width: 640px) {
+      .stat-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
       .tab-bar {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
@@ -1570,19 +1567,38 @@
         font-size: 0.84rem;
       }
     }
+    @media (max-width: 600px) {
+      .context-grid {
+        grid-template-columns: 1fr;
+      }
+      .venue-pill {
+        white-space: normal;
+        max-width: 100%;
+      }
+    }
     /* === BILLS UNIFORM TRACKER (V1) === */
     :root {
-      --uni-good: #34d399;
-      --uni-bad: #f87171;
-      --uni-streak: #38bdf8;
-      --uni-warn: #fbbf24;
+      --uni-good: var(--status-good, #34d399);
+      --uni-bad: var(--status-bad, #f87171);
+      --uni-streak: var(--status-info, #38bdf8);
+      --uni-warn: var(--status-warn, #fbbf24);
     }
-    html[data-theme="cold-front"],
-    html[data-theme="snow-game"] {
+    html[data-theme="cold-front"] {
       --uni-good: #047857;
       --uni-bad: #b91c1c;
       --uni-streak: #0369a1;
       --uni-warn: #b45309;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
     }
     .uni-intel-card {
       background: var(--card-inner);
@@ -1606,7 +1622,7 @@
       color: var(--text-muted);
     }
     .uni-status-badge {
-      font-size: 0.64rem;
+      font-size: 0.7rem;
       font-weight: 800;
       letter-spacing: 0.06em;
       padding: 0.18rem 0.55rem;
@@ -1651,7 +1667,7 @@
       min-width: 0;
     }
     .uni-intel-team-name {
-      font-size: 0.68rem;
+      font-size: 0.7rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
@@ -1688,13 +1704,16 @@
       color: var(--text-main);
     }
     .uni-intel-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
       background: none;
       border: none;
       color: var(--accent-blue);
-      font-size: 0.74rem;
+      font-size: 0.76rem;
       font-weight: 800;
       cursor: pointer;
-      padding: 0.15rem 0.25rem;
+      padding: 0.35rem 0.5rem;
       white-space: nowrap;
     }
     .uni-intel-link:hover {
@@ -1729,7 +1748,7 @@
       border: 1px dashed rgba(148, 163, 184, 0.55);
     }
     .uni-swatch-sep {
-      font-size: 0.62rem;
+      font-size: 0.7rem;
       color: var(--text-muted);
       opacity: 0.7;
     }
@@ -1753,12 +1772,16 @@
       border: 1px solid var(--card-border);
     }
     .uni-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 36px;
       background: transparent;
       border: none;
       color: var(--text-muted);
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 700;
-      padding: 0.35rem 0.65rem;
+      padding: 0.4rem 0.72rem;
       border-radius: 7px;
       cursor: pointer;
       transition: background 0.15s ease, color 0.15s ease;
@@ -1768,7 +1791,7 @@
     }
     .uni-pill-btn.active {
       background: var(--accent-blue);
-      color: #ffffff;
+      color: var(--accent-pill-ink, #090d16);
     }
     .uni-kpi-grid {
       display: grid;
@@ -1795,7 +1818,7 @@
       text-overflow: ellipsis;
     }
     .uni-kpi-meta {
-      font-size: 0.66rem;
+      font-size: 0.7rem;
       color: var(--text-muted);
     }
     .uni-mode-bar {
@@ -1819,6 +1842,7 @@
       border: 1px solid var(--card-border);
       border-radius: 8px;
       padding: 0.35rem 0.6rem;
+      min-height: 36px;
       font-size: 0.74rem;
       font-weight: 700;
     }
@@ -1833,7 +1857,7 @@
     }
     .uni-table th {
       text-align: left;
-      font-size: 0.66rem;
+      font-size: 0.7rem;
       text-transform: uppercase;
       letter-spacing: 0.07em;
       color: var(--text-muted);
@@ -1854,6 +1878,25 @@
     .uni-row-expanded {
       background: rgba(59, 130, 246, 0.08);
     }
+    .uni-expand-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      margin: 0;
+      width: 100%;
+      text-align: left;
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+    }
+    .uni-expand-btn:focus-visible {
+      outline: 2px solid var(--accent-blue);
+      outline-offset: 2px;
+      border-radius: 6px;
+    }
     .uni-cell-kit {
       display: flex;
       align-items: center;
@@ -1865,7 +1908,7 @@
       font-size: 0.82rem;
     }
     .uni-cell-sub {
-      font-size: 0.68rem;
+      font-size: 0.7rem;
       color: var(--text-muted);
     }
     .uni-num-strong {
@@ -1889,7 +1932,7 @@
     .uni-group-divider td {
       background: var(--card-inner);
       color: var(--accent-blue);
-      font-size: 0.68rem;
+      font-size: 0.7rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.08em;
@@ -1903,7 +1946,7 @@
       gap: 0.35rem;
     }
     .uni-log-hdr {
-      font-size: 0.68rem;
+      font-size: 0.7rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.06em;
@@ -1934,7 +1977,7 @@
       gap: 0.3rem;
     }
     .uni-log-vs {
-      font-size: 0.62rem;
+      font-size: 0.7rem;
       color: var(--text-muted);
     }
     .uni-log-res {
@@ -1978,7 +2021,7 @@
       text-overflow: ellipsis;
     }
     .uni-wardrobe-count {
-      font-size: 0.66rem;
+      font-size: 0.7rem;
       font-weight: 700;
       color: var(--accent-blue);
       white-space: nowrap;
@@ -2000,11 +2043,14 @@
     .uni-pip-loss {
       background: var(--uni-bad);
     }
+    .uni-pip-tie {
+      background: var(--uni-warn);
+    }
     .uni-pip-sched {
       background: var(--uni-streak);
     }
     .uni-wardrobe-sched {
-      font-size: 0.66rem;
+      font-size: 0.7rem;
       color: var(--text-muted);
       line-height: 1.35;
     }
@@ -2037,17 +2083,17 @@
     }
   </style>
 </head>
-<body>
+<body class="bills-theme">
 
   <header>
-    <div class="nav-switch-row">
+    <nav class="nav-switch-row" aria-label="Primary">
       <a href="./index.html" class="back-nav-btn" data-umami-event="nav-portal-from-bills">‹ Portal</a>
       <div class="hub-switcher">
-        <span class="hub-pill active">🦬 Bills Hub</span>
+        <span class="hub-pill active" aria-current="page">🦬 Bills Hub</span>
         <a href="./sabres.html" class="hub-pill" data-umami-event="nav-sabres-from-bills">⚔️ Sabres Hub</a>
         <a href="./bandits.html" class="hub-pill" data-umami-event="nav-bandits-from-bills">🥍 Bandits Hub</a>
       </div>
-    </div>
+    </nav>
     <h1>BUFFALO BILLS HUB</h1>
     <div class="meta-bar">
       <span id="update-status" aria-live="polite">Loading data...</span>
@@ -2080,7 +2126,7 @@
             </div>
 
             <div class="countdown-box">
-              <div class="countdown-val" id="bills-countdown" aria-live="polite">--:--:--</div>
+              <div class="countdown-val" id="bills-countdown">--:--:--</div>
               <div class="countdown-label" id="bills-countdown-label">Kickoff In</div>
             </div>
           </div>
@@ -2105,7 +2151,7 @@
         <div id="bills-intel-uniforms-wrap" style="display: none;"></div>
 
         <div>
-          <div class="section-subtitle">Game Context & Edge Indicators</div>
+          <h2 class="section-subtitle">Game Context &amp; Edge Indicators</h2>
           <div class="context-grid">
             <div class="context-card">
               <span class="context-card-title">Rest Differential</span>
@@ -2121,29 +2167,31 @@
         </div>
 
         <div>
-          <div class="section-subtitle">
+          <h2 class="section-subtitle">
             <span>Tale of the Tape: Team Efficiency</span>
             <span style="font-size: 0.7rem; color: var(--accent-blue);" id="intel-opp-header">vs. Opponent</span>
+          </h2>
+          <div class="intel-table-wrap">
+            <table class="intel-table">
+              <thead>
+                <tr>
+                  <th style="width: 44%;">Metric Category</th>
+                  <th style="width: 28%;">Buffalo Bills</th>
+                  <th style="width: 28%; text-align: right;" id="th-opp-name">Opponent</th>
+                </tr>
+              </thead>
+              <tbody id="intel-efficiency-tbody">
+                <!-- Populated dynamically via JS -->
+              </tbody>
+            </table>
           </div>
-          <table class="intel-table">
-            <thead>
-              <tr>
-                <th style="width: 44%;">Metric Category</th>
-                <th style="width: 28%;">Buffalo Bills</th>
-                <th style="width: 28%; text-align: right;" id="th-opp-name">Opponent</th>
-              </tr>
-            </thead>
-            <tbody id="intel-efficiency-tbody">
-              <!-- Populated dynamically via JS -->
-            </tbody>
-          </table>
         </div>
 
         <div>
-          <div class="section-subtitle">
+          <h2 class="section-subtitle">
             <span>Key Starter Availability Wire</span>
             <span class="availability-badge" id="intel-injuries-badge">Game Day Wire</span>
-          </div>
+          </h2>
           <div id="intel-injuries-container">
             <!-- Populated dynamically via JS: Bills on left, Opponent on right -->
           </div>
@@ -2154,10 +2202,10 @@
     <!-- TAB 2: WEEKLY SLATE & TV GUIDE -->
     <section id="tab-rooting" class="tab-content" role="tabpanel" aria-labelledby="tab-btn-rooting">
       <div class="card">
-        <div class="section-subtitle">
-          <span>Weekly NFL Schedule & Broadcast Guide</span>
-          <span style="font-size: 0.7rem; color: var(--accent-blue);">All Windows & Stadium Context</span>
-        </div>
+        <h2 class="section-subtitle">
+          <span>Weekly NFL Schedule &amp; Broadcast Guide</span>
+          <span style="font-size: 0.7rem; color: var(--accent-blue);">All Windows &amp; Stadium Context</span>
+        </h2>
 
         <!-- SLATE FILTER BAR: ALL / UPCOMING / RESULTS -->
         <div class="slate-filter-bar" role="group" aria-label="Filter Weekly Slate">
@@ -2228,17 +2276,17 @@
         </div>
 
         <div>
-          <div class="section-subtitle">AFC East Division Radar</div>
+          <h2 class="section-subtitle">AFC East Division Radar</h2>
           <div class="radar-wrap" id="bills-radar"></div>
         </div>
 
         <div>
-          <div class="section-subtitle">Playoff Seeding Distribution</div>
+          <h2 class="section-subtitle">Playoff Seeding Distribution</h2>
           <div class="dist-bar-wrap" id="bills-distribution"></div>
         </div>
 
         <div>
-          <div class="section-subtitle">Likely 1st Round Matchups</div>
+          <h2 class="section-subtitle">Likely 1st Round Matchups</h2>
           <div class="opponent-chips" id="bills-opponents"></div>
         </div>
       </div>
@@ -2247,11 +2295,11 @@
     <!-- TAB 4: FULL SEASON SCHEDULE -->
     <section id="tab-schedule" class="tab-content" role="tabpanel" aria-labelledby="tab-btn-schedule">
       <div class="card">
-        <div class="section-subtitle">
+        <h2 class="section-subtitle">
           <span>2026 Buffalo Bills Season Schedule</span>
-          <span style="font-size: 0.72rem; color: var(--accent-blue);" id="bills-schedule-summary">All 18 Weeks • Results & Future Matchups</span>
-        </div>
-        <div id="bills-schedule-list" class="schedule-list" role="feed" aria-label="Bills Season Schedule">
+          <span style="font-size: 0.72rem; color: var(--accent-blue);" id="bills-schedule-summary">All 18 Weeks • Results &amp; Future Matchups</span>
+        </h2>
+        <div id="bills-schedule-list" class="schedule-list" role="region" aria-label="Bills Season Schedule">
           <!-- Populated dynamically by renderBillsSeasonSchedule -->
         </div>
       </div>
@@ -2260,28 +2308,28 @@
     <!-- TAB 5: UNIFORM TRACKER -->
     <section id="tab-uniforms" class="tab-content" role="tabpanel" aria-labelledby="tab-btn-uniforms">
       <div class="card">
-        <div class="section-subtitle">
+        <h2 class="section-subtitle">
           <span>Buffalo Bills Uniform Tracker</span>
           <span style="font-size: 0.72rem; color: var(--accent-blue);" id="bills-uniforms-sample-count">Loading archive...</span>
-        </div>
+        </h2>
 
         <div class="uni-controls-bar">
           <div class="uni-pill-group" role="group" aria-label="Timeframe Filter">
-            <button type="button" class="uni-pill-btn" data-uni-tf="2026" onclick="BillsUniforms.setTimeframe('2026')">2026</button>
-            <button type="button" class="uni-pill-btn active" data-uni-tf="allen" onclick="BillsUniforms.setTimeframe('allen')">Allen Era (2018+)</button>
-            <button type="button" class="uni-pill-btn" data-uni-tf="modern" onclick="BillsUniforms.setTimeframe('modern')">Modern (2011+)</button>
-            <button type="button" class="uni-pill-btn" data-uni-tf="all" onclick="BillsUniforms.setTimeframe('all')">All-Time (1960+)</button>
+            <button type="button" class="uni-pill-btn" data-uni-tf="2026" aria-pressed="false" onclick="BillsUniforms.setTimeframe('2026')">2026</button>
+            <button type="button" class="uni-pill-btn active" data-uni-tf="allen" aria-pressed="true" onclick="BillsUniforms.setTimeframe('allen')">Allen Era (2018+)</button>
+            <button type="button" class="uni-pill-btn" data-uni-tf="modern" aria-pressed="false" onclick="BillsUniforms.setTimeframe('modern')">Modern (2011+)</button>
+            <button type="button" class="uni-pill-btn" data-uni-tf="all" aria-pressed="false" onclick="BillsUniforms.setTimeframe('all')">All-Time (1960+)</button>
           </div>
 
           <div style="display:flex;flex-wrap:wrap;gap:0.45rem;align-items:center;">
             <div class="uni-pill-group" role="group" aria-label="Game Type Filter">
-              <button type="button" class="uni-pill-btn active" data-uni-gt="all" onclick="BillsUniforms.setGameType('all')">All</button>
-              <button type="button" class="uni-pill-btn" data-uni-gt="reg" onclick="BillsUniforms.setGameType('reg')">Regular</button>
-              <button type="button" class="uni-pill-btn" data-uni-gt="playoffs" onclick="BillsUniforms.setGameType('playoffs')">Playoffs</button>
+              <button type="button" class="uni-pill-btn active" data-uni-gt="all" aria-pressed="true" onclick="BillsUniforms.setGameType('all')">All</button>
+              <button type="button" class="uni-pill-btn" data-uni-gt="reg" aria-pressed="false" onclick="BillsUniforms.setGameType('reg')">Regular</button>
+              <button type="button" class="uni-pill-btn" data-uni-gt="playoffs" aria-pressed="false" onclick="BillsUniforms.setGameType('playoffs')">Playoffs</button>
             </div>
             <div class="uni-pill-group" id="bills-uni-grouping-wrap" style="display:none;" role="group" aria-label="Era Grouping">
-              <button type="button" class="uni-pill-btn active" data-uni-grp="exact" onclick="BillsUniforms.setGrouping('exact')">Exact Era</button>
-              <button type="button" class="uni-pill-btn" data-uni-grp="base" onclick="BillsUniforms.setGrouping('base')">Base Colors</button>
+              <button type="button" class="uni-pill-btn active" data-uni-grp="exact" aria-pressed="true" onclick="BillsUniforms.setGrouping('exact')">Exact Era</button>
+              <button type="button" class="uni-pill-btn" data-uni-grp="base" aria-pressed="false" onclick="BillsUniforms.setGrouping('base')">Base Colors</button>
             </div>
           </div>
         </div>
@@ -2292,10 +2340,10 @@
         <!-- Breakdown Mode Pills & Optional Opponent Filter -->
         <div class="uni-mode-bar">
           <div class="uni-pill-group" role="group" aria-label="Breakdown View">
-            <button type="button" class="uni-pill-btn active" data-uni-mode="combos" onclick="BillsUniforms.setMode('combos')">Full Combos</button>
-            <button type="button" class="uni-pill-btn" data-uni-mode="components" onclick="BillsUniforms.setMode('components')">Helmet / Jersey / Pants</button>
-            <button type="button" class="uni-pill-btn" data-uni-mode="style" onclick="BillsUniforms.setMode('style')">Monochrome vs. Contrast</button>
-            <button type="button" class="uni-pill-btn" data-uni-mode="opponent" onclick="BillsUniforms.setMode('opponent')">vs. Opponent Uniforms</button>
+            <button type="button" class="uni-pill-btn active" data-uni-mode="combos" aria-pressed="true" onclick="BillsUniforms.setMode('combos')">Full Combos</button>
+            <button type="button" class="uni-pill-btn" data-uni-mode="components" aria-pressed="false" onclick="BillsUniforms.setMode('components')">Helmet / Jersey / Pants</button>
+            <button type="button" class="uni-pill-btn" data-uni-mode="style" aria-pressed="false" onclick="BillsUniforms.setMode('style')">Monochrome vs. Contrast</button>
+            <button type="button" class="uni-pill-btn" data-uni-mode="opponent" aria-pressed="false" onclick="BillsUniforms.setMode('opponent')">vs. Opponent Uniforms</button>
           </div>
 
           <label class="uni-opp-select-wrap" id="bills-uni-opp-wrap">
@@ -2325,10 +2373,10 @@
         </div>
 
         <div style="margin-top: 1.5rem;">
-          <div class="section-subtitle">
-            <span>2026 Special Wardrobe Tracker</span>
+          <h2 class="section-subtitle">
+            <span id="bills-wardrobe-heading">2026 Special Wardrobe Tracker</span>
             <span style="font-size: 0.7rem; color: var(--text-muted);">Alternates, Rivalries &amp; Red Helmet Slots</span>
-          </div>
+          </h2>
           <div class="uni-wardrobe-grid" id="bills-uniforms-wardrobe"></div>
         </div>
       </div>
@@ -2341,6 +2389,8 @@
 
   <script>
     let liveBillsPollTimer = null;
+    let isLivePolling = false;
+    let livePollScheduled = false;
     let liveBillsGameData = null;
     let currentBillsOutOfTownGames = [];
     let currentBillsNextGame = null;
@@ -2349,10 +2399,10 @@
       if (!liveData) {
         // Reset to pregame scheduled state
         const winChanceEl = document.getElementById('bills-win-chance');
-        const baseProb = currentBillsNextGame?.winChance || 60;
+        const baseProb = currentBillsNextGame?.winChance ?? 60;
         if (winChanceEl) {
           winChanceEl.textContent = `${baseProb}%`;
-          winChanceEl.style.color = baseProb >= 60 ? '#34d399' : (baseProb >= 40 ? '#fbbf24' : '#f87171');
+          winChanceEl.style.color = baseProb >= 60 ? 'var(--status-good, #34d399)' : (baseProb >= 40 ? 'var(--status-warn, #fbbf24)' : 'var(--status-bad, #f87171)');
         }
         const radarBanner = document.getElementById('bills-radar-live-banner');
         if (radarBanner) radarBanner.style.display = 'none';
@@ -2366,6 +2416,10 @@
         if (prefixEl) prefixEl.textContent = 'Next Matchup:';
         if (nextOppEl) nextOppEl.textContent = currentBillsNextGame?.opponent || 'Next Matchup';
         if (recordsEl) recordsEl.textContent = currentBillsNextGame?.matchupRecords || '';
+        if (countdownEl) {
+          countdownEl.classList.remove('is-live');
+          countdownEl.style.color = '';
+        }
         if (countdownLabelEl) {
           countdownLabelEl.textContent = 'KICKOFF COUNTDOWN';
           countdownLabelEl.style.color = 'var(--text-muted)';
@@ -2376,7 +2430,10 @@
         }
 
         const pinnedCardEl = document.getElementById('pinned-bills-card-wrap');
-        if (pinnedCardEl) pinnedCardEl.classList.remove('card-live-border');
+        if (pinnedCardEl) {
+          pinnedCardEl.classList.remove('card-live-border');
+          pinnedCardEl.setAttribute('data-game-state', 'pre');
+        }
         const pinnedTagEl = document.getElementById('pinned-bills-tag');
         if (pinnedTagEl) pinnedTagEl.textContent = 'WEEKLY SPOTLIGHT';
         const pinnedTitleEl = document.getElementById('pinned-bills-title');
@@ -2395,15 +2452,15 @@
 
       // Update Game Win Chance live
       const winChanceEl = document.getElementById('bills-win-chance');
-      const baseProb = currentBillsNextGame?.winChance || 60;
+      const baseProb = currentBillsNextGame?.winChance ?? 60;
       const liveWinChance = liveData.winChance !== undefined
         ? liveData.winChance
         : ((isLive || isPost) ? calculateLiveNflWinChance(bufScore, oppScore, detail, baseProb) : baseProb);
       if (winChanceEl) {
         winChanceEl.textContent = `${liveWinChance}%`;
-        if (liveWinChance >= 60) winChanceEl.style.color = '#34d399';
-        else if (liveWinChance >= 40) winChanceEl.style.color = '#fbbf24';
-        else winChanceEl.style.color = '#f87171';
+        if (liveWinChance >= 60) winChanceEl.style.color = 'var(--status-good, #34d399)';
+        else if (liveWinChance >= 40) winChanceEl.style.color = 'var(--status-warn, #fbbf24)';
+        else winChanceEl.style.color = 'var(--status-bad, #f87171)';
       }
 
       // 1. Radar Live Banner (Tab 1)
@@ -2417,8 +2474,8 @@
           radarBanner.style.display = 'flex';
           if (radarClock) radarClock.textContent = detail || 'LIVE';
           if (radarDate) {
-            const rawDate = currentBillsNextGame?.gameTime || 'Sun, Nov 1';
-            radarDate.textContent = `• ${rawDate.split('•')[0].trim()}`;
+            const rawDate = currentBillsNextGame?.gameTime || '';
+            radarDate.textContent = rawDate ? `• ${rawDate.split('•')[0].trim()}` : '';
           }
           if (radarScore) radarScore.textContent = `Bills ${bufScore ?? 0} - ${oppScore ?? 0} ${oppName || 'Opponent'}`;
           if (radarChance) {
@@ -2455,14 +2512,15 @@
         stopCountdown('bills-countdown');
         if (prefixEl) prefixEl.innerHTML = `<span class="live-pulse-badge"><span class="live-dot"></span> LIVE IN PROGRESS</span>`;
         if (nextOppEl) nextOppEl.innerHTML = `<span class="live-score-highlight">Bills ${bufScore ?? 0} - ${oppScore ?? 0} ${oppName || 'Opponent'}</span>`;
-        if (recordsEl) recordsEl.innerHTML = `⏱️ Period / Time: <strong style="color: #10b981;">${detail || 'LIVE'}</strong> • ${billsGameTime}${records || ''}`;
+        if (recordsEl) recordsEl.innerHTML = `⏱️ Period / Time: <strong style="color: var(--status-good, #34d399);">${detail || 'LIVE'}</strong> • ${billsGameTime}${records || ''}`;
         if (countdownEl) {
+          countdownEl.classList.add('is-live');
           countdownEl.innerHTML = `<span class="live-dot"></span> ${detail || 'LIVE'}`;
-          countdownEl.style.color = '#10b981';
+          countdownEl.style.color = 'var(--status-good, #34d399)';
         }
         if (countdownLabelEl) {
           countdownLabelEl.textContent = 'LIVE GAME CLOCK';
-          countdownLabelEl.style.color = '#10b981';
+          countdownLabelEl.style.color = 'var(--status-good, #34d399)';
         }
       } else if (isPost) {
         stopCountdown('bills-countdown');
@@ -2470,8 +2528,9 @@
         if (nextOppEl) nextOppEl.textContent = `Bills ${bufScore ?? 0} - ${oppScore ?? 0} ${oppName || 'Opponent'}`;
         if (recordsEl) recordsEl.textContent = `Final: Bills ${bufScore ?? 0}, ${oppName || 'Opponent'} ${oppScore ?? 0} • ${billsGameTime}${records || ''}`;
         if (countdownEl) {
+          countdownEl.classList.remove('is-live');
           countdownEl.textContent = (detail || '').includes('OT') ? 'FINAL/OT' : 'FINAL';
-          countdownEl.style.color = '#fff';
+          countdownEl.style.color = 'var(--text-main)';
         }
         if (countdownLabelEl) {
           countdownLabelEl.textContent = 'FINAL SCORE';
@@ -2491,36 +2550,42 @@
         pinnedWinChanceEl.innerHTML = `Win Chance: <strong>${liveWinChance}%</strong>`;
         if (liveWinChance >= 60) {
           pinnedWinChanceEl.style.background = 'rgba(16, 185, 129, 0.22)';
-          pinnedWinChanceEl.style.color = '#34d399';
+          pinnedWinChanceEl.style.color = 'var(--status-good, #34d399)';
           pinnedWinChanceEl.style.borderColor = 'rgba(16, 185, 129, 0.45)';
         } else if (liveWinChance >= 40) {
           pinnedWinChanceEl.style.background = 'rgba(245, 158, 11, 0.22)';
-          pinnedWinChanceEl.style.color = '#fbbf24';
+          pinnedWinChanceEl.style.color = 'var(--status-warn, #fbbf24)';
           pinnedWinChanceEl.style.borderColor = 'rgba(245, 158, 11, 0.45)';
         } else {
           pinnedWinChanceEl.style.background = 'rgba(239, 68, 68, 0.22)';
-          pinnedWinChanceEl.style.color = '#f87171';
+          pinnedWinChanceEl.style.color = 'var(--status-bad, #f87171)';
           pinnedWinChanceEl.style.borderColor = 'rgba(239, 68, 68, 0.45)';
         }
       }
 
       if (isLive) {
         stopCountdown('pinned-bills-countdown');
-        if (pinnedCardEl) pinnedCardEl.classList.add('card-live-border');
+        if (pinnedCardEl) {
+          pinnedCardEl.classList.add('card-live-border');
+          pinnedCardEl.setAttribute('data-game-state', 'in');
+        }
         if (pinnedTagEl) pinnedTagEl.innerHTML = `<span class="live-dot"></span> LIVE NOW`;
         if (pinnedCountdownEl) {
           pinnedCountdownEl.innerHTML = `<span class="live-dot"></span> ${detail || 'LIVE'}`;
-          pinnedCountdownEl.style.color = '#10b981';
+          pinnedCountdownEl.style.color = 'var(--status-good, #34d399)';
         }
         if (pinnedTitleEl) pinnedTitleEl.innerHTML = `Buffalo Bills ${bufScore ?? 0} - ${oppScore ?? 0} ${oppName || 'Opponent'}`;
-        if (pinnedRecordsEl) pinnedRecordsEl.innerHTML = `⏱️ Period / Time: <strong style="color: #10b981;">${detail || 'LIVE'}</strong> • ${billsGameTime}${records || ''}`;
+        if (pinnedRecordsEl) pinnedRecordsEl.innerHTML = `⏱️ Period / Time: <strong style="color: var(--status-good, #34d399);">${detail || 'LIVE'}</strong> • ${billsGameTime}${records || ''}`;
       } else if (isPost) {
         stopCountdown('pinned-bills-countdown');
-        if (pinnedCardEl) pinnedCardEl.classList.remove('card-live-border');
+        if (pinnedCardEl) {
+          pinnedCardEl.classList.remove('card-live-border');
+          pinnedCardEl.setAttribute('data-game-state', 'post');
+        }
         if (pinnedTagEl) pinnedTagEl.textContent = 'FINAL';
         if (pinnedCountdownEl) {
           pinnedCountdownEl.textContent = (detail || '').includes('OT') ? 'FINAL/OT' : 'FINAL';
-          pinnedCountdownEl.style.color = '#fff';
+          pinnedCountdownEl.style.color = 'var(--text-main)';
         }
         if (pinnedTitleEl) pinnedTitleEl.textContent = `Buffalo Bills ${bufScore ?? 0} - ${oppScore ?? 0} ${oppName || 'Opponent'}`;
         if (pinnedRecordsEl) pinnedRecordsEl.textContent = `Final: Bills ${bufScore ?? 0}, ${oppName || 'Opponent'} ${oppScore ?? 0} • ${billsGameTime}${records || ''}`;
@@ -2575,7 +2640,7 @@
       let cleanNet = g.broadcast || 'CBS';
 
       if (net.includes('PRIME')) { cleanNet = 'Prime Video'; crew = 'Al Michaels, Kirk Herbstreit'; }
-      else if (net.includes('NETFLIX')) { cleanNet = 'Netflix'; crew = 'Ian Eagle, Nate Burleson, Matt Ryan'; }
+      else if (net.includes('NETFLIX')) { cleanNet = 'Netflix'; crew = 'Ian Eagle, Nate Burleson, J.J. Watt'; }
       else if (net.includes('PEACOCK')) { cleanNet = 'Peacock'; crew = 'Noah Eagle, Todd Blackledge'; }
       else if (net.includes('NBC')) { cleanNet = 'NBC'; crew = 'Mike Tirico, Cris Collinsworth'; }
       else if (net.includes('ESPN') || net.includes('ABC')) { cleanNet = net.includes('ABC') ? 'ABC/ESPN' : 'ESPN'; crew = 'Joe Buck, Troy Aikman'; }
@@ -2594,7 +2659,7 @@
 
       const dt = new Date(g.isoTime || Date.now());
       const day = dt.toLocaleDateString('en-US', { timeZone: 'America/New_York', weekday: 'short' });
-      const hour = parseInt(dt.toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour12: false, hour: '2-digit' }), 10);
+      const hour = parseInt(dt.toLocaleTimeString('en-US', { timeZone: 'America/New_York', hourCycle: 'h23', hour: '2-digit' }), 10);
       
       let winKey = 'EARLY';
       let winLabel = 'Sunday 1:00 PM ET Early Window';
@@ -2603,6 +2668,10 @@
 
       if (day === 'Thu') {
         winKey = 'TNF'; winLabel = 'Thursday Night Football'; winBadge = 'Prime Video Exclusive'; sortOrder = 1;
+      } else if (day === 'Fri') {
+        winKey = 'FRI'; winLabel = 'Friday Special Slate'; winBadge = 'Special NFL Broadcast'; sortOrder = 2;
+      } else if (day === 'Sat') {
+        winKey = 'SAT'; winLabel = 'Saturday NFL Slate'; winBadge = 'Saturday Special Window'; sortOrder = 2;
       } else if (day === 'Sun') {
         if (hour < 12) {
           winKey = 'INTL'; winLabel = 'NFL International Series'; winBadge = 'Morning London / Germany Slate'; sortOrder = 2;
@@ -2615,6 +2684,8 @@
         }
       } else if (day === 'Mon') {
         winKey = 'MNF'; winLabel = 'Monday Night Football'; winBadge = 'ESPN / ABC Prime Time'; sortOrder = 6;
+      } else {
+        winKey = 'SPECIAL'; winLabel = 'Special NFL Window'; winBadge = 'Special Broadcast Slate'; sortOrder = 7;
       }
 
       return {
@@ -2690,21 +2761,25 @@
         statusHtml = `<span class="game-status-badge game-status-upcoming">🕒 ${timePart}</span>`;
       }
 
-      const bcClass = (g.broadcast || '').toLowerCase().includes('cbs') ? 'tv-cbs'
-        : (g.broadcast || '').toLowerCase().includes('fox') ? 'tv-fox'
-        : (g.broadcast || '').toLowerCase().includes('prime') ? 'tv-prime'
-        : (g.broadcast || '').toLowerCase().includes('nbc') ? 'tv-nbc'
-        : (g.broadcast || '').toLowerCase().includes('espn') ? 'tv-espn'
-        : (g.broadcast || '').toLowerCase().includes('nfl') ? 'tv-nfln' : 'tv-cbs';
+      const bcLower = (g.broadcast || '').toLowerCase();
+      const bcClass = bcLower.includes('netflix') ? 'tv-netflix'
+        : bcLower.includes('peacock') ? 'tv-peacock'
+        : bcLower.includes('cbs') ? 'tv-cbs'
+        : bcLower.includes('fox') ? 'tv-fox'
+        : bcLower.includes('prime') ? 'tv-prime'
+        : bcLower.includes('nbc') ? 'tv-nbc'
+        : bcLower.includes('espn') || bcLower.includes('abc') ? 'tv-espn'
+        : bcLower.includes('nfl') ? 'tv-nfln' : 'tv-cbs';
 
       const awaySc = parseInt(g.awayScore);
       const homeSc = parseInt(g.homeScore);
       const hasScores = !isNaN(awaySc) && !isNaN(homeSc);
       const awayWon = hasScores && awaySc > homeSc;
       const homeWon = hasScores && homeSc > awaySc;
+      const isTied = hasScores && awaySc === homeSc;
 
-      const awayRowClass = isPost && hasScores ? (awayWon ? 'team-winner' : 'team-loser') : '';
-      const homeRowClass = isPost && hasScores ? (homeWon ? 'team-winner' : 'team-loser') : '';
+      const awayRowClass = isPost && hasScores && !isTied ? (awayWon ? 'team-winner' : 'team-loser') : '';
+      const homeRowClass = isPost && hasScores && !isTied ? (homeWon ? 'team-winner' : 'team-loser') : '';
       const awayPtsClass = isPost && hasScores && awayWon ? 'points-winner' : '';
       const homePtsClass = isPost && hasScores && homeWon ? 'points-winner' : '';
 
@@ -2720,41 +2795,46 @@
 
       if (probInfo.isPost) {
         if (probInfo.awayProb === 100) {
-          awayChipStyle = 'background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4);';
-          homeChipStyle = 'background: rgba(255, 255, 255, 0.04); color: #64748b; border: 1px solid rgba(255, 255, 255, 0.08);';
+          awayChipStyle = 'background: rgba(16, 185, 129, 0.2); color: var(--status-good, #34d399); border: 1px solid rgba(16, 185, 129, 0.4);';
+          homeChipStyle = 'background: rgba(255, 255, 255, 0.04); color: var(--text-muted); border: 1px solid rgba(255, 255, 255, 0.08);';
           awayBarColor = '#10b981';
           homeBarColor = 'rgba(255, 255, 255, 0.05)';
-        } else {
-          homeChipStyle = 'background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4);';
-          awayChipStyle = 'background: rgba(255, 255, 255, 0.04); color: #64748b; border: 1px solid rgba(255, 255, 255, 0.08);';
+        } else if (probInfo.homeProb === 100) {
+          homeChipStyle = 'background: rgba(16, 185, 129, 0.2); color: var(--status-good, #34d399); border: 1px solid rgba(16, 185, 129, 0.4);';
+          awayChipStyle = 'background: rgba(255, 255, 255, 0.04); color: var(--text-muted); border: 1px solid rgba(255, 255, 255, 0.08);';
           homeBarColor = '#10b981';
           awayBarColor = 'rgba(255, 255, 255, 0.05)';
+        } else {
+          awayChipStyle = 'background: rgba(148, 163, 184, 0.16); color: var(--text-muted); border: 1px solid rgba(148, 163, 184, 0.35);';
+          homeChipStyle = 'background: rgba(148, 163, 184, 0.16); color: var(--text-muted); border: 1px solid rgba(148, 163, 184, 0.35);';
+          awayBarColor = '#94a3b8';
+          homeBarColor = '#64748b';
         }
       } else if (probInfo.isLive) {
         if (probInfo.awayProb >= 60) {
-          awayChipStyle = 'background: rgba(16, 185, 129, 0.22); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.45); font-weight: 800;';
+          awayChipStyle = 'background: rgba(16, 185, 129, 0.22); color: var(--status-good, #34d399); border: 1px solid rgba(16, 185, 129, 0.45); font-weight: 800;';
           awayBarColor = '#10b981';
         } else if (probInfo.awayProb >= 40) {
-          awayChipStyle = 'background: rgba(245, 158, 11, 0.22); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.45); font-weight: 800;';
+          awayChipStyle = 'background: rgba(245, 158, 11, 0.22); color: var(--status-warn, #fbbf24); border: 1px solid rgba(245, 158, 11, 0.45); font-weight: 800;';
           awayBarColor = '#fbbf24';
         } else {
-          awayChipStyle = 'background: rgba(239, 68, 68, 0.18); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.35); font-weight: 800;';
+          awayChipStyle = 'background: rgba(239, 68, 68, 0.18); color: var(--status-bad, #f87171); border: 1px solid rgba(239, 68, 68, 0.35); font-weight: 800;';
           awayBarColor = '#ef4444';
         }
 
         if (probInfo.homeProb >= 60) {
-          homeChipStyle = 'background: rgba(16, 185, 129, 0.22); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.45); font-weight: 800;';
+          homeChipStyle = 'background: rgba(16, 185, 129, 0.22); color: var(--status-good, #34d399); border: 1px solid rgba(16, 185, 129, 0.45); font-weight: 800;';
           homeBarColor = '#10b981';
         } else if (probInfo.homeProb >= 40) {
-          homeChipStyle = 'background: rgba(245, 158, 11, 0.22); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.45); font-weight: 800;';
+          homeChipStyle = 'background: rgba(245, 158, 11, 0.22); color: var(--status-warn, #fbbf24); border: 1px solid rgba(245, 158, 11, 0.45); font-weight: 800;';
           homeBarColor = '#fbbf24';
         } else {
-          homeChipStyle = 'background: rgba(239, 68, 68, 0.18); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.35); font-weight: 800;';
+          homeChipStyle = 'background: rgba(239, 68, 68, 0.18); color: var(--status-bad, #f87171); border: 1px solid rgba(239, 68, 68, 0.35); font-weight: 800;';
           homeBarColor = '#ef4444';
         }
       } else {
-        awayChipStyle = 'background: rgba(255, 255, 255, 0.05); color: #94a3b8; border: 1px solid rgba(255, 255, 255, 0.1);';
-        homeChipStyle = 'background: rgba(255, 255, 255, 0.05); color: #94a3b8; border: 1px solid rgba(255, 255, 255, 0.1);';
+        awayChipStyle = 'background: rgba(255, 255, 255, 0.05); color: var(--text-muted); border: 1px solid rgba(255, 255, 255, 0.1);';
+        homeChipStyle = 'background: rgba(255, 255, 255, 0.05); color: var(--text-muted); border: 1px solid rgba(255, 255, 255, 0.1);';
         awayBarColor = 'rgba(56, 189, 248, 0.45)';
         homeBarColor = 'rgba(129, 140, 248, 0.45)';
       }
@@ -2770,8 +2850,12 @@
         const leaderShort = getShortTeamName(probInfo.leader);
         headerChancePill = `<span class="card-win-pill card-win-live"><span class="live-dot" style="width:5px;height:5px;"></span>${leaderShort}: <strong>${leaderProb}%</strong></span>`;
       } else if (probInfo.isPost) {
-        const leaderShort = getShortTeamName(probInfo.leader);
-        headerChancePill = `<span class="card-win-pill card-win-post">Win: <strong>${leaderShort}</strong></span>`;
+        if (probInfo.leader === 'Tied' || (probInfo.awayProb === 50 && probInfo.homeProb === 50)) {
+          headerChancePill = `<span class="card-win-pill card-win-post">Result: <strong>Tied</strong></span>`;
+        } else {
+          const leaderShort = getShortTeamName(probInfo.leader);
+          headerChancePill = `<span class="card-win-pill card-win-post">Win: <strong>${leaderShort}</strong></span>`;
+        }
       } else {
         const leaderProb = Math.max(probInfo.awayProb, probInfo.homeProb);
         const leaderShort = getShortTeamName(probInfo.leader);
@@ -2861,7 +2945,7 @@
 
     function renderWindowGroups(gamesList) {
       if (!gamesList || gamesList.length === 0) return '';
-      const windowOrder = ['TNF', 'INTL', 'EARLY', 'LATE', 'SNF', 'MNF', 'SPECIAL'];
+      const windowOrder = ['TNF', 'FRI', 'SAT', 'INTL', 'EARLY', 'LATE', 'SNF', 'MNF', 'SPECIAL'];
       const grouped = {};
       gamesList.forEach(g => {
         const wKey = g.window || 'EARLY';
@@ -2869,8 +2953,11 @@
         grouped[wKey].push(g);
       });
 
+      const extraKeys = Object.keys(grouped).filter(k => !windowOrder.includes(k));
+      const orderedKeys = [...windowOrder, ...extraKeys];
+
       let out = '';
-      windowOrder.forEach(wKey => {
+      orderedKeys.forEach(wKey => {
         const list = grouped[wKey];
         if (!list || list.length === 0) return;
         const firstGame = list[0];
@@ -2900,10 +2987,23 @@
       const upcomingGames = allGames.filter(g => g.statusState !== 'post');
       const resultsGames = allGames.filter(g => g.statusState === 'post');
 
+      const liveInfo = bg ? (liveBillsGameData || (bg.statusState === 'in' || bg.statusState === 'post' ? {
+        state: bg.statusState,
+        detail: bg.statusDetail || (bg.statusState === 'in' ? 'LIVE' : 'FINAL'),
+        bufScore: bg.bufScore,
+        oppScore: bg.oppScore,
+        oppName: bg.oppShortName || 'Opponent',
+        records: bg.matchupRecords || ''
+      } : null)) : null;
+
+      const isLive = liveInfo?.state === 'in';
+      const isPost = liveInfo?.state === 'post';
+      const billsState = isPost ? 'post' : (isLive ? 'in' : 'pre');
+
       // Update counter badges to reflect all rendered matchup cards accurately
       const totalAll = allGames.length + (bg ? 1 : 0);
-      const totalUp = upcomingGames.length + (bg && bg.statusState !== 'post' ? 1 : 0);
-      const totalRes = resultsGames.length + (bg && bg.statusState === 'post' ? 1 : 0);
+      const totalUp = upcomingGames.length + (bg && billsState !== 'post' ? 1 : 0);
+      const totalRes = resultsGames.length + (bg && billsState === 'post' ? 1 : 0);
 
       const countAllEl = document.getElementById('count-all');
       const countUpEl = document.getElementById('count-upcoming');
@@ -2917,18 +3017,6 @@
       // Pinned Buffalo Bills Card
       let billsCardHtml = '';
       if (bg) {
-        const liveInfo = liveBillsGameData || (bg.statusState === 'in' || bg.statusState === 'post' ? {
-          state: bg.statusState,
-          detail: bg.statusDetail || (bg.statusState === 'in' ? 'LIVE' : 'FINAL'),
-          bufScore: bg.bufScore,
-          oppScore: bg.oppScore,
-          oppName: bg.oppShortName || 'Opponent',
-          records: bg.matchupRecords || ''
-        } : null);
-
-        const isLive = liveInfo?.state === 'in';
-        const isPost = liveInfo?.state === 'post';
-
         const isAway = (bg.opponent || '').startsWith('@');
         const lookupTeam = isAway ? (bg.oppShortName || '') : 'Bills';
         let defaultVenue = 'Highmark Stadium, Orchard Park, NY';
@@ -2951,38 +3039,42 @@
         const enrichedBills = {
           opponent: bg.opponent || 'Next Matchup',
           oppShortName: bg.oppShortName || 'Opponent',
-          records: bg.matchupRecords || 'Bills (5-1) vs. Opponent',
-          gameTime: bg.gameTime || 'Sun • 1:00 PM ET',
+          records: bg.matchupRecords || `Bills vs. ${bg.oppShortName || 'Opponent'}`,
+          gameTime: bg.gameTime || 'TBD',
           isoTime: bg.isoTime,
           broadcast: rawBillsBroadcast || 'CBS',
-          announcers: rawBillsCrew || 'Jim Nantz, Tony Romo, Tracy Wolfson',
+          announcers: rawBillsCrew || 'Regional Crew',
           venue: bg.venue || defaultVenue,
           roof: bg.roof || defaultRoof,
           surface: bg.surface || defaultSurface,
           weather: bg.weather || defaultWeather,
           winChance: bg.winChance ?? 60,
-          ifWin: bg.ifWin ?? 85,
-          ifLoss: bg.ifLoss ?? 69,
-          leverage: bg.leverage ?? 16,
+          ifWin: bg.ifWin ?? '--',
+          ifLoss: bg.ifLoss ?? '--',
+          leverage: bg.leverage ?? '--',
           leverageShortLabel: bg.leverageShortLabel || 'PO'
         };
 
-        const bcClass = (enrichedBills.broadcast || '').toLowerCase().includes('cbs') ? 'tv-cbs'
-          : (enrichedBills.broadcast || '').toLowerCase().includes('fox') ? 'tv-fox'
-          : (enrichedBills.broadcast || '').toLowerCase().includes('prime') ? 'tv-prime'
-          : (enrichedBills.broadcast || '').toLowerCase().includes('nbc') ? 'tv-nbc'
-          : (enrichedBills.broadcast || '').toLowerCase().includes('espn') ? 'tv-espn' : 'tv-cbs';
+        const billsBcLower = (enrichedBills.broadcast || '').toLowerCase();
+        const bcClass = billsBcLower.includes('netflix') ? 'tv-netflix'
+          : billsBcLower.includes('peacock') ? 'tv-peacock'
+          : billsBcLower.includes('cbs') ? 'tv-cbs'
+          : billsBcLower.includes('fox') ? 'tv-fox'
+          : billsBcLower.includes('prime') ? 'tv-prime'
+          : billsBcLower.includes('nbc') ? 'tv-nbc'
+          : billsBcLower.includes('espn') || billsBcLower.includes('abc') ? 'tv-espn'
+          : billsBcLower.includes('nfl') ? 'tv-nfln' : 'tv-cbs';
 
         const cardLiveClass = isLive ? 'card-live-border' : '';
         const tagHtml = isLive ? '<span class="live-dot"></span> LIVE NOW' : (isPost ? 'FINAL' : 'WEEKLY SPOTLIGHT');
-        const countdownHtml = isLive ? `<span class="live-dot"></span> ${liveInfo.detail}` : (isPost ? 'FINAL' : '--:--:--');
-        const countdownStyle = isLive ? 'color: #10b981;' : '';
+        const countdownHtml = isLive ? `<span class="live-dot"></span> ${liveInfo.detail}` : (isPost ? ((liveInfo.detail || '').includes('OT') ? 'FINAL/OT' : 'FINAL') : '--:--:--');
+        const countdownStyle = isLive ? 'color: var(--status-good, #34d399);' : (isPost ? 'color: var(--text-main);' : '');
         const matchupTitleHtml = (isLive || isPost)
           ? `Buffalo Bills ${liveInfo.bufScore ?? 0} - ${liveInfo.oppScore ?? 0} ${liveInfo.oppName || enrichedBills.oppShortName}`
           : `Buffalo Bills ${enrichedBills.opponent}`;
         const billsDatePrefix = enrichedBills.gameTime ? `📅 ${enrichedBills.gameTime} • ` : '';
         const recordsSubHtml = isLive
-          ? `⏱️ Period / Time: <strong style="color: #10b981;">${liveInfo.detail}</strong> • ${billsDatePrefix}${enrichedBills.records}`
+          ? `⏱️ Period / Time: <strong style="color: var(--status-good, #34d399);">${liveInfo.detail}</strong> • ${billsDatePrefix}${enrichedBills.records}`
           : (isPost
             ? `Final: Bills ${liveInfo.bufScore ?? 0}, ${liveInfo.oppName || enrichedBills.oppShortName} ${liveInfo.oppScore ?? 0} • ${billsDatePrefix}${enrichedBills.records}`
             : `${enrichedBills.records} • Kickoff: ${enrichedBills.gameTime}`);
@@ -2991,15 +3083,15 @@
           ? calculateLiveNflWinChance(liveInfo.bufScore, liveInfo.oppScore, liveInfo.detail, enrichedBills.winChance)
           : enrichedBills.winChance;
 
-        let pinnedWinChanceStyle = 'background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.35);';
+        let pinnedWinChanceStyle = 'background: rgba(56, 189, 248, 0.15); color: var(--status-info, #38bdf8); border: 1px solid rgba(56, 189, 248, 0.35);';
         if (isLive || isPost) {
-          if (curPinnedWinProb >= 60) pinnedWinChanceStyle = 'background: rgba(16, 185, 129, 0.22); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.45);';
-          else if (curPinnedWinProb >= 40) pinnedWinChanceStyle = 'background: rgba(245, 158, 11, 0.22); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.45);';
-          else pinnedWinChanceStyle = 'background: rgba(239, 68, 68, 0.22); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.45);';
+          if (curPinnedWinProb >= 60) pinnedWinChanceStyle = 'background: rgba(16, 185, 129, 0.22); color: var(--status-good, #34d399); border: 1px solid rgba(16, 185, 129, 0.45);';
+          else if (curPinnedWinProb >= 40) pinnedWinChanceStyle = 'background: rgba(245, 158, 11, 0.22); color: var(--status-warn, #fbbf24); border: 1px solid rgba(245, 158, 11, 0.45);';
+          else pinnedWinChanceStyle = 'background: rgba(239, 68, 68, 0.22); color: var(--status-bad, #f87171); border: 1px solid rgba(239, 68, 68, 0.45);';
         }
 
         billsCardHtml = `
-          <div class="pinned-bills-card ${cardLiveClass}" id="pinned-bills-card-wrap">
+          <div class="pinned-bills-card ${cardLiveClass}" id="pinned-bills-card-wrap" data-game-state="${billsState}">
             <div class="pinned-header-bar">
               <div class="pinned-title-group">
                 <span>📌</span>
@@ -3036,7 +3128,7 @@
         `;
       }
 
-      // Always include pinned Bills card in DOM; CSS data-filter hides it automatically on results
+      // Always include pinned Bills card in DOM; CSS data-filter + data-game-state toggles visibility
       html += billsCardHtml;
 
       const upcomingAfc = upcomingGames.filter(isAfcGame);
@@ -3072,7 +3164,7 @@
             ${upcomingHtml}
           </div>
         `;
-      } else {
+      } else if (totalUp === 0) {
         html += `
           <div class="slate-section-upcoming" style="display: flex; flex-direction: column; gap: 0.85rem;">
             <div class="slate-empty-msg" style="color: var(--text-muted); font-size: 0.85rem; text-align: center; padding: 1.5rem;">No upcoming games scheduled for this slate.</div>
@@ -3107,7 +3199,7 @@
             ${resultsHtml}
           </div>
         `;
-      } else {
+      } else if (totalRes === 0) {
         html += `
           <div class="slate-section-results" style="display: flex; flex-direction: column; gap: 0.85rem;">
             <div class="slate-empty-msg" style="color: var(--text-muted); font-size: 0.85rem; text-align: center; padding: 1.5rem;">No completed results recorded for this slate yet.</div>
@@ -3127,7 +3219,12 @@
     }
 
     async function pollLiveBillsScoreboard() {
-      if (document.hidden) return;
+      if (document.hidden || isLivePolling) return;
+      isLivePolling = true;
+      if (liveBillsPollTimer) {
+        clearTimeout(liveBillsPollTimer);
+        liveBillsPollTimer = null;
+      }
       let isAnyLive = false;
 
       try {
@@ -3142,7 +3239,9 @@
           return comp?.competitors?.some(c => c.team?.abbreviation === 'BUF' || c.team?.id === '2' || c.team?.displayName === 'Buffalo Bills');
         });
 
-        const isMatchingBillsGame = billsEv && isSameTeamGame(billsEv, currentBillsNextGame, 'BUF');
+        const isMatchingBillsGame = billsEv
+          && isSameTeamGame(billsEv, currentBillsNextGame, 'BUF')
+          && (typeof shouldDisplayLiveEvent !== 'function' || shouldDisplayLiveEvent(billsEv));
 
         if (isMatchingBillsGame) {
           const comp = billsEv.competitions[0];
@@ -3166,7 +3265,7 @@
               }
             }
             if (winChanceVal === undefined) {
-              winChanceVal = calculateLiveNflWinChance(buf?.score || 0, opp?.score || 0, detail, currentBillsNextGame?.winChance || 60);
+              winChanceVal = calculateLiveNflWinChance(buf?.score || 0, opp?.score || 0, detail, currentBillsNextGame?.winChance ?? 60);
             }
 
             liveBillsGameData = {
@@ -3188,7 +3287,7 @@
             }
             updateBillsLiveUI(liveBillsGameData);
           }
-        } else if (billsEv && !isMatchingBillsGame) {
+        } else if (!isMatchingBillsGame) {
           if (liveBillsGameData) {
             liveBillsGameData = null;
             if (currentBillsNextGame && currentBillsNextGame.statusState !== 'pre') {
@@ -3286,7 +3385,10 @@
               const hSc = parseInt(g.homeScore) || 0;
               const aSc = parseInt(g.awayScore) || 0;
 
-              if (targetIsHome) {
+              if (hSc === aSc) {
+                g.verdict = 'TIED • SPLIT RESULT';
+                g.impactClass = 'neutral';
+              } else if (targetIsHome) {
                 if (hSc > aSc) { g.verdict = 'GOOD FOR BUFFALO'; g.impactClass = 'good'; }
                 else { g.verdict = 'BAD FOR BUFFALO'; g.impactClass = 'bad'; }
               } else if (targetIsAway) {
@@ -3303,12 +3405,13 @@
         }
       } catch (err) {
         console.warn('Live Bills poller catch:', err);
-      }
-
-      const delay = isAnyLive ? 25000 : 60000;
-      if (!document.hidden) {
-        if (liveBillsPollTimer) clearTimeout(liveBillsPollTimer);
-        liveBillsPollTimer = setTimeout(pollLiveBillsScoreboard, delay);
+      } finally {
+        isLivePolling = false;
+        const delay = isAnyLive ? 25000 : 60000;
+        if (!document.hidden) {
+          if (liveBillsPollTimer) clearTimeout(liveBillsPollTimer);
+          liveBillsPollTimer = setTimeout(pollLiveBillsScoreboard, delay);
+        }
       }
     }
 
@@ -3372,20 +3475,24 @@
 
         let rightColHtml = '';
         if (isPost) {
-          const pillClass = g.result === 'W' ? 'result-pill-w' : (g.result === 'L' ? 'result-pill-l' : 'result-pill-w');
+          const pillClass = g.result === 'W' ? 'result-pill-w' : (g.result === 'L' ? 'result-pill-l' : 'result-pill-t');
           rightColHtml = `
             <span class="result-pill ${pillClass}">${g.result || '-'}</span>
             <span class="result-score">${g.bufScore !== null ? g.bufScore : ''} - ${g.oppScore !== null ? g.oppScore : ''}</span>
           `;
         } else if (isLive) {
           rightColHtml = `
-            <span class="live-pulse-badge" style="font-size: 0.68rem; padding: 0.2rem 0.5rem;"><span class="live-dot"></span> LIVE</span>
+            <span class="live-pulse-badge" style="font-size: 0.7rem; padding: 0.2rem 0.5rem;"><span class="live-dot"></span> LIVE</span>
             <span class="result-score">${g.bufScore || 0} - ${g.oppScore || 0}</span>
           `;
         } else {
           // Future game
+          const isTbdTime = !g.timeFormatted
+            || String(g.statusDetail || '').toUpperCase() === 'TBD'
+            || g.timeFormatted === '12:00 AM ET';
+          const displayTime = isTbdTime ? 'TBD' : g.timeFormatted;
           let badgesHtml = '';
-          if (g.primeTime) {
+          if (g.primeTime && !isTbdTime) {
             badgesHtml += `<span class="schedule-primetime-badge">${g.primeTime}</span>`;
           }
           if (g.broadcast) {
@@ -3393,7 +3500,7 @@
           }
           rightColHtml = `
             <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 0.25rem;">
-              <span style="font-size: 0.82rem; font-weight: 700; color: var(--text-main); white-space: nowrap;">${g.timeFormatted || 'TBD'}</span>
+              <span style="font-size: 0.82rem; font-weight: 700; color: var(--text-main); white-space: nowrap;">${displayTime}</span>
               <div style="display: flex; align-items: center; gap: 0.35rem; flex-wrap: wrap; justify-content: flex-end;">
                 ${badgesHtml}
               </div>
@@ -3435,8 +3542,10 @@
     async function loadData() {
       if (isDataLoading) return;
       isDataLoading = true;
+      try {
       const statusEl = document.getElementById('update-status');
       let data = null;
+      let usedFallbackData = false;
 
       const FALLBACK_DATA = {
   "updatedAt": "2026-12-23T13:18:53.865Z",
@@ -5124,29 +5233,36 @@
       } catch (err) {
         console.warn('Network/CORS fetch failed, using embedded fallback data:', err);
         data = FALLBACK_DATA;
+        usedFallbackData = true;
       }
 
-      if (data && data.theme && typeof applyTheme === 'function') {
+      if (data && typeof applyTheme === 'function') {
         applyTheme(data.theme, data.billsTheme, data.sabresTheme, data.themeUntil, data.banditsTheme);
       }
 
-      const dateStr = new Date(data.updatedAt).toLocaleDateString(undefined, {
+      const dateStr = new Date(data.updatedAt).toLocaleString('en-US', {
+        timeZone: 'America/New_York',
         month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
       });
-      statusEl.textContent = `Updated: ${dateStr}`;
+      if (statusEl) statusEl.textContent = `Updated: ${dateStr} ET`;
 
-      const b = data.bills;
-      currentBillsNextGame = b.nextGame || null;
-      document.getElementById('bills-playoff-pct').textContent = `${b.makePlayoffs}%`;
-      document.getElementById('bills-div-pct').textContent = `${b.winDivision}%`;
-      document.getElementById('bills-bye-pct').textContent = `${b.seed1}%`;
+      const b = data?.bills || {};
+      const resolvedNextGame = (typeof resolveTeamNextGame === 'function')
+        ? resolveTeamNextGame(b, 'bills')
+        : (b.nextGame || null);
+      const nextGame = resolvedNextGame || {};
+      currentBillsNextGame = resolvedNextGame || null;
+
+      document.getElementById('bills-playoff-pct').textContent = `${b.makePlayoffs ?? '--'}%`;
+      document.getElementById('bills-div-pct').textContent = `${b.winDivision ?? '--'}%`;
+      document.getElementById('bills-bye-pct').textContent = `${b.seed1 ?? '--'}%`;
       document.getElementById('bills-magic-num').textContent = (b.magicNumber !== undefined && b.magicNumber !== null && b.magicNumber !== '') ? b.magicNumber : '--';
       const bMagicSubEl = document.getElementById('bills-magic-sublabel');
       if (bMagicSubEl) bMagicSubEl.textContent = b.magicNumberLabel || 'To Clinch';
       const bMagicBoxEl = document.getElementById('bills-magic-box');
       if (bMagicBoxEl) bMagicBoxEl.title = b.magicNumberTitle || 'Magic number to clinch the AFC East division title';
       const bLevLabelEl = document.getElementById('bills-leverage-label');
-      if (bLevLabelEl) bLevLabelEl.textContent = b.nextGame.leverageLabel || 'Playoff Leverage Impact';
+      if (bLevLabelEl) bLevLabelEl.textContent = nextGame.leverageLabel || 'Playoff Leverage Impact';
       
       const bClinchBox = document.getElementById('bills-clinch-box');
       const bClinchText = document.getElementById('bills-clinch-text');
@@ -5158,23 +5274,23 @@
         bClinchText.textContent = `No clinching scenarios available this week (Magic #: ${b.magicNumber || '--'})`;
       }
 
-      document.getElementById('bills-game-time').textContent = b.nextGame.gameTime || '';
-      document.getElementById('bills-broadcast').textContent = (typeof b.nextGame.broadcast === 'object' ? b.nextGame.broadcast?.network : b.nextGame.broadcast) || 'CBS';
-      document.getElementById('bills-if-win').textContent = `Win: ${b.nextGame.ifWin}%`;
-      document.getElementById('bills-if-loss').textContent = `Loss: ${b.nextGame.ifLoss}%`;
+      document.getElementById('bills-game-time').textContent = nextGame.gameTime || '';
+      document.getElementById('bills-broadcast').textContent = (typeof nextGame.broadcast === 'object' ? nextGame.broadcast?.network : nextGame.broadcast) || 'CBS';
+      document.getElementById('bills-if-win').textContent = `Win: ${nextGame.ifWin ?? '--'}%`;
+      document.getElementById('bills-if-loss').textContent = `Loss: ${nextGame.ifLoss ?? '--'}%`;
       
-      const bLeverage = b.nextGame.leverage ?? (b.nextGame.ifWin - b.nextGame.ifLoss);
+      const bLeverage = nextGame.leverage ?? ((typeof nextGame.ifWin === 'number' && typeof nextGame.ifLoss === 'number') ? (nextGame.ifWin - nextGame.ifLoss) : '--');
       document.getElementById('bills-leverage').textContent = `±${bLeverage}%`;
 
-      if (b.nextGame.statusState === 'in' || b.nextGame.statusState === 'post') {
+      if (nextGame.statusState === 'in' || nextGame.statusState === 'post') {
         liveBillsGameData = {
-          state: b.nextGame.statusState,
-          detail: b.nextGame.statusDetail || (b.nextGame.statusState === 'in' ? 'LIVE' : 'FINAL'),
-          bufScore: b.nextGame.bufScore ?? 0,
-          oppScore: b.nextGame.oppScore ?? 0,
-          oppName: b.nextGame.oppShortName || 'Opponent',
-          records: b.nextGame.matchupRecords || '',
-          winChance: b.nextGame.winChance
+          state: nextGame.statusState,
+          detail: nextGame.statusDetail || (nextGame.statusState === 'in' ? 'LIVE' : 'FINAL'),
+          bufScore: nextGame.bufScore ?? 0,
+          oppScore: nextGame.oppScore ?? 0,
+          oppName: nextGame.oppShortName || 'Opponent',
+          records: nextGame.matchupRecords || '',
+          winChance: nextGame.winChance
         };
         updateBillsLiveUI(liveBillsGameData);
       } else if (liveBillsGameData && (liveBillsGameData.state === 'in' || liveBillsGameData.state === 'post')) {
@@ -5194,17 +5310,26 @@
           updateBillsLiveUI(null);
         }
       } else {
-        document.getElementById('bills-win-chance').textContent = `${b.nextGame.winChance || 68}%`;
+        const preProb = nextGame.winChance ?? 60;
+        const winChanceEl = document.getElementById('bills-win-chance');
+        if (winChanceEl) {
+          winChanceEl.textContent = `${preProb}%`;
+          winChanceEl.style.color = preProb >= 60 ? 'var(--status-good, #34d399)' : (preProb >= 40 ? 'var(--status-warn, #fbbf24)' : 'var(--status-bad, #f87171)');
+        }
         document.getElementById('bills-matchup-prefix').textContent = 'Next Matchup:';
-        document.getElementById('bills-next-opp').textContent = b.nextGame.opponent;
-        document.getElementById('bills-records').textContent = b.nextGame.matchupRecords || '';
-        const billsIso = resolveGameIso(b.nextGame);
+        document.getElementById('bills-next-opp').textContent = nextGame.opponent || 'TBD';
+        document.getElementById('bills-records').textContent = nextGame.matchupRecords || '';
+        const bCountdownEl = document.getElementById('bills-countdown');
+        if (bCountdownEl) {
+          bCountdownEl.classList.remove('is-live');
+          bCountdownEl.style.color = '';
+        }
+        const billsIso = resolveGameIso(resolvedNextGame);
         if (billsIso) {
           startCountdown('bills-countdown', billsIso);
-        } else if (b.nextGame && b.nextGame.gameTime) {
-          const bCountdownEl = document.getElementById('bills-countdown');
+        } else if (nextGame.gameTime) {
           const bCountdownLabelEl = document.getElementById('bills-countdown-label');
-          if (bCountdownEl) bCountdownEl.textContent = b.nextGame.gameTime;
+          if (bCountdownEl) bCountdownEl.textContent = nextGame.gameTime;
           if (bCountdownLabelEl) bCountdownLabelEl.textContent = 'Scheduled';
         }
       }
@@ -5224,59 +5349,95 @@
         document.getElementById('bills-distribution').innerHTML = renderSeedDistribution(b.seedDistribution, 'dist-fill-bills');
       }
 
-      document.getElementById('bills-opponents').innerHTML = b.opponents.map(o => `
-        <div class="opp-chip">${o.team} <span class="opp-pct">${o.pct}%</span></div>
-      `).join('');
+      const oppChipsEl = document.getElementById('bills-opponents');
+      if (oppChipsEl) {
+        oppChipsEl.innerHTML = Array.isArray(b.opponents) && b.opponents.length > 0
+          ? b.opponents.map(o => `<div class="opp-chip">${o.team} <span class="opp-pct">${o.pct}%</span></div>`).join('')
+          : '<div style="color: var(--text-muted); font-size: 0.8rem;">Matchup probabilities pending.</div>';
+      }
 
       // Populate Matchup Intel Tab
-      const oppShort = b.nextGame.oppShortName || 'Opponent';
+      const oppShort = nextGame.oppShortName || 'Opponent';
       document.getElementById('intel-opp-header').textContent = `vs. ${oppShort}`;
       document.getElementById('th-opp-name').textContent = oppShort;
 
-      if (b.nextGame.restAdvantage) {
-        document.getElementById('intel-rest-diff').textContent = b.nextGame.restAdvantage.summary || 'Even';
-        document.getElementById('intel-rest-sub').textContent = `Bills: ${b.nextGame.restAdvantage.billsDays}d | ${oppShort}: ${b.nextGame.restAdvantage.oppDays}d`;
+      if (nextGame.restAdvantage) {
+        document.getElementById('intel-rest-diff').textContent = nextGame.restAdvantage.summary || 'Even';
+        document.getElementById('intel-rest-sub').textContent = `Bills: ${nextGame.restAdvantage.billsDays ?? '--'}d | ${oppShort}: ${nextGame.restAdvantage.oppDays ?? '--'}d`;
       }
-      if (b.nextGame.turnoverRatio) {
-        document.getElementById('intel-to-margin').textContent = b.nextGame.turnoverRatio.advantage || 'Even Margin';
-        document.getElementById('intel-to-sub').textContent = `BUF: ${b.nextGame.turnoverRatio.bills.split(' ')[0]} | ${oppShort}: ${b.nextGame.turnoverRatio.opp.split(' ')[0]}`;
+      if (nextGame.turnoverRatio) {
+        document.getElementById('intel-to-margin').textContent = nextGame.turnoverRatio.advantage || 'Even Margin';
+        const bufTo = typeof nextGame.turnoverRatio.bills === 'string' ? nextGame.turnoverRatio.bills.split(' ')[0] : '--';
+        const oppTo = typeof nextGame.turnoverRatio.opp === 'string' ? nextGame.turnoverRatio.opp.split(' ')[0] : '--';
+        document.getElementById('intel-to-sub').textContent = `BUF: ${bufTo} | ${oppShort}: ${oppTo}`;
       }
 
       const tbody = document.getElementById('intel-efficiency-tbody');
-      const efficiencyData = (Array.isArray(b.nextGame?.efficiency) && b.nextGame.efficiency.length > 0)
-        ? b.nextGame.efficiency
-        : (FALLBACK_DATA.bills.nextGame.efficiency || []);
+      const efficiencyData = Array.isArray(nextGame.efficiency)
+        ? nextGame.efficiency
+        : (usedFallbackData ? (FALLBACK_DATA.bills.nextGame.efficiency || []) : []);
 
-      if (tbody && efficiencyData.length > 0) {
-        tbody.innerHTML = renderEfficiencyRows(efficiencyData, 'bills');
+      if (tbody) {
+        tbody.innerHTML = efficiencyData.length > 0
+          ? renderEfficiencyRows(efficiencyData, 'bills')
+          : '<tr><td colspan="3" style="text-align:center;color:var(--text-muted);padding:1rem;">Efficiency metrics unavailable for this matchup.</td></tr>';
       }
 
       // Populate Full Dynamic Injury Wire (Split: Bills on left, Opponent on right)
       const injuryContainer = document.getElementById('intel-injuries-container');
-      const injuriesList = (Array.isArray(b.nextGame?.injuries) && b.nextGame.injuries.length > 0)
-        ? b.nextGame.injuries
-        : (FALLBACK_DATA.bills.nextGame.injuries || []);
+      const injuriesList = Array.isArray(nextGame.injuries)
+        ? nextGame.injuries
+        : (usedFallbackData ? (FALLBACK_DATA.bills.nextGame.injuries || []) : []);
 
       const injuryBadge = document.getElementById('intel-injuries-badge');
-      if (injuryBadge && injuriesList.length > 0) {
-        injuryBadge.textContent = `${injuriesList.length} Active Reports`;
+      if (injuryBadge) {
+        injuryBadge.textContent = injuriesList.length > 0
+          ? `${injuriesList.length} Active ${injuriesList.length === 1 ? 'Report' : 'Reports'}`
+          : 'No Active Reports';
       }
 
       if (injuryContainer && injuriesList.length > 0) {
         const teamAbbrMap = {
-          'bills': 'BUF', 'buffalo': 'BUF', 'buffalo bills': 'BUF',
-          'ravens': 'BAL', 'baltimore': 'BAL', 'baltimore ravens': 'BAL',
-          'chiefs': 'KC', 'patriots': 'NE', 'jets': 'NYJ', 'dolphins': 'MIA',
-          'steelers': 'PIT', 'browns': 'CLE', 'bengals': 'CIN', 'texans': 'HOU',
-          'colts': 'IND', 'jaguars': 'JAX', 'titans': 'TEN', 'broncos': 'DEN',
-          'raiders': 'LV', 'chargers': 'LAC'
+          'bills': 'BUF', 'buffalo': 'BUF', 'buffalo bills': 'BUF', 'buf': 'BUF',
+          'dolphins': 'MIA', 'miami': 'MIA', 'miami dolphins': 'MIA', 'mia': 'MIA',
+          'patriots': 'NE', 'new england': 'NE', 'new england patriots': 'NE', 'ne': 'NE',
+          'jets': 'NYJ', 'ny jets': 'NYJ', 'new york jets': 'NYJ', 'nyj': 'NYJ',
+          'ravens': 'BAL', 'baltimore': 'BAL', 'baltimore ravens': 'BAL', 'bal': 'BAL',
+          'bengals': 'CIN', 'cincinnati': 'CIN', 'cincinnati bengals': 'CIN', 'cin': 'CIN',
+          'browns': 'CLE', 'cleveland': 'CLE', 'cleveland browns': 'CLE', 'cle': 'CLE',
+          'steelers': 'PIT', 'pittsburgh': 'PIT', 'pittsburgh steelers': 'PIT', 'pit': 'PIT',
+          'texans': 'HOU', 'houston': 'HOU', 'houston texans': 'HOU', 'hou': 'HOU',
+          'colts': 'IND', 'indianapolis': 'IND', 'indianapolis colts': 'IND', 'ind': 'IND',
+          'jaguars': 'JAX', 'jacksonville': 'JAX', 'jacksonville jaguars': 'JAX', 'jax': 'JAX', 'jac': 'JAX',
+          'titans': 'TEN', 'tennessee': 'TEN', 'tennessee titans': 'TEN', 'ten': 'TEN',
+          'broncos': 'DEN', 'denver': 'DEN', 'denver broncos': 'DEN', 'den': 'DEN',
+          'chiefs': 'KC', 'kansas city': 'KC', 'kansas city chiefs': 'KC', 'kc': 'KC',
+          'raiders': 'LV', 'las vegas': 'LV', 'las vegas raiders': 'LV', 'lv': 'LV',
+          'chargers': 'LAC', 'la chargers': 'LAC', 'los angeles chargers': 'LAC', 'lac': 'LAC',
+          'cowboys': 'DAL', 'dallas': 'DAL', 'dallas cowboys': 'DAL', 'dal': 'DAL',
+          'giants': 'NYG', 'ny giants': 'NYG', 'new york giants': 'NYG', 'nyg': 'NYG',
+          'eagles': 'PHI', 'philadelphia': 'PHI', 'philadelphia eagles': 'PHI', 'phi': 'PHI',
+          'commanders': 'WAS', 'washington': 'WAS', 'washington commanders': 'WAS', 'was': 'WAS', 'wsh': 'WAS',
+          'bears': 'CHI', 'chicago': 'CHI', 'chicago bears': 'CHI', 'chi': 'CHI',
+          'lions': 'DET', 'detroit': 'DET', 'detroit lions': 'DET', 'det': 'DET',
+          'packers': 'GB', 'green bay': 'GB', 'green bay packers': 'GB', 'gb': 'GB',
+          'vikings': 'MIN', 'minnesota': 'MIN', 'minnesota vikings': 'MIN', 'min': 'MIN',
+          'falcons': 'ATL', 'atlanta': 'ATL', 'atlanta falcons': 'ATL', 'atl': 'ATL',
+          'panthers': 'CAR', 'carolina': 'CAR', 'carolina panthers': 'CAR', 'car': 'CAR',
+          'saints': 'NO', 'new orleans': 'NO', 'new orleans saints': 'NO', 'no': 'NO',
+          'buccaneers': 'TB', 'bucs': 'TB', 'tampa bay': 'TB', 'tampa bay buccaneers': 'TB', 'tb': 'TB',
+          'cardinals': 'ARI', 'arizona': 'ARI', 'arizona cardinals': 'ARI', 'ari': 'ARI',
+          'rams': 'LAR', 'la rams': 'LAR', 'los angeles rams': 'LAR', 'lar': 'LAR',
+          '49ers': 'SF', 'san francisco': 'SF', 'san francisco 49ers': 'SF', 'sf': 'SF',
+          'seahawks': 'SEA', 'seattle': 'SEA', 'seattle seahawks': 'SEA', 'sea': 'SEA'
         };
 
         const renderSingleCard = (inj, isHome) => {
           const rawStatus = (inj.status || '').trim();
           const st = rawStatus.toLowerCase();
-          const teamLower = (inj.team || '').toLowerCase();
-          const teamAbbr = teamAbbrMap[teamLower] || (inj.team ? inj.team.slice(0, 3).toUpperCase() : 'NFL');
+          const teamLower = (inj.team || '').trim().toLowerCase();
+          const teamLastWord = teamLower.split(/\s+/).pop() || '';
+          const teamAbbr = teamAbbrMap[teamLower] || teamAbbrMap[teamLastWord] || (inj.team ? inj.team.slice(0, 3).toUpperCase() : 'NFL');
 
           let statusClass = 'status-questionable';
           let pillClass = 'pill-questionable';
@@ -5352,7 +5513,7 @@
           return !t.includes('bills') && !t.includes('buffalo');
         });
 
-        const oppDisplayName = b.nextGame?.oppShortName || (oppInjuries[0]?.team) || 'Opponent';
+        const oppDisplayName = nextGame.oppShortName || (oppInjuries[0]?.team) || 'Opponent';
 
         const bufCardsHtml = bufInjuries.length > 0
           ? bufInjuries.map(inj => renderSingleCard(inj, true)).join('')
@@ -5419,20 +5580,25 @@
       renderBillsScoreboard(currentBillsOutOfTownGames, currentBillsNextGame);
       renderBillsSeasonSchedule(b.seasonSchedule);
       if (window.BillsUniforms) {
-        BillsUniforms.renderNextGameStrip(b.nextGame);
+        BillsUniforms.renderNextGameStrip(resolvedNextGame);
         const uniTab = document.getElementById('tab-uniforms');
         if (uniTab && uniTab.classList.contains('active')) {
           BillsUniforms.ensureLoaded();
         }
       }
 
-      // Defer real-time live scores until main thread is idle (INP optimization)
-      if (typeof scheduleWhenIdle === 'function') {
-        scheduleWhenIdle(pollLiveBillsScoreboard, 1800);
-      } else {
-        setTimeout(pollLiveBillsScoreboard, 300);
+      // Defer real-time live scores until main thread is idle (INP optimization) — avoid duplicate polling chains
+      if (!livePollScheduled) {
+        livePollScheduled = true;
+        if (typeof scheduleWhenIdle === 'function') {
+          scheduleWhenIdle(pollLiveBillsScoreboard, 1800);
+        } else {
+          setTimeout(pollLiveBillsScoreboard, 300);
+        }
       }
-      isDataLoading = false;
+      } finally {
+        isDataLoading = false;
+      }
     }
 
     // Auto-refresh data: only handle bfcache navigation on pageshow
@@ -5452,7 +5618,15 @@
         loadData();
       }
     }, 60 * 1000);
-    document.addEventListener('DOMContentLoaded', loadData);
+    document.addEventListener('DOMContentLoaded', () => {
+      loadData();
+      if (typeof scheduleEasternMidnightRollover === 'function') {
+        scheduleEasternMidnightRollover(() => {
+          liveBillsGameData = null;
+          loadData();
+        });
+      }
+    });
   </script>
 </body>
 </html>

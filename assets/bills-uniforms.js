@@ -75,10 +75,43 @@
     };
   }
 
+  function getCurrentSeason(dataOverride) {
+    const d = dataOverride || state.data;
+    if (d && Number.isFinite(Number(d.currentSeason))) return Number(d.currentSeason);
+    if (d && Array.isArray(d.games) && d.games.length > 0) {
+      let maxSeason = 0;
+      for (const g of d.games) {
+        const s = Number(g.s);
+        if (Number.isFinite(s) && s > maxSeason) maxSeason = s;
+      }
+      if (maxSeason > 0) return maxSeason;
+    }
+    return 2026;
+  }
+
+  function isCurrentSeasonTimeframe(tf, curSeason) {
+    return tf === 'current' || tf === '2026' || tf === String(curSeason);
+  }
+
+  function getNextGameSeason(nextGame, u) {
+    if (u && Number.isFinite(Number(u.season))) return Number(u.season);
+    if (state.data) return getCurrentSeason(state.data);
+    if (nextGame && nextGame.isoTime) {
+      const dt = new Date(nextGame.isoTime);
+      if (!isNaN(dt.getTime())) {
+        const y = dt.getUTCFullYear();
+        const m = dt.getUTCMonth() + 1;
+        return m <= 3 ? y - 1 : y;
+      }
+    }
+    return 2026;
+  }
+
   function filterGames(games) {
+    const curSeason = getCurrentSeason();
     return games.filter((g) => {
       if (!g.res || !g.buf || !g.buf.j) return false;
-      if (state.timeframe === '2026' && g.s !== 2026) return false;
+      if (isCurrentSeasonTimeframe(state.timeframe, curSeason) && g.s !== curSeason) return false;
       if (state.timeframe === 'allen' && g.s < 2018) return false;
       if (state.timeframe === 'modern' && g.s < 2011) return false;
       if (state.gameType === 'reg' && g.po) return false;
@@ -178,7 +211,8 @@
     if (!isTbd && u.allenEraRecord) {
       const ar = u.allenEraRecord;
       const sr = u.seasonRecord;
-      const seasonPart = sr && sr.gp > 0 ? ` • 2026: ${sr.text}` : '';
+      const seasonLabel = getNextGameSeason(nextGame, u);
+      const seasonPart = sr && sr.gp > 0 ? ` • ${seasonLabel}: ${sr.text}` : '';
       recordNote = ar.gp > 0
         ? `Bills are <strong>${ar.text}</strong> (${ar.pct}%) in ${escHtml(bufName)} since 2018${seasonPart}`
         : `First time wearing ${escHtml(bufName)} in the Josh Allen era${seasonPart}`;
@@ -225,8 +259,9 @@
     }
 
     // Pick a sensible min-games threshold that keeps at least 2 distinct rows when available.
-    // For single-season 2026 (<= 17 games), cap minSample at 2 so 1-1 combos aren't hidden behind 2-1 combos.
-    const maxMin = state.timeframe === '2026' ? 2 : 3;
+    // For single-season view (<= 17 games), cap minSample at 2 so 1-1 combos aren't hidden behind 2-1 combos.
+    const curSeason = getCurrentSeason();
+    const maxMin = isCurrentSeasonTimeframe(state.timeframe, curSeason) ? 2 : 3;
     let minSample = 1;
     for (let cand = maxMin; cand >= 2; cand--) {
       if (rows.filter(r => r.gp >= cand).length >= 2) {
@@ -247,15 +282,26 @@
       const scoreB = (b.streakType === 'W' ? 100 : 0) + b.streakLen;
       return (scoreB - scoreA) || (b.gp - a.gp);
     })[0];
-    const topScoring = [...eligible].filter(r => r.scoredGames > 0).sort((a, b) => (b.ppg - a.ppg) || (b.gp - a.gp))[0] || best;
+    const topScoring = [...eligible].filter(r => r.scoredGames > 0).sort((a, b) => (b.ppg - a.ppg) || (b.gp - a.gp))[0] || null;
 
     const sampleHint = minSample > 1 ? `Min ${minSample} GP` : 'All GP';
+    const worstDiffStr = worst && worst.scoredGames > 0
+      ? `${worst.diff >= 0 ? '+' : ''}${worst.diff.toFixed(1)} Diff`
+      : '-- Diff';
     const worstValHtml = worst
       ? `<div class="stat-val uni-kpi-val" style="color:var(--uni-bad);">${formatRec(worst.w, worst.l, worst.t)}</div>
          <div class="uni-kpi-sub">${escHtml(worst.label)}</div>
-         <div class="uni-kpi-meta">${formatPct(worst.w, worst.l, worst.t)} Win% • ${worst.diff >= 0 ? '+' : ''}${worst.diff.toFixed(1)} Diff</div>`
+         <div class="uni-kpi-meta">${formatPct(worst.w, worst.l, worst.t)} Win% • ${worstDiffStr}</div>`
       : `<div class="stat-val uni-kpi-val" style="color:var(--text-muted);">--</div>
          <div class="uni-kpi-sub">Single Look Only</div>
+         <div class="uni-kpi-meta">${totalGamesCount} total ${totalGamesCount === 1 ? 'game' : 'games'}</div>`;
+
+    const topScoringHtml = topScoring
+      ? `<div class="stat-val uni-kpi-val" style="color:var(--accent-blue);">${topScoring.ppg.toFixed(1)} <span style="font-size:0.75rem;font-weight:700;">PPG</span></div>
+         <div class="uni-kpi-sub">${escHtml(topScoring.label)}</div>
+         <div class="uni-kpi-meta">${topScoring.diff >= 0 ? '+' : ''}${topScoring.diff.toFixed(1)} avg margin (${topScoring.gp} GP)</div>`
+      : `<div class="stat-val uni-kpi-val" style="color:var(--text-muted);">--</div>
+         <div class="uni-kpi-sub">No Scoring Data</div>
          <div class="uni-kpi-meta">${totalGamesCount} total ${totalGamesCount === 1 ? 'game' : 'games'}</div>`;
 
     kpiEl.innerHTML = `
@@ -277,9 +323,7 @@
       </div>
       <div class="stat-box uni-kpi-card">
         <div class="stat-label">Highest Scoring</div>
-        <div class="stat-val uni-kpi-val" style="color:var(--accent-blue);">${topScoring.ppg.toFixed(1)} <span style="font-size:0.75rem;font-weight:700;">PPG</span></div>
-        <div class="uni-kpi-sub">${escHtml(topScoring.label)}</div>
-        <div class="uni-kpi-meta">${topScoring.diff >= 0 ? '+' : ''}${topScoring.diff.toFixed(1)} avg margin (${topScoring.gp} GP)</div>
+        ${topScoringHtml}
       </div>
     `;
   }
@@ -362,7 +406,7 @@
     const rows = recent.map((g) => {
       const ha = g.home ? 'vs.' : '@';
       const wkLabel = g.po ? String(g.w).toUpperCase() : `W${g.w}`;
-      const resClass = g.res === 'W' ? 'result-pill-w' : (g.res === 'L' ? 'result-pill-l' : 'result-pill-w');
+      const resClass = g.res === 'W' ? 'result-pill-w' : (g.res === 'L' ? 'result-pill-l' : 'result-pill-t');
       const scoreText = (typeof g.pts === 'number' && typeof g.oppPts === 'number') ? `${g.pts}-${g.oppPts}` : '--';
       const bufSw = global.UniformSVG ? global.UniformSVG.renderSwatches(g.buf, 'Bills') : '';
       const oppSw = global.UniformSVG ? global.UniformSVG.renderSwatches(g.oppUni, g.oppName) : '';
@@ -371,7 +415,7 @@
           <span class="uni-log-when">${g.s} ${wkLabel}</span>
           <span class="uni-log-opp">${ha} ${escHtml(g.oppName || g.opp)}</span>
           <span class="uni-log-swatches">${bufSw}<span class="uni-log-vs">vs</span>${oppSw}</span>
-          <span class="uni-log-res"><span class="result-pill ${resClass}" style="font-size:0.65rem;padding:0.12rem 0.4rem;">${g.res}</span> ${scoreText}</span>
+          <span class="uni-log-res"><span class="result-pill ${resClass}" style="font-size:0.7rem;padding:0.12rem 0.4rem;">${g.res}</span> ${scoreText}</span>
         </div>
       `;
     }).join('');
@@ -413,15 +457,17 @@
 
       return `
         ${dividerHtml}
-        <tr class="uni-row ${isExp ? 'uni-row-expanded' : ''}" onclick="BillsUniforms.toggleExpand('${safeKey}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();BillsUniforms.toggleExpand('${safeKey}');}" tabindex="0" role="button" aria-expanded="${isExp}">
+        <tr class="uni-row ${isExp ? 'uni-row-expanded' : ''}" onclick="if(!event.target.closest('button'))BillsUniforms.toggleExpand('${safeKey}')">
           <td>
-            <div class="uni-cell-kit">
-              ${svg}
-              <div>
-                <div class="uni-cell-name">${escHtml(r.label)}</div>
-                ${r.sublabel ? `<div class="uni-cell-sub">${escHtml(r.sublabel)}</div>` : `<div class="uni-cell-sub">${r.gp} ${r.gp === 1 ? 'game' : 'games'} • Click for log</div>`}
+            <button type="button" class="uni-expand-btn" data-uni-key="${safeKey}" aria-expanded="${isExp}" onclick="BillsUniforms.toggleExpand('${safeKey}')">
+              <div class="uni-cell-kit">
+                ${svg}
+                <div>
+                  <div class="uni-cell-name">${escHtml(r.label)}</div>
+                  ${r.sublabel ? `<div class="uni-cell-sub">${escHtml(r.sublabel)}</div>` : `<div class="uni-cell-sub">${r.gp} ${r.gp === 1 ? 'game' : 'games'} • Click for log</div>`}
+                </div>
               </div>
-            </div>
+            </button>
           </td>
           <td class="uni-num-strong">${formatRec(r.w, r.l, r.t)}</td>
           <td class="uni-num">${formatPct(r.w, r.l, r.t)}</td>
@@ -434,7 +480,7 @@
     }).join('');
   }
 
-  function renderWardrobe2026(wardrobe) {
+  function renderWardrobe(wardrobe) {
     const el = document.getElementById('bills-uniforms-wardrobe');
     if (!el) return;
     if (!Array.isArray(wardrobe) || !wardrobe.length) {
@@ -448,10 +494,12 @@
       const svg = global.UniformSVG ? global.UniformSVG.renderKit(w.kit, { size: 'sm', isBills: true }) : '';
       const pips = Array.from({ length: totalScheduled }, (_, idx) => {
         const g = (w.games || [])[idx];
-        if (!g) return '<span class="uni-pip uni-pip-open" title="Unscheduled slot"></span>';
-        const cls = g.played ? (g.res === 'W' ? 'uni-pip-win' : 'uni-pip-loss') : 'uni-pip-sched';
+        if (!g) {
+          return '<span class="uni-pip uni-pip-open" role="img" aria-label="Unscheduled slot" title="Unscheduled slot"><span class="sr-only">Unscheduled slot</span></span>';
+        }
+        const cls = g.played ? (g.res === 'W' ? 'uni-pip-win' : (g.res === 'L' ? 'uni-pip-loss' : 'uni-pip-tie')) : 'uni-pip-sched';
         const tip = `Week ${g.week} ${g.home ? 'vs' : '@'} ${g.opp}${g.played ? ` (${g.res})` : ' (Upcoming)'}`;
-        return `<span class="uni-pip ${cls}" title="${escHtml(tip)}"></span>`;
+        return `<span class="uni-pip ${cls}" role="img" aria-label="${escHtml(tip)}" title="${escHtml(tip)}"><span class="sr-only">${escHtml(tip)}</span></span>`;
       }).join('');
 
       const schedText = (w.games || []).map(g =>
@@ -499,26 +547,45 @@
   }
 
   function syncControlsUI() {
+    const curSeason = getCurrentSeason();
     document.querySelectorAll('[data-uni-tf]').forEach(btn => {
-      btn.classList.toggle('active', btn.getAttribute('data-uni-tf') === state.timeframe);
+      const tfVal = btn.getAttribute('data-uni-tf');
+      if (tfVal === '2026' || tfVal === 'current') {
+        btn.textContent = String(curSeason);
+      }
+      const isActive = (tfVal === state.timeframe) ||
+        ((tfVal === '2026' || tfVal === 'current') && isCurrentSeasonTimeframe(state.timeframe, curSeason));
+      btn.classList.toggle('active', isActive);
+      btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
     });
     document.querySelectorAll('[data-uni-gt]').forEach(btn => {
-      btn.classList.toggle('active', btn.getAttribute('data-uni-gt') === state.gameType);
+      const isActive = btn.getAttribute('data-uni-gt') === state.gameType;
+      btn.classList.toggle('active', isActive);
+      btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
     });
     document.querySelectorAll('[data-uni-grp]').forEach(btn => {
-      btn.classList.toggle('active', btn.getAttribute('data-uni-grp') === state.grouping);
+      const isActive = btn.getAttribute('data-uni-grp') === state.grouping;
+      btn.classList.toggle('active', isActive);
+      btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
     });
     document.querySelectorAll('[data-uni-mode]').forEach(btn => {
-      btn.classList.toggle('active', btn.getAttribute('data-uni-mode') === state.mode);
+      const isActive = btn.getAttribute('data-uni-mode') === state.mode;
+      btn.classList.toggle('active', isActive);
+      btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
     });
     const grpWrap = document.getElementById('bills-uni-grouping-wrap');
     if (grpWrap) {
       grpWrap.style.display = state.timeframe === 'all' ? 'inline-flex' : 'none';
     }
+    const wardrobeHeading = document.getElementById('bills-wardrobe-heading');
+    if (wardrobeHeading) {
+      wardrobeHeading.textContent = `${curSeason} Special Wardrobe Tracker`;
+    }
   }
 
   function renderAll() {
     if (!state.data) return;
+    const curSeason = getCurrentSeason();
     syncControlsUI();
     populateOpponentDropdown(state.data.games);
 
@@ -539,7 +606,7 @@
     const kpiSource = (state.mode === 'style' || state.mode === 'opponent') ? tableRows : comboRows;
     renderKpis(kpiSource, filtered.length);
     renderTable(tableRows);
-    renderWardrobe2026(state.data.wardrobe2026);
+    renderWardrobe(state.data[`wardrobe${curSeason}`] || state.data.wardrobe || state.data.wardrobe2026);
   }
 
   async function ensureLoaded() {
@@ -552,7 +619,7 @@
 
     const tbody = document.getElementById('bills-uniforms-tbody');
     if (tbody) {
-      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:1.5rem;">Loading Buffalo Bills uniform history (1960–2026)...</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:1.5rem;">Loading Buffalo Bills uniform history (1960–Present)...</td></tr>';
     }
 
     try {
@@ -564,7 +631,7 @@
     } catch (err) {
       state.error = err.message;
       if (tbody) {
-        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#f87171;padding:1.5rem;">Unable to load uniform archive (${escHtml(err.message)}).</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--uni-bad, #f87171);padding:1.5rem;">Unable to load uniform archive (${escHtml(err.message)}).</td></tr>`;
       }
     } finally {
       state.loading = false;
@@ -606,6 +673,15 @@
   function toggleExpand(key) {
     state.expandedKey = (state.expandedKey === key) ? null : key;
     renderAll();
+    if (typeof document !== 'undefined') {
+      const btns = document.querySelectorAll('.uni-expand-btn[data-uni-key]');
+      for (const btn of btns) {
+        if (btn.getAttribute('data-uni-key') === key) {
+          btn.focus();
+          break;
+        }
+      }
+    }
   }
 
   global.BillsUniforms = {
