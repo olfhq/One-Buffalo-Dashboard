@@ -1,11 +1,11 @@
 /* ==========================================================================
    ONE BUFFALO DASHBOARD — SHARED DESIGN SYSTEM & CANNED THEMES
-   Shared across index.html, bills.html, and sabres.html
+   Shared across index.html, bills.html, sabres.html, and bandits.html
    Controlled globally via <html data-theme="...">
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   THEME DEFINITIONS: 8 CANNED THEMES
+   THEME DEFINITIONS: 10 CANNED THEMES
    -------------------------------------------------------------------------- */
 
 /* 1. REGULAR (Default Modern Industrial Command Center) */
@@ -24,10 +24,15 @@ html[data-theme="regular"],
   --accent-blue: #38bdf8;
   --accent-gold: #FCB514;
   --accent-green: #10b981;
+  --accent-pill-ink: #090d16;
+  --status-good: #34d399;
+  --status-warn: #fbbf24;
+  --status-bad: #f87171;
+  --status-info: #38bdf8;
+  --status-purple: #c084fc;
   --text-main: #f3f4f6;
   --text-muted: #94a3b8;
   --focus-ring: #38bdf8;
-  --theme-color: #080a0f;
 
   /* Legacy Variable Aliases for 100% Backward Compatibility */
   --bg-dark: var(--bg-canvas);
@@ -55,14 +60,13 @@ html[data-theme="goathead"],
   --font-display: 'Barlow Condensed', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-data: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --bills-accent: #C60C30;
-  --sabres-accent: #C60C30;
+  --sabres-accent: #ff4d6d;
   --accent-blue: #e2e8f0;
-  --accent-gold: #C60C30;
+  --accent-gold: #ff4d6d;
   --accent-green: #10b981;
   --text-main: #f8fafc;
   --text-muted: #9ca3af;
   --focus-ring: #C60C30;
-  --theme-color: #060606;
 
   --bg-dark: var(--bg-canvas);
   --card-bg: var(--surface-card);
@@ -71,7 +75,7 @@ html[data-theme="goathead"],
   --bills-blue: #00338D;
   --bills-red: #C60C30;
   --sabres-blue: #1c1c1c;
-  --sabres-gold: #C60C30;
+  --sabres-gold: #ff4d6d;
 }
 
 /* 3. THE-AUD-ERA & HERITAGE (Paired 1970s Electric Blue Bills + French Connection Aud Gold) */
@@ -94,7 +98,6 @@ html[data-theme="heritage"],
   --text-main: #fefce8;
   --text-muted: #93c5fd;
   --focus-ring: #facc15;
-  --theme-color: #051329;
 
   --bg-dark: var(--bg-canvas);
   --card-bg: var(--surface-card);
@@ -124,7 +127,6 @@ html[data-theme="snow-game"],
   --text-main: #f0f9ff;
   --text-muted: #7dd3fc;
   --focus-ring: #67e8f9;
-  --theme-color: #060f1c;
 
   --bg-dark: var(--bg-canvas);
   --card-bg: var(--surface-card);
@@ -154,7 +156,6 @@ html[data-theme="gameday"],
   --text-main: #ffffff;
   --text-muted: #94a3b8;
   --focus-ring: #ef4444;
-  --theme-color: #020617;
 
   --bg-dark: var(--bg-canvas);
   --card-bg: var(--surface-card);
@@ -184,7 +185,6 @@ html[data-theme="halloween"],
   --text-main: #faf5ff;
   --text-muted: #c084fc;
   --focus-ring: #ea580c;
-  --theme-color: #09050e;
 
   --bg-dark: var(--bg-canvas);
   --card-bg: var(--surface-card);
@@ -214,7 +214,6 @@ html[data-theme="thanksgiving"],
   --text-main: #fef3c7;
   --text-muted: #c49a6c;
   --focus-ring: #f59e0b;
-  --theme-color: #150a04;
 
   --bg-dark: var(--bg-canvas);
   --card-bg: var(--surface-card);
@@ -226,7 +225,7 @@ html[data-theme="thanksgiving"],
   --sabres-gold: #f59e0b;
 }
 
-/* 7. CHRISTMAS (Holiday Showcase & World Juniors Evergreen) */
+/* 8. CHRISTMAS (Holiday Showcase & World Juniors Evergreen) */
 html[data-theme="christmas"],
 [data-theme="christmas"] {
   --bg-canvas: #121C29;
@@ -244,7 +243,6 @@ html[data-theme="christmas"],
   --text-main: #F1F5F9;
   --text-muted: #94A8C0;
   --focus-ring: #FFD166;
-  --theme-color: #121C29;
 
   --bg-dark: var(--bg-canvas);
   --card-bg: var(--surface-card);
@@ -256,7 +254,7 @@ html[data-theme="christmas"],
   --sabres-gold: #FFD166;
 }
 
-/* 8. NEW-YEARS (NYE Countdown & Winter Gala Champagne Onyx) */
+/* 9. NEW-YEARS (NYE Countdown & Winter Gala Champagne Onyx) */
 html[data-theme="new-years"],
 [data-theme="new-years"] {
   --bg-canvas: #0a0907;
@@ -274,7 +272,6 @@ html[data-theme="new-years"],
   --text-main: #fffbeb;
   --text-muted: #d5c7a3;
   --focus-ring: #d4af37;
-  --theme-color: #0a0907;
 
   --bg-dark: var(--bg-canvas);
   --card-bg: var(--surface-card);
@@ -286,7 +283,7 @@ html[data-theme="new-years"],
   --sabres-gold: #fef08a;
 }
 
-/* 9. BANDITS-JERSEY (Buffalo Bandits Diagonal Chest Theme — Blaze Orange, White Sash, Jet Black, Zero Logo/Numbers) */
+/* 10. BANDITS-JERSEY (Buffalo Bandits Diagonal Chest Theme — Blaze Orange, White Sash, Jet Black, Zero Logo/Numbers) */
 html[data-theme="bandits-jersey"],
 [data-theme="bandits-jersey"] {
   --bg-canvas: #08080a;
@@ -305,7 +302,6 @@ html[data-theme="bandits-jersey"],
   --text-main: #f8fafc;
   --text-muted: #b8b8c2;
   --focus-ring: #ff671f;
-  --theme-color: #08080a;
 
   --bg-dark: var(--bg-canvas);
   --card-bg: var(--surface-card);
@@ -321,7 +317,7 @@ html[data-theme="bandits-jersey"],
 /* --------------------------------------------------------------------------
    INDEPENDENT TEAM OVERRIDES & DEDICATED HUB PAGE THEMES
    Applied via [data-team-theme="..."] on index.html cards
-   and html[data-theme="..."] on bills.html / sabres.html
+   and html[data-theme="..."] on bills.html / sabres.html / bandits.html
    -------------------------------------------------------------------------- */
 
 /* BILLS: RED-HELMET (1990s AFC Championship Era) */
@@ -329,15 +325,17 @@ html[data-theme="bandits-jersey"],
 html[data-theme="red-helmet"] {
   --bills-accent: #C60C30;
   --bills-blue: #00338D;
+  --bills-red: #C60C30;
   --focus-ring: #C60C30;
-  --card-border: #7f1d1d;
   --border-subtle: #7f1d1d;
   --surface-card: #0f172a;
   --surface-inset: #090e1a;
+  --card-bg: var(--surface-card);
+  --card-inner: var(--surface-inset);
+  --card-border: var(--border-subtle);
 }
 html[data-theme="red-helmet"] {
   --bg-canvas: #060b14;
-  --theme-color: #060b14;
 }
 [data-team-theme="red-helmet"].card:hover,
 html[data-theme="red-helmet"] .card:hover {
@@ -351,14 +349,15 @@ html[data-theme="standing-buffalo"] {
   --bills-accent: #00539B;
   --bills-blue: #00539B;
   --focus-ring: #38bdf8;
-  --card-border: #1e3a8a;
   --border-subtle: #1e3a8a;
   --surface-card: #0c1f38;
   --surface-inset: #071324;
+  --card-bg: var(--surface-card);
+  --card-inner: var(--surface-inset);
+  --card-border: var(--border-subtle);
 }
 html[data-theme="standing-buffalo"] {
   --bg-canvas: #05101f;
-  --theme-color: #05101f;
 }
 [data-team-theme="standing-buffalo"].card:hover,
 html[data-theme="standing-buffalo"] .card:hover {
@@ -374,6 +373,12 @@ html[data-theme="cold-front"] {
   --bills-red: #00338D;
   --accent-blue: #1d4ed8;
   --accent-gold: #64748b;
+  --accent-pill-ink: #ffffff;
+  --status-good: #047857;
+  --status-warn: #b45309;
+  --status-bad: #b91c1c;
+  --status-info: #0369a1;
+  --status-purple: #7e22ce;
   --focus-ring: #00338D;
   --card-border: #00338D;
   --border-subtle: #94a3b8;
@@ -386,7 +391,6 @@ html[data-theme="cold-front"] {
 }
 html[data-theme="cold-front"] {
   --bg-canvas: #e2e8f0;
-  --theme-color: #e2e8f0;
 }
 [data-team-theme="cold-front"].card-bills,
 html[data-theme="cold-front"] .card {
@@ -401,8 +405,14 @@ html[data-theme="cold-front"] .card {
     linear-gradient(165deg, rgba(255, 255, 255, 0.96) 0%, rgba(241, 245, 249, 0.94) 55%, rgba(226, 232, 240, 0.95) 100%) !important;
   background-size: 340px 140px, 340px 140px, 340px 140px, 340px 140px, 100% 100% !important;
   border: 2px solid #00338D !important;
-  box-shadow: 0 10px 26px rgba(0, 51, 141, 0.18), inset 0 0 0 2px #cbd5e1, inset 0 1px 0 #ffffff !important;
+  box-shadow: 0 10px 26px rgba(0, 51, 141, 0.18), inset 0 0 0 2px #cbd5e1, inset 0 1px 0 #ffffff;
   color: #09152b;
+}
+[data-team-theme="cold-front"].card-bills.card-live-border,
+html[data-theme="cold-front"] .card.card-live-border,
+html[data-theme="cold-front"] .pinned-bills-card.card-live-border {
+  border-color: #059669 !important;
+  box-shadow: 0 10px 28px -5px rgba(5, 150, 105, 0.32), inset 0 0 0 2px #a7f3d0;
 }
 [data-team-theme="cold-front"].card-bills::before,
 html[data-theme="cold-front"] .card::before {
@@ -444,6 +454,19 @@ html[data-theme="cold-front"] .countdown-val,
 html[data-theme="cold-front"] .stat-val {
   color: #00338D !important;
 }
+[data-team-theme="cold-front"] .countdown-val.is-live,
+html[data-theme="cold-front"] .countdown-val.is-live,
+[data-team-theme="cold-front"] .live-score-highlight,
+html[data-theme="cold-front"] .live-score-highlight,
+html[data-theme="cold-front"] .game-status-live {
+  color: #047857 !important;
+}
+[data-team-theme="cold-front"] .live-pulse-badge,
+html[data-theme="cold-front"] .live-pulse-badge {
+  background: #d1fae5 !important;
+  color: #065f46 !important;
+  border-color: #059669 !important;
+}
 [data-team-theme="cold-front"].card-bills .matchup-opp,
 html[data-theme="cold-front"] .matchup-opp,
 html[data-theme="cold-front"] .intel-col-opp,
@@ -479,6 +502,14 @@ html[data-theme="cold-front"] .stakes-banner {
   background: rgba(255, 255, 255, 0.85) !important;
   border: 1.5px solid #00338D !important;
 }
+[data-team-theme="cold-front"].card-bills .stakes-bottom-row,
+html[data-theme="cold-front"] .stakes-bottom-row,
+html[data-theme="cold-front"] .pinned-header-bar,
+html[data-theme="cold-front"] .score-card-header,
+html[data-theme="cold-front"] .injury-meta-row,
+html[data-theme="cold-front"] .intel-table td {
+  border-color: #cbd5e1;
+}
 [data-team-theme="cold-front"].card-bills .tv-badge,
 html[data-theme="cold-front"] .tv-badge {
   background: #e0ecff !important;
@@ -487,7 +518,25 @@ html[data-theme="cold-front"] .tv-badge {
 }
 [data-team-theme="cold-front"].card-bills .win-chance-value,
 html[data-theme="cold-front"] .win-chance-value {
-  color: #047857 !important;
+  color: var(--status-good);
+}
+[data-team-theme="cold-front"] .win-chance-value[style*="34d399"],
+[data-team-theme="cold-front"] .win-chance-value[style*="rgb(52, 211, 153)"],
+html[data-theme="cold-front"] .win-chance-value[style*="34d399"],
+html[data-theme="cold-front"] .win-chance-value[style*="rgb(52, 211, 153)"] {
+  color: var(--status-good) !important;
+}
+[data-team-theme="cold-front"] .win-chance-value[style*="fbbf24"],
+[data-team-theme="cold-front"] .win-chance-value[style*="rgb(251, 191, 36)"],
+html[data-theme="cold-front"] .win-chance-value[style*="fbbf24"],
+html[data-theme="cold-front"] .win-chance-value[style*="rgb(251, 191, 36)"] {
+  color: var(--status-warn) !important;
+}
+[data-team-theme="cold-front"] .win-chance-value[style*="f87171"],
+[data-team-theme="cold-front"] .win-chance-value[style*="rgb(248, 113, 113)"],
+html[data-theme="cold-front"] .win-chance-value[style*="f87171"],
+html[data-theme="cold-front"] .win-chance-value[style*="rgb(248, 113, 113)"] {
+  color: var(--status-bad) !important;
 }
 [data-team-theme="cold-front"].card-bills .pill-win,
 html[data-theme="cold-front"] .pill-win {
@@ -502,7 +551,8 @@ html[data-theme="cold-front"] .pill-loss {
   border-color: #94a3b8 !important;
 }
 [data-team-theme="cold-front"].card-bills .pill-swing,
-html[data-theme="cold-front"] .pill-swing {
+html[data-theme="cold-front"] .pill-swing,
+html[data-theme="cold-front"] .pill-chance {
   background: #dbeafe !important;
   color: #00338D !important;
   border-color: #93c5fd !important;
@@ -517,11 +567,25 @@ html[data-theme="cold-front"] .pill-swing {
   background: linear-gradient(135deg, #00266b 0%, #1e40af 70%, #334155 100%) !important;
   border-color: #00338D !important;
 }
+html[data-theme="cold-front"] .hub-switcher {
+  background: #ffffff !important;
+  border-color: #94a3b8 !important;
+  box-shadow: 0 2px 6px rgba(0, 51, 141, 0.08);
+}
+html[data-theme="cold-front"] .tab-bar {
+  background: #ffffff !important;
+  border-color: #94a3b8 !important;
+}
 html[data-theme="cold-front"] .back-nav-btn,
 html[data-theme="cold-front"] .tab-btn,
 html[data-theme="cold-front"] .slate-filter-btn,
 html[data-theme="cold-front"] .hub-pill {
   color: #1e293b;
+}
+html[data-theme="cold-front"] .hub-pill:hover:not(.active),
+html[data-theme="cold-front"] .tab-btn:hover:not(.active) {
+  color: #00338D !important;
+  background: #dbeafe !important;
 }
 html[data-theme="cold-front"] .back-nav-btn {
   background: linear-gradient(135deg, #00338D 0%, #1d4ed8 65%, #475569 100%) !important;
@@ -548,19 +612,49 @@ html[data-theme="cold-front"] .score-team-name,
 html[data-theme="cold-front"] .pinned-title-group,
 html[data-theme="cold-front"] .pinned-matchup-title,
 html[data-theme="cold-front"] .window-title,
-html[data-theme="cold-front"] .schedule-opp,
 html[data-theme="cold-front"] .schedule-opp-line,
 html[data-theme="cold-front"] .result-score,
-html[data-theme="cold-front"] .opp-col-header .injury-column-name,
-html[data-theme="cold-front"] .live-radar-title {
+html[data-theme="cold-front"] .opp-col-header .injury-column-name {
   color: #09152b !important;
 }
 html[data-theme="cold-front"] .injury-condition-text,
 html[data-theme="cold-front"] .pinned-records-sub,
 html[data-theme="cold-front"] .schedule-ha-tag,
-html[data-theme="cold-front"] .score-team-record,
-html[data-theme="cold-front"] .live-radar-date {
+html[data-theme="cold-front"] .score-team-record {
   color: #334155 !important;
+}
+html[data-theme="cold-front"] .live-radar-banner .live-radar-date {
+  color: #cbd5e1 !important;
+}
+html[data-theme="cold-front"] .live-radar-banner .live-pulse-badge {
+  background: rgba(16, 185, 129, 0.22) !important;
+  color: #34d399 !important;
+  border-color: rgba(52, 211, 153, 0.55) !important;
+}
+html[data-theme="cold-front"] .live-radar-banner .pill-chance {
+  background: rgba(56, 189, 248, 0.2) !important;
+  color: #7dd3fc !important;
+  border-color: rgba(56, 189, 248, 0.45) !important;
+}
+html[data-theme="cold-front"] .pinned-countdown-wrap,
+html[data-theme="cold-front"] #pinned-bills-countdown,
+html[data-theme="cold-front"] #bills-pinned-countdown {
+  color: #00338D !important;
+}
+html[data-theme="cold-front"] .pinned-countdown-wrap.is-live,
+html[data-theme="cold-front"] #pinned-bills-countdown.is-live,
+html[data-theme="cold-front"] #bills-pinned-countdown.is-live {
+  color: #047857 !important;
+}
+html[data-theme="cold-front"] .clinch-alert-box {
+  background: #eef2f7 !important;
+  border-color: #cbd5e1 !important;
+  color: #334155 !important;
+}
+html[data-theme="cold-front"] .clinch-alert-active {
+  background: #fef3c7 !important;
+  border-color: #d97706 !important;
+  color: #92400e !important;
 }
 html[data-theme="cold-front"] .schedule-ha-tag {
   background: #e2e8f0 !important;
@@ -573,12 +667,109 @@ html[data-theme="cold-front"] .intel-col-buf,
 html[data-theme="cold-front"] .buf-col-header .injury-column-name {
   color: #00338D !important;
 }
+html[data-theme="cold-front"] .intel-table td.intel-edge-win {
+  color: #09152b !important;
+  background: rgba(0, 51, 141, 0.08) !important;
+}
+html[data-theme="cold-front"] .intel-table td.intel-col-buf.intel-edge-win {
+  color: #00338D !important;
+  background: #e0ecff !important;
+}
+html[data-theme="cold-front"] .intel-table td.intel-col-opp.intel-edge-win {
+  color: #047857 !important;
+  background: #ecfdf5 !important;
+}
+html[data-theme="cold-front"] .intel-table td.intel-col-trailing {
+  color: #475569 !important;
+}
+html[data-theme="cold-front"] .intel-edge-badge {
+  background: #dbeafe !important;
+  color: #00338D !important;
+  border-color: #93c5fd !important;
+}
+html[data-theme="cold-front"] .intel-col-opp .intel-edge-badge {
+  background: #d1fae5 !important;
+  color: #065f46 !important;
+  border-color: #6ee7b7 !important;
+}
+html[data-theme="cold-front"] .availability-badge,
+html[data-theme="cold-front"] .injury-column-count {
+  background: #e2e8f0 !important;
+  color: #334155 !important;
+  border-color: #cbd5e1 !important;
+}
+html[data-theme="cold-front"] .injury-column-header {
+  background: #eef2f7 !important;
+  border-color: #cbd5e1 !important;
+}
+html[data-theme="cold-front"] .injury-empty-card {
+  background: #eef2f7 !important;
+  border-color: #94a3b8 !important;
+  color: #334155 !important;
+}
+html[data-theme="cold-front"] .injury-team-badge {
+  background: #e2e8f0 !important;
+  color: #1e293b !important;
+  border-color: #cbd5e1 !important;
+}
+html[data-theme="cold-front"] .injury-team-badge.team-buf {
+  background: #dbeafe !important;
+  color: #00338D !important;
+  border-color: #93c5fd !important;
+}
+html[data-theme="cold-front"] .injury-stat-chip {
+  background: #e0f2fe !important;
+  color: #0369a1 !important;
+  border-color: #7dd3fc !important;
+}
+html[data-theme="cold-front"] .injury-starter-tag {
+  color: #0369a1 !important;
+}
+html[data-theme="cold-front"] .injury-card.status-probable { --status-accent: #0369a1; }
+html[data-theme="cold-front"] .injury-card.status-questionable { --status-accent: #b45309; }
+html[data-theme="cold-front"] .injury-card.status-active { --status-accent: #047857; }
+html[data-theme="cold-front"] .injury-card.status-out { --status-accent: #b91c1c; }
+html[data-theme="cold-front"] .injury-card.status-suspension { --status-accent: #7e22ce; }
+html[data-theme="cold-front"] .pill-probable {
+  background: #e0f2fe !important;
+  color: #0369a1 !important;
+  border-color: #7dd3fc !important;
+}
+html[data-theme="cold-front"] .pill-probable .status-dot { background: #0369a1 !important; box-shadow: none !important; }
+html[data-theme="cold-front"] .pill-questionable {
+  background: #fef3c7 !important;
+  color: #92400e !important;
+  border-color: #fcd34d !important;
+}
+html[data-theme="cold-front"] .pill-questionable .status-dot { background: #b45309 !important; box-shadow: none !important; }
+html[data-theme="cold-front"] .pill-out {
+  background: #fee2e2 !important;
+  color: #991b1b !important;
+  border-color: #fca5a5 !important;
+}
+html[data-theme="cold-front"] .pill-out .status-dot { background: #b91c1c !important; box-shadow: none !important; }
+html[data-theme="cold-front"] .pill-active {
+  background: #d1fae5 !important;
+  color: #065f46 !important;
+  border-color: #6ee7b7 !important;
+}
+html[data-theme="cold-front"] .pill-active .status-dot { background: #047857 !important; box-shadow: none !important; }
+html[data-theme="cold-front"] .pill-suspension {
+  background: #f3e8ff !important;
+  color: #6b21a8 !important;
+  border-color: #d8b4fe !important;
+}
+html[data-theme="cold-front"] .pill-suspension .status-dot { background: #7e22ce !important; box-shadow: none !important; }
 html[data-theme="cold-front"] .injury-card,
 html[data-theme="cold-front"] .context-card,
 html[data-theme="cold-front"] .score-card,
 html[data-theme="cold-front"] .schedule-card {
   background: #ffffff !important;
   border-color: #cbd5e1 !important;
+}
+html[data-theme="cold-front"] footer {
+  color: #334155 !important;
+  opacity: 1 !important;
 }
 html[data-theme="cold-front"] .schedule-card.schedule-card-next {
   background: linear-gradient(135deg, rgba(0, 51, 141, 0.08), #ffffff) !important;
@@ -778,18 +969,21 @@ html[data-theme="cold-front"] .card:hover {
 /* SABRES: GOATHEAD (1990s Black & Red Era) */
 [data-team-theme="goathead"],
 html[data-theme="goathead"] {
-  --sabres-accent: #C60C30;
+  --sabres-accent: #ff4d6d;
+  --sabres-gold: #ff4d6d;
+  --accent-gold: #ff4d6d;
   --sabres-blue: #1c1c1c;
   --focus-ring: #C60C30;
-  --card-border: #2a2a2a;
   --border-subtle: #2a2a2a;
   --surface-card: #121212;
   --surface-inset: #0a0a0a;
-  --radius-card: 3px;
+  --card-bg: var(--surface-card);
+  --card-inner: var(--surface-inset);
+  --card-border: var(--border-subtle);
+  --radius-card: 6px;
 }
 html[data-theme="goathead"] {
   --bg-canvas: #060606;
-  --theme-color: #060606;
 }
 [data-team-theme="goathead"].card:hover,
 html[data-theme="goathead"] .card:hover {
@@ -801,17 +995,19 @@ html[data-theme="goathead"] .card:hover {
 [data-team-theme="french-connection"],
 html[data-theme="french-connection"] {
   --sabres-accent: #FCB514;
+  --sabres-gold: #FCB514;
   --sabres-blue: #00205B;
   --focus-ring: #FCB514;
-  --card-border: #1d3d75;
   --border-subtle: #1d3d75;
   --surface-card: #0c234b;
   --surface-inset: #071835;
+  --card-bg: var(--surface-card);
+  --card-inner: var(--surface-inset);
+  --card-border: var(--border-subtle);
   --radius-card: 14px;
 }
 html[data-theme="french-connection"] {
   --bg-canvas: #051329;
-  --theme-color: #051329;
 }
 [data-team-theme="french-connection"].card:hover,
 html[data-theme="french-connection"] .card:hover {
@@ -822,7 +1018,15 @@ html[data-theme="french-connection"] .card:hover {
 /* TEAM OVERRIDE: GAMEDAY */
 [data-team-theme="gameday"].card-bills {
   --bills-accent: #ef4444;
-  --card-border: #991b1b;
+  --bills-red: #ef4444;
+  --surface-card: #0f172a;
+  --surface-inset: #090e1a;
+  --border-subtle: #991b1b;
+  --card-bg: var(--surface-card);
+  --card-inner: var(--surface-inset);
+  --card-border: var(--border-subtle);
+  --text-main: #ffffff;
+  --text-muted: #94a3b8;
   --focus-ring: #ef4444;
 }
 [data-team-theme="gameday"].card-bills:hover {
@@ -832,7 +1036,15 @@ html[data-theme="french-connection"] .card:hover {
 
 [data-team-theme="gameday"].card-sabres {
   --sabres-accent: #38bdf8;
-  --card-border: #0369a1;
+  --sabres-gold: #38bdf8;
+  --surface-card: #0f172a;
+  --surface-inset: #090e1a;
+  --border-subtle: #0369a1;
+  --card-bg: var(--surface-card);
+  --card-inner: var(--surface-inset);
+  --card-border: var(--border-subtle);
+  --text-main: #ffffff;
+  --text-muted: #94a3b8;
   --focus-ring: #38bdf8;
 }
 [data-team-theme="gameday"].card-sabres:hover {
@@ -840,24 +1052,57 @@ html[data-theme="french-connection"] .card:hover {
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 16px rgba(56, 189, 248, 0.35) !important;
 }
 
-/* TEAM OVERRIDE: REGULAR */
+/* TEAM OVERRIDE: REGULAR (Full Token Reset to Prevent Global Theme Leakage) */
+[data-team-theme="regular"] {
+  --bg-canvas: #080a0f;
+  --surface-card: #141c2c;
+  --surface-inset: #0d1422;
+  --border-subtle: #1f2c44;
+  --radius-card: 10px;
+  --bills-accent: #00338D;
+  --sabres-accent: #FCB514;
+  --bandits-accent: #ff671f;
+  --accent-blue: #38bdf8;
+  --accent-gold: #FCB514;
+  --accent-green: #10b981;
+  --accent-pill-ink: #090d16;
+  --status-good: #34d399;
+  --status-warn: #fbbf24;
+  --status-bad: #f87171;
+  --status-info: #38bdf8;
+  --status-purple: #c084fc;
+  --text-main: #f3f4f6;
+  --text-muted: #94a3b8;
+  --focus-ring: #38bdf8;
+  --bg-dark: var(--bg-canvas);
+  --card-bg: var(--surface-card);
+  --card-inner: var(--surface-inset);
+  --card-border: var(--border-subtle);
+  --bills-blue: var(--bills-accent);
+  --bills-red: #C60C30;
+  --sabres-blue: #002654;
+  --sabres-gold: var(--sabres-accent);
+  --bandits-orange: #ff671f;
+  --bandits-purple: #6d28d9;
+}
 [data-team-theme="regular"].card-bills {
   --bills-accent: #00338D;
-  --card-border: #1f2c44;
   --focus-ring: #38bdf8;
 }
 [data-team-theme="regular"].card-sabres {
   --sabres-accent: #FCB514;
-  --card-border: #1f2c44;
   --focus-ring: #38bdf8;
 }
 
 /* TEAM THEME: THANKSGIVING */
 [data-team-theme="thanksgiving"].card-bills {
   --bills-accent: #be123c !important;
-  --card-border: #9f1239 !important;
   --border-subtle: #9f1239 !important;
   --surface-card: #230d14 !important;
+  --surface-inset: #180c05 !important;
+  --card-bg: var(--surface-card) !important;
+  --card-inner: var(--surface-inset) !important;
+  --card-border: var(--border-subtle) !important;
   --focus-ring: #be123c !important;
 }
 [data-team-theme="thanksgiving"].card-bills:hover {
@@ -867,9 +1112,12 @@ html[data-theme="french-connection"] .card:hover {
 
 [data-team-theme="thanksgiving"].card-sabres {
   --sabres-accent: #f59e0b !important;
-  --card-border: #78350f !important;
   --border-subtle: #78350f !important;
   --surface-card: #261407 !important;
+  --surface-inset: #180c05 !important;
+  --card-bg: var(--surface-card) !important;
+  --card-inner: var(--surface-inset) !important;
+  --card-border: var(--border-subtle) !important;
   --focus-ring: #f59e0b !important;
 }
 [data-team-theme="thanksgiving"].card-sabres:hover {
@@ -879,12 +1127,18 @@ html[data-theme="french-connection"] .card:hover {
 
 [data-team-theme="regular"].card-bandits {
   --bandits-accent: #ff671f;
-  --card-border: #1f2c44;
   --focus-ring: #ff671f;
 }
 [data-team-theme="gameday"].card-bandits {
   --bandits-accent: #ff671f;
-  --card-border: #9a3412;
+  --surface-card: #0f172a;
+  --surface-inset: #090e1a;
+  --border-subtle: #9a3412;
+  --card-bg: var(--surface-card);
+  --card-inner: var(--surface-inset);
+  --card-border: var(--border-subtle);
+  --text-main: #ffffff;
+  --text-muted: #94a3b8;
   --focus-ring: #ff671f;
 }
 [data-team-theme="gameday"].card-bandits:hover {
@@ -893,9 +1147,12 @@ html[data-theme="french-connection"] .card:hover {
 }
 [data-team-theme="thanksgiving"].card-bandits {
   --bandits-accent: #f97316 !important;
-  --card-border: #9a3412 !important;
   --border-subtle: #9a3412 !important;
   --surface-card: #241108 !important;
+  --surface-inset: #180c05 !important;
+  --card-bg: var(--surface-card) !important;
+  --card-inner: var(--surface-inset) !important;
+  --card-border: var(--border-subtle) !important;
   --focus-ring: #f97316 !important;
 }
 [data-team-theme="thanksgiving"].card-bandits:hover {
@@ -998,14 +1255,13 @@ html[data-theme="bandits-jersey"] .card:not([data-team-theme]) .opp-pct {
 [data-team-theme="bandits-jersey"] .dist-fill-bills,
 [data-team-theme="bandits-jersey"] .dist-fill-sabres,
 html[data-theme="bandits-jersey"] .card:not([data-team-theme]) .dist-fill-bills,
-html[data-theme="bandits-jersey"] .card:not([data-team-theme]) .dist-fill-sabres,
-html[data-theme="bandits-jersey"] .card:not([data-team-theme]) .dist-fill-bandits {
+html[data-theme="bandits-jersey"] .card:not([data-team-theme]) .dist-fill-sabres {
   background: linear-gradient(90deg, #e04e10 0%, #ff671f 68%, #f8fafc 100%) !important;
 }
 
 [data-team-theme="bandits-jersey"] .hub-link-btn,
 html[data-theme="bandits-jersey"] .card:not([data-team-theme]) .hub-link-btn {
-  background: linear-gradient(135deg, #e04e10 0%, #b83706 58%, #16161a 100%) !important;
+  background: linear-gradient(135deg, #c2410c 0%, #9a3412 58%, #16161a 100%) !important;
   border: 1px solid rgba(248, 250, 252, 0.35) !important;
   color: #ffffff !important;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45) !important;
@@ -1013,7 +1269,7 @@ html[data-theme="bandits-jersey"] .card:not([data-team-theme]) .hub-link-btn {
 
 [data-team-theme="bandits-jersey"] .hub-link-btn:hover,
 html[data-theme="bandits-jersey"] .card:not([data-team-theme]) .hub-link-btn:hover {
-  background: linear-gradient(135deg, #ff671f 0%, #d9480f 60%, #1c1c22 100%) !important;
+  background: linear-gradient(135deg, #d9480f 0%, #b83706 60%, #1c1c22 100%) !important;
   border-color: #ffffff !important;
   box-shadow: 0 6px 18px rgba(255, 103, 31, 0.35) !important;
 }
@@ -1040,7 +1296,7 @@ body {
 }
 
 /* Ensure content sits cleanly above atmospheric ambient layers */
-.card, header, nav, .tab-content, .slate-toolbar, .hub-pills, .meta-bar {
+.card, header, nav, footer, .tab-content, .slate-accordion-toolbar, .hub-switcher, .meta-bar {
   position: relative;
   z-index: 1;
 }
@@ -1078,7 +1334,9 @@ h1, h2, h3, .section-subtitle, .matchup-opp, .pinned-matchup-title {
 .card {
   border-radius: var(--radius-card) !important;
   background: var(--surface-card) !important;
-  border-color: var(--border-subtle) !important;
+  border-right-color: var(--border-subtle);
+  border-bottom-color: var(--border-subtle);
+  border-left-color: var(--border-subtle);
   animation: card-bootup 0.35s cubic-bezier(0.16, 1, 0.3, 1) backwards;
   transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
               box-shadow 0.22s ease,
@@ -1094,13 +1352,18 @@ h1, h2, h3, .section-subtitle, .matchup-opp, .pinned-matchup-title {
 
 /* KEYBOARD FOCUS & WAI-ARIA ACCESSIBILITY */
 .tab-btn:focus-visible,
+.month-pill:focus-visible,
 .slate-filter-btn:focus-visible,
 .slate-toolbar-btn:focus-visible,
 .slate-accordion-header:focus-visible,
 .hub-link-btn:focus-visible,
 .back-nav-btn:focus-visible,
 .hub-pill:focus-visible,
-.live-radar-link:focus-visible {
+.live-radar-link:focus-visible,
+.uni-pill-btn:focus-visible,
+.uni-row:focus-visible,
+.uni-intel-link:focus-visible,
+.uni-opp-select:focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
 }
@@ -1126,45 +1389,9 @@ button,
   contain-intrinsic-size: auto 76px;
 }
 
-.slate-accordion-section {
+.slate-accordion-group {
   content-visibility: auto;
   contain-intrinsic-size: auto 240px;
-}
-
-/* LIVE GAME INDICATOR PULSES */
-.live-dot {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background-color: #10b981;
-  box-shadow: 0 0 8px #10b981;
-  animation: liveDotPulse 1.2s infinite ease-in-out;
-  vertical-align: middle;
-  margin-right: 4px;
-}
-
-@keyframes liveDotPulse {
-  0%, 100% {
-    transform: scale(1);
-    opacity: 1;
-  }
-  50% {
-    transform: scale(1.35);
-    opacity: 0.55;
-  }
-}
-
-.live-pulse-badge {
-  background: rgba(16, 185, 129, 0.18) !important;
-  color: #34d399 !important;
-  border: 1px solid rgba(16, 185, 129, 0.45) !important;
-  font-weight: 800 !important;
-}
-
-.card-live-border {
-  border-color: rgba(16, 185, 129, 0.65) !important;
-  box-shadow: 0 10px 28px -5px rgba(16, 185, 129, 0.25) !important;
 }
 
 /* TALE OF THE TAPE — STATISTICAL ADVANTAGE HIGHLIGHTING */
@@ -1275,9 +1502,22 @@ button,
   border-radius: 50%;
   animation: live-radar-ping 1.75s cubic-bezier(0.45, 0, 0.55, 1) infinite;
   vertical-align: middle;
+  margin-right: 4px;
 }
 
 .live-pulse-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  padding: 0.1rem 0.45rem;
+  border-radius: 4px;
+  text-transform: uppercase;
+  background: rgba(16, 185, 129, 0.18);
+  color: #34d399;
+  border: 1px solid rgba(16, 185, 129, 0.45);
   animation: live-badge-glow 2.5s ease-in-out infinite;
 }
 
@@ -1292,7 +1532,10 @@ button,
   }
 }
 
+.card.card-live-border,
 .card-live-border {
+  border-color: rgba(16, 185, 129, 0.65) !important;
+  box-shadow: 0 10px 28px -5px rgba(16, 185, 129, 0.25);
   animation: live-card-pulse 2.5s infinite ease-in-out;
 }
 
@@ -1337,7 +1580,9 @@ html[data-theme="regular"] .card:hover {
 
 /* 2. 90s-NOSTALGIA & GOATHEAD (Authentic 90s Broadcast CRT Scanlines & Cathode Sweep) */
 html[data-theme="90s-nostalgia"] body::before,
-html[data-theme="goathead"] body::before {
+html[data-theme="goathead"] body::before,
+html[data-global-theme="90s-nostalgia"]:not([data-theme="cold-front"]) body::before,
+html[data-global-theme="goathead"]:not([data-theme="cold-front"]) body::before {
   content: "";
   position: fixed;
   inset: 0;
@@ -1354,7 +1599,9 @@ html[data-theme="goathead"] body::before {
 }
 
 html[data-theme="90s-nostalgia"] body::after,
-html[data-theme="goathead"] body::after {
+html[data-theme="goathead"] body::after,
+html[data-global-theme="90s-nostalgia"]:not([data-theme="cold-front"]) body::after,
+html[data-global-theme="goathead"]:not([data-theme="cold-front"]) body::after {
   content: "";
   position: fixed;
   left: 0;
@@ -1418,7 +1665,10 @@ html[data-theme="snow-game"] .card:hover {
 
 /* 4. THE-AUD-ERA & HERITAGE (Vintage 1970s Aud Royal Ambient Glow) */
 html[data-theme="the-aud-era"] body::before,
-html[data-theme="heritage"] body::before {
+html[data-theme="heritage"] body::before,
+html[data-theme="french-connection"] body::before,
+html[data-global-theme="the-aud-era"]:not([data-theme="cold-front"]) body::before,
+html[data-global-theme="heritage"]:not([data-theme="cold-front"]) body::before {
   content: "";
   position: fixed;
   top: 0;
@@ -2104,14 +2354,26 @@ html[data-theme="christmas"] body::after {
   100% { opacity: 1; filter: brightness(1.3); }
 }
 
+/* Lightweight opacity-only twinkle for mobile GPUs (no per-bulb filter repaints) */
+@keyframes xmas-twinkle-lite {
+  0% { opacity: 0.48; }
+  100% { opacity: 1; }
+}
+
 /* Frosted dark-slate cards with ambient string-light glow */
 html[data-theme="christmas"] .card {
   background: rgba(31, 42, 58, 0.92) !important;
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
-  border-color: rgba(100, 181, 246, 0.22) !important;
+  border-right-color: rgba(100, 181, 246, 0.22);
+  border-bottom-color: rgba(100, 181, 246, 0.22);
+  border-left-color: rgba(100, 181, 246, 0.22);
   overflow: visible !important;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), 0 0 22px rgba(255, 209, 102, 0.12), 0 0 14px rgba(100, 181, 246, 0.1) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), 0 0 22px rgba(255, 209, 102, 0.12), 0 0 14px rgba(100, 181, 246, 0.1);
+}
+
+html[data-theme="christmas"] #sabres-card {
+  z-index: 2;
 }
 
 html[data-theme="christmas"] .card:hover {
@@ -2119,6 +2381,8 @@ html[data-theme="christmas"] .card:hover {
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 26px rgba(255, 209, 102, 0.22), 0 0 18px rgba(78, 205, 196, 0.14) !important;
 }
 
+html[data-theme="christmas"] .container > .card,
+html[data-theme="christmas"] .grid .card,
 html[data-theme="christmas"] .tab-content .card {
   padding-top: 2.35rem;
 }
@@ -2325,8 +2589,19 @@ html[data-theme="christmas"] .tab-content .card {
   50% { opacity: 1; filter: brightness(1.45); }
 }
 
-/* Scale down and tuck characters inward on mobile viewports (keep animations active) */
+/* Scale down and tuck characters inward on mobile viewports (keep animations smooth) */
 @media (max-width: 768px) {
+  html[data-theme="christmas"] .card {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: rgba(31, 42, 58, 0.98) !important;
+  }
+  .xmas-bulb,
+  .xw-glow-bulb,
+  .xw-bulb-adj,
+  html[data-xmas-day-scene="2"] .xmas-bulb {
+    animation-name: xmas-twinkle-lite;
+  }
   html[data-theme="christmas"] .container {
     gap: 2.75rem;
     padding-top: 1.25rem;
@@ -2798,7 +3073,7 @@ html[data-xmas-day-scene="3"] .xmas-santa-checkin { display: block; }
   .xmas-santa-checkin > svg { scale: 0.68; }
 }
 
-/* 8. NEW-YEARS (Champagne Gold Foil Shimmer Sweep) */
+/* 9. NEW-YEARS (Champagne Gold Foil Shimmer Sweep) */
 @keyframes gold-shimmer-sweep {
   0% { background-position: -200% 0; }
   100% { background-position: 200% 0; }
@@ -2806,7 +3081,7 @@ html[data-xmas-day-scene="3"] .xmas-santa-checkin { display: block; }
 
 html[data-theme="new-years"] h1,
 html[data-theme="new-years"] .header h1,
-html[data-theme="new-years"] .countdown-val {
+html[data-theme="new-years"] .countdown-val:not(.is-live) {
   background: linear-gradient(90deg, #d4af37 0%, #fffbeb 50%, #d4af37 100%);
   background-size: 200% auto;
   color: transparent !important;
@@ -2815,12 +3090,19 @@ html[data-theme="new-years"] .countdown-val {
   animation: gold-shimmer-sweep 7s linear infinite;
 }
 
+html[data-theme="new-years"] .countdown-val.is-live {
+  background: none;
+  color: var(--status-good);
+  -webkit-text-fill-color: currentColor;
+  animation: none;
+}
+
 html[data-theme="new-years"] .card:hover {
   border-color: #d4af37 !important;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 18px rgba(212, 175, 55, 0.3) !important;
 }
 
-/* 9. BANDITS-JERSEY (Full-Viewport Diagonal Chest Design — Blaze Orange, White Sash, Jet Black, Zero Logo/Numbers) */
+/* 10. BANDITS-JERSEY (Full-Viewport Diagonal Chest Design — Blaze Orange, White Sash, Jet Black, Zero Logo/Numbers) */
 html[data-theme="bandits-jersey"] body::before {
   content: "";
   position: fixed;
@@ -2870,6 +3152,7 @@ html[data-theme="bandits-jersey"] header {
   background: rgba(9, 9, 12, 0.96);
   border: 1px solid #3a271e;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+  -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
 }
 
@@ -2926,17 +3209,18 @@ html[data-theme="bandits-jersey"] footer {
   color: #cbd5e1 !important;
   opacity: 1 !important;
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.6);
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }
 
 html[data-theme="bandits-jersey"] .back-nav-btn {
-  background: linear-gradient(135deg, #e04e10 0%, #b83706 60%, #16161a 100%) !important;
+  background: linear-gradient(135deg, #c2410c 0%, #9a3412 60%, #16161a 100%) !important;
   border-color: rgba(248, 250, 252, 0.35) !important;
   color: #ffffff !important;
 }
 
 html[data-theme="bandits-jersey"] .back-nav-btn:hover {
-  background: linear-gradient(135deg, #ff671f 0%, #d9480f 65%, #1c1c22 100%) !important;
+  background: linear-gradient(135deg, #d9480f 0%, #b83706 65%, #1c1c22 100%) !important;
   border-color: #ffffff !important;
   color: #ffffff !important;
 }
@@ -2949,10 +3233,10 @@ html[data-theme="bandits-jersey"] .hub-switcher {
 html[data-theme="bandits-jersey"] .hub-pill.active,
 html[data-theme="bandits-jersey"] .tab-btn.active,
 html[data-theme="bandits-jersey"] .slate-filter-btn.active {
-  background: linear-gradient(135deg, #e04e10 0%, #b83706 100%) !important;
+  background: linear-gradient(135deg, #c2410c 0%, #9a3412 100%) !important;
   color: #ffffff !important;
   border-color: rgba(248, 250, 252, 0.45) !important;
-  box-shadow: 0 2px 10px rgba(224, 78, 16, 0.4) !important;
+  box-shadow: 0 2px 10px rgba(194, 65, 12, 0.4) !important;
 }
 
 html[data-theme="bandits-jersey"] .tab-bar {
@@ -2977,8 +3261,7 @@ html[data-theme="bandits-jersey"] .intel-col-buf .intel-edge-badge {
 }
 
 html[data-theme="bandits-jersey"] .pinned-bills-card,
-html[data-theme="bandits-jersey"] .pinned-sabres-card,
-html[data-theme="bandits-jersey"] .pinned-bandits-card {
+html[data-theme="bandits-jersey"] .pinned-sabres-card {
   background: linear-gradient(135deg, rgba(224, 78, 16, 0.18) 0%, rgba(248, 250, 252, 0.05) 50%, rgba(9, 9, 12, 0.96) 100%) !important;
   border-color: rgba(255, 103, 31, 0.45) !important;
   border-left: 5px solid #ff671f !important;
@@ -3040,38 +3323,8 @@ html[data-theme="bandits-jersey"] .opp-chip {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
-  #halloween-witch {
-    animation: none !important;
-    transform: translate3d(5vw, 20px, 0) scaleX(1) !important;
-  }
-  #halloween-witch .spark {
-    animation-duration: 1.4s !important;
-    animation-iteration-count: infinite !important;
-  }
-  #halloween-witch .smoke {
-    animation-duration: 2.4s !important;
-    animation-iteration-count: infinite !important;
-  }
-  #thanksgiving-turkey-drop .turkey-chopper {
-    animation: none !important;
-    transform: translate3d(5vw, 14px, 0) scaleX(1) !important;
-    opacity: 0.95 !important;
-  }
-  #thanksgiving-turkey-drop .chopper-rotor-blur {
-    animation: none !important;
-  }
-  #thanksgiving-turkey-drop .para-turkey {
-    animation: none !important;
-    transform: translate3d(0, 72px, 0) rotate(-3deg) scale(0.95) !important;
-    opacity: 0.9 !important;
-  }
-  #thanksgiving-turkey-drop .turkey-chute {
-    animation: none !important;
-    transform: scale(1) !important;
-    opacity: 1 !important;
-  }
-  #thanksgiving-turkey-drop .pt4,
-  #thanksgiving-turkey-drop .pt5 {
+  #halloween-witch,
+  #thanksgiving-turkey-drop {
     display: none !important;
   }
   /* Christmas: freeze characters, twinkling bulbs and snowfall */
@@ -3082,7 +3335,7 @@ html[data-theme="bandits-jersey"] .opp-chip {
   .xmas-bulb {
     animation: none !important;
   }
-  .xmas-spark { opacity: 0 !important; }
+  .xw-spark { opacity: 0 !important; }
   .xmas-eve-sleigh-layer,
   .xmas-day-sparkle,
   .xmas-burst { display: none !important; }

@@ -1,6 +1,6 @@
 /* ==========================================================================
    ONE BUFFALO DASHBOARD — SHARED RUNTIME UTILITIES
-   Shared across index.html, bills.html, and sabres.html
+   Shared across index.html, bills.html, sabres.html, and bandits.html
    ========================================================================== */
 
     // Unified Countdown Manager (Single Interval for All Timers)
@@ -51,28 +51,31 @@
         if (diff <= 0) {
           const labelEl = typeof document !== 'undefined' ? document.getElementById(`${id}-label`) : null;
           if (diff <= -4 * 3600 * 1000) {
+            el.classList.remove('is-live');
             if (el.textContent !== 'FINAL') {
               el.textContent = 'FINAL';
-              el.style.color = '#fff';
+              el.style.color = 'var(--text-main, #fff)';
             }
             if (labelEl) {
               labelEl.textContent = 'FINAL SCORE';
               labelEl.style.color = 'var(--text-muted)';
             }
           } else {
+            el.classList.add('is-live');
             if (el.innerHTML !== '<span class="live-dot"></span> LIVE NOW') {
               el.innerHTML = '<span class="live-dot"></span> LIVE NOW';
-              el.style.color = '#10b981';
+              el.style.color = 'var(--status-good, #10b981)';
             }
             if (labelEl && labelEl.textContent !== 'LIVE GAME CLOCK') {
               labelEl.textContent = 'LIVE GAME CLOCK';
-              labelEl.style.color = '#10b981';
+              labelEl.style.color = 'var(--status-good, #10b981)';
             }
           }
           activeCountdowns.delete(id);
           continue;
         }
 
+        el.classList.remove('is-live');
         if (el.style.color) {
           el.style.color = '';
         }
@@ -110,7 +113,10 @@
       if (isNaN(targetMs)) return;
       if (typeof document !== 'undefined' && targetMs > Date.now()) {
         const el = document.getElementById(elementId);
-        if (el) el.style.color = '';
+        if (el) {
+          el.classList.remove('is-live');
+          el.style.color = '';
+        }
         const labelEl = document.getElementById(`${elementId}-label`);
         if (labelEl) {
           labelEl.style.color = '';
@@ -170,11 +176,26 @@
           const clean = game.gameTime.replace(/^[A-Za-z]+,\s*/, '');
           const parts = clean.split('•').map(s => s.trim());
           if (parts.length === 2) {
-            const curYear = new Date().getFullYear();
+            const now = new Date();
+            const curYear = now.getFullYear();
             const timePart = parts[1].replace(/\s*ET$/, '');
-            const offset = getEasternOffset(parts[0], curYear);
-            const candidateStr = `${parts[0]}, ${curYear} ${timePart} ${offset}`;
-            const candidate = new Date(candidateStr);
+            const hasExplicitYear = /\b\d{4}\b/.test(parts[0]);
+            const buildCandidate = (yr) => {
+              const offset = getEasternOffset(parts[0], yr);
+              const dateWithYear = hasExplicitYear ? parts[0] : `${parts[0]}, ${yr}`;
+              return new Date(`${dateWithYear} ${timePart} ${offset}`);
+            };
+            let candidate = buildCandidate(curYear);
+            if (!isNaN(candidate.getTime()) && !hasExplicitYear) {
+              const diffDays = (candidate.getTime() - now.getTime()) / (24 * 3600 * 1000);
+              if (diffDays < -150) {
+                const nextYearCandidate = buildCandidate(curYear + 1);
+                if (!isNaN(nextYearCandidate.getTime())) candidate = nextYearCandidate;
+              } else if (diffDays > 210 || (game.statusState === 'post' && diffDays > 2)) {
+                const prevYearCandidate = buildCandidate(curYear - 1);
+                if (!isNaN(prevYearCandidate.getTime())) candidate = prevYearCandidate;
+              }
+            }
             if (!isNaN(candidate.getTime())) {
               return candidate.toISOString();
             }
@@ -309,48 +330,6 @@
       return Math.min(99, Math.max(1, Math.round(prob * 100)));
     }
 
-    // Real-Time In-Game Win Probability Engine (NLL Box Lacrosse Logistic Model)
-    function calculateLiveNllWinChance(bufScore, oppScore, statusDetail, preGameProb = 55) {
-      const buf = parseInt(bufScore) || 0;
-      const opp = parseInt(oppScore) || 0;
-      const diff = buf - opp;
-      const detail = (statusDetail || '').toLowerCase();
-
-      if (detail.includes('final')) {
-        if (diff > 0) return 100;
-        if (diff < 0) return 0;
-        return 50;
-      }
-
-      let minsRemaining = 60;
-      if (detail.includes('ot') || detail.includes('overtime')) {
-        minsRemaining = 5.0;
-      } else if (detail.includes('4') || detail.includes('4th')) {
-        const match = detail.match(/(\d+):(\d+)/);
-        minsRemaining = match ? Math.max(0.2, parseInt(match[1], 10) + parseInt(match[2], 10) / 60) : 7.5;
-      } else if (detail.includes('3') || detail.includes('3rd')) {
-        const match = detail.match(/(\d+):(\d+)/);
-        minsRemaining = match ? Math.max(15.2, 15 + parseInt(match[1], 10) + parseInt(match[2], 10) / 60) : 22.5;
-      } else if (detail.includes('2') || detail.includes('2nd') || detail.includes('half')) {
-        const match = detail.match(/(\d+):(\d+)/);
-        minsRemaining = match ? Math.max(30.2, 30 + parseInt(match[1], 10) + parseInt(match[2], 10) / 60) : 37.5;
-      } else if (detail.includes('1') || detail.includes('1st')) {
-        const match = detail.match(/(\d+):(\d+)/);
-        minsRemaining = match ? Math.max(45.2, 45 + parseInt(match[1], 10) + parseInt(match[2], 10) / 60) : 52.5;
-      }
-
-      if (diff === 0 && minsRemaining <= 1.0) return 50;
-
-      const frac = Math.max(0.005, minsRemaining / 60);
-      const p0 = Math.min(0.95, Math.max(0.05, (preGameProb || 55) / 100));
-      const baselineLogit = Math.log(p0 / (1 - p0));
-      const sigma = Math.max(1.0, 4.8 * Math.sqrt(frac));
-      const z = (baselineLogit * frac * 0.45) + (diff * 1.45 / sigma);
-      const prob = 1 / (1 + Math.exp(-z));
-
-      return Math.min(99, Math.max(1, Math.round(prob * 100)));
-    }
-
     // Adaptive 4th KPI Tile for Sabres (Clinched / Eliminated / Magic # / Tragic # / 82-Game Pace)
     function updateSabresProjectionTile(s) {
       if (!s) return;
@@ -473,6 +452,8 @@
       'french-connection': '#051329'
     };
 
+    let lastTrackedThemeKey = null;
+
     function applyTheme(globalTheme, billsOverride, sabresOverride, themeUntil, banditsOverride) {
       if (typeof document === 'undefined') return { globalTheme: 'regular' };
 
@@ -532,25 +513,28 @@
       }
 
       // Resolve effective team themes (paired era defaults if override is null)
+      const is90sEra = targetGlobal === '90s-nostalgia' || targetGlobal === 'goathead';
+      const isAudEra = targetGlobal === 'the-aud-era' || targetGlobal === 'heritage';
+
       const effectiveBills = targetBills || (
-        targetGlobal === '90s-nostalgia' ? 'red-helmet' :
-        targetGlobal === 'the-aud-era' ? 'standing-buffalo' :
+        is90sEra ? 'red-helmet' :
+        isAudEra ? 'standing-buffalo' :
         targetGlobal
       );
 
       const effectiveSabres = targetSabres || (
-        targetGlobal === '90s-nostalgia' ? 'goathead' :
-        targetGlobal === 'the-aud-era' ? 'french-connection' :
+        is90sEra ? 'goathead' :
+        isAudEra ? 'french-connection' :
         targetGlobal
       );
 
       const effectiveBandits = targetBandits || targetGlobal;
 
-      // Detect current page context
-      const path = (typeof window !== 'undefined' && window.location) ? window.location.pathname : '';
-      const isBillsHub = path.includes('bills.html') || document.body?.classList.contains('bills-theme');
-      const isSabresHub = path.includes('sabres.html') || document.body?.classList.contains('sabres-theme');
-      const isBanditsHub = path.includes('bandits.html') || document.body?.classList.contains('bandits-theme');
+      // Detect current page context (supports .html, extensionless /bills, /sabres, /bandits, and body classes)
+      const path = (typeof window !== 'undefined' && window.location) ? (window.location.pathname || '').toLowerCase() : '';
+      const isBillsHub = /(?:^|\/)bills(?:\.html)?\/?$/.test(path) || Boolean(document.body?.classList?.contains('bills-theme'));
+      const isSabresHub = /(?:^|\/)sabres(?:\.html)?\/?$/.test(path) || Boolean(document.body?.classList?.contains('sabres-theme'));
+      const isBanditsHub = /(?:^|\/)bandits(?:\.html)?\/?$/.test(path) || Boolean(document.body?.classList?.contains('bandits-theme'));
 
       document.documentElement.setAttribute('data-global-theme', targetGlobal);
 
@@ -587,20 +571,22 @@
       }
 
       try {
-        if (typeof window !== 'undefined' && window.umami && typeof window.umami.track === 'function' && targetGlobal !== 'regular') {
+        const themeTrackKey = `${targetGlobal}|${effectiveBills}|${effectiveSabres}|${effectiveBandits}`;
+        if (typeof window !== 'undefined' && window.umami && typeof window.umami.track === 'function' && targetGlobal !== 'regular' && lastTrackedThemeKey !== themeTrackKey) {
+          lastTrackedThemeKey = themeTrackKey;
           window.umami.track('theme_view', { theme: targetGlobal, bills: effectiveBills, sabres: effectiveSabres, bandits: effectiveBandits });
         }
       } catch (e) {}
 
       try {
         if (typeof syncWitchElement === 'function') {
-          syncWitchElement(targetGlobal);
+          syncWitchElement(activeThemeForMeta);
         }
         if (typeof syncThanksgivingTurkeyDrop === 'function') {
-          syncThanksgivingTurkeyDrop(targetGlobal);
+          syncThanksgivingTurkeyDrop(activeThemeForMeta);
         }
         if (typeof syncChristmasDecorations === 'function') {
-          syncChristmasDecorations(targetGlobal);
+          syncChristmasDecorations(activeThemeForMeta);
         }
       } catch (e) {}
 
@@ -616,8 +602,7 @@
       if (typeof document === 'undefined') return;
       const mount = () => {
         if (!document.body) return;
-        const activeTheme = document.documentElement.getAttribute('data-global-theme') ||
-          document.documentElement.getAttribute('data-theme') || theme;
+        const activeTheme = document.documentElement.getAttribute('data-theme') || theme;
         let witch = document.getElementById('halloween-witch');
         if (activeTheme === 'halloween') {
           if (!witch) {
@@ -644,8 +629,7 @@
       if (typeof document === 'undefined') return;
       const mount = () => {
         if (!document.body) return;
-        const activeTheme = document.documentElement.getAttribute('data-global-theme') ||
-          document.documentElement.getAttribute('data-theme') || theme;
+        const activeTheme = document.documentElement.getAttribute('data-theme') || theme;
         let turkeyDrop = document.getElementById('thanksgiving-turkey-drop');
         if (activeTheme === 'thanksgiving') {
           if (!turkeyDrop) {
@@ -930,9 +914,8 @@
       if (typeof document === 'undefined') return;
       const mount = () => {
         if (!document.body) return;
-        const activeTheme = document.documentElement.getAttribute('data-global-theme') ||
-          document.documentElement.getAttribute('data-theme') || theme;
-        const isChristmas = document.documentElement.getAttribute('data-theme') === 'christmas' || activeTheme === 'christmas';
+        const activeTheme = document.documentElement.getAttribute('data-theme') || theme;
+        const isChristmas = activeTheme === 'christmas';
         if (!isChristmas) {
           if (xmasResizeObserver) {
             xmasResizeObserver.disconnect();
@@ -948,6 +931,11 @@
           });
         }
         document.querySelectorAll('.card').forEach((card, index) => {
+          const cardTeamTheme = card.getAttribute('data-team-theme');
+          if (cardTeamTheme && cardTeamTheme !== 'christmas') {
+            card.querySelectorAll(':scope > .xmas-decor').forEach(el => el.remove());
+            return;
+          }
           if (card.querySelector(':scope > .xmas-decor')) {
             syncXmasSideBulbs(card);
             return;
@@ -1074,8 +1062,22 @@
     }
 
     function xmasLater(fn, ms) {
-      const id = setTimeout(fn, ms);
+      const id = setTimeout(() => {
+        const idx = xmasHolidayTimers.indexOf(id);
+        if (idx !== -1) xmasHolidayTimers.splice(idx, 1);
+        fn();
+      }, ms);
       xmasHolidayTimers.push(id);
+      return id;
+    }
+
+    function xmasPassLater(fn, ms) {
+      const id = setTimeout(() => {
+        const idx = xmasPassTimers.indexOf(id);
+        if (idx !== -1) xmasPassTimers.splice(idx, 1);
+        fn();
+      }, ms);
+      xmasPassTimers.push(id);
       return id;
     }
 
@@ -1269,11 +1271,11 @@
         '</div></div>';
       card.appendChild(wrap);
       // Impact: squash + bounce is CSS; puff + glint + worker cameo fire at touchdown
-      xmasPassTimers.push(setTimeout(() => {
+      xmasPassLater(() => {
         xmasBurst(wrap, { flakes: 4, flakeRise: 26, spread: 22, glint: gift.spark });
         xmasWorkerCue(card, 'xmas-worker-react', 1900, workerRefX);
-      }, 1050));
-      xmasPassTimers.push(setTimeout(() => wrap.remove(), 5300));
+      }, 1050);
+      xmasPassLater(() => wrap.remove(), 5300);
     }
 
     function runXmasEvePass() {
@@ -1283,6 +1285,7 @@
       if (!rig) return;
       xmasPassTimers.forEach(clearTimeout);
       xmasPassTimers = [];
+      document.querySelectorAll('.xmas-drop-wrap').forEach(el => el.remove());
       rig.classList.remove('is-flying');
       void rig.offsetWidth;
       rig.classList.add('is-flying');
@@ -1296,20 +1299,32 @@
       const santaX = t => -rigW + santaOff + speed * t;
 
       const cards = Array.from(document.querySelectorAll('.card')).filter(c => {
+        const cardTeamTheme = c.getAttribute('data-team-theme');
+        if (cardTeamTheme && cardTeamTheme !== 'christmas') return false;
         const r = c.getBoundingClientRect();
         return r.width > 40 && r.height > 40 && r.bottom > 60 && r.top < window.innerHeight - 40 && r.right > 0 && r.left < vw;
       }).sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left || a.getBoundingClientRect().top - b.getBoundingClientRect().top);
 
       cards.slice(0, 4).forEach((card, i) => {
         const r = card.getBoundingClientRect();
-        const landX = Math.min(vw - 30, Math.max(30, r.left + r.width * xmasRand(0.3, 0.7)));
-        let t = (landX - speed * FALL + rigW - santaOff) / speed;
+        const landFrac = xmasRand(0.3, 0.7);
+        const landXEst = Math.min(vw - 30, Math.max(30, r.left + r.width * landFrac));
+        let t = (landXEst - speed * FALL + rigW - santaOff) / speed;
         t = Math.min(T - 600, Math.max(500, t)) + i * 160;
-        const dx = Math.max(40, landX - santaX(t));
-        const leftPct = Math.min(88, Math.max(12, ((landX - r.left) / r.width) * 100));
-        const fall = Math.min(380, Math.max(90, r.top - 55));
         const gift = XMAS_GIFTS[xmasGiftCursor++ % XMAS_GIFTS.length];
-        xmasPassTimers.push(setTimeout(() => xmasSpawnDrop(card, gift, dx, leftPct, fall, landX), t));
+        xmasPassLater(() => {
+          if (!document.body || !document.body.contains(card)) return;
+          const rNow = card.getBoundingClientRect();
+          const curVw = window.innerWidth;
+          if (rNow.width <= 40 || rNow.height <= 40 || rNow.bottom <= 60 || rNow.top >= window.innerHeight - 40 || rNow.right <= 0 || rNow.left >= curVw) {
+            return;
+          }
+          const landX = Math.min(curVw - 30, Math.max(30, rNow.left + rNow.width * landFrac));
+          const dx = Math.max(40, landX - santaX(t));
+          const leftPct = Math.min(88, Math.max(12, ((landX - rNow.left) / rNow.width) * 100));
+          const fall = Math.max(90, rNow.top - 55);
+          xmasSpawnDrop(card, gift, dx, leftPct, fall, landX);
+        }, t);
       });
     }
 
@@ -1358,6 +1373,8 @@
 
     function xmasEnsureDay(scene) {
       const cards = Array.from(document.querySelectorAll('.card')).filter(c => {
+        const cardTeamTheme = c.getAttribute('data-team-theme');
+        if (cardTeamTheme && cardTeamTheme !== 'christmas') return false;
         const r = c.getBoundingClientRect();
         return r.width > 40 && r.height > 40;
       }).slice(0, 3);
@@ -1389,14 +1406,21 @@
         }
         offset += count;
       });
-      if (scene === '3' && !document.querySelector('.xmas-santa-checkin')) {
-        const first = document.getElementById('bills-card') && cards.indexOf(document.getElementById('bills-card')) !== -1
-          ? document.getElementById('bills-card') : cards[0];
-        const santa = document.createElement('div');
-        santa.className = 'xmas-decor xmas-holiday xmas-santa-checkin';
-        santa.setAttribute('aria-hidden', 'true');
-        santa.innerHTML = xmasBuildSanta();
-        first.appendChild(santa);
+      if (scene === '3') {
+        const existingSanta = document.querySelector('.xmas-santa-checkin');
+        const existingHost = existingSanta ? existingSanta.closest('.card') : null;
+        const existingRect = existingHost ? existingHost.getBoundingClientRect() : null;
+        const existingVisible = Boolean(existingRect && existingRect.width > 40 && existingRect.height > 40);
+        if (!existingVisible) {
+          if (existingSanta) existingSanta.remove();
+          const billsCard = document.getElementById('bills-card');
+          const first = billsCard && cards.indexOf(billsCard) !== -1 ? billsCard : cards[0];
+          const santa = document.createElement('div');
+          santa.className = 'xmas-decor xmas-holiday xmas-santa-checkin';
+          santa.setAttribute('aria-hidden', 'true');
+          santa.innerHTML = xmasBuildSanta();
+          first.appendChild(santa);
+        }
       }
     }
 
@@ -1472,7 +1496,7 @@
           xmasTabListenerBound = true;
           document.addEventListener('click', e => {
             if (xmasHolidayKey.indexOf('day:') === 0 && e.target && e.target.closest && e.target.closest('.tab-btn')) {
-              setTimeout(() => xmasEnsureDay(document.documentElement.getAttribute('data-xmas-day-scene')), 300);
+              xmasLater(() => xmasEnsureDay(document.documentElement.getAttribute('data-xmas-day-scene')), 300);
             }
           });
         }
@@ -1486,8 +1510,21 @@
     }
 
     if (typeof document !== 'undefined') {
-      const initialTheme = document.documentElement.getAttribute('data-theme') || 'regular';
-      applyTheme(initialTheme);
+      const rootEl = document.documentElement;
+      const bakedTheme = (rootEl.getAttribute('data-theme') || '').toLowerCase().trim();
+      const bakedGlobal = (rootEl.getAttribute('data-global-theme') || '').toLowerCase().trim();
+      const initialGlobal = VALID_THEMES.includes(bakedGlobal)
+        ? bakedGlobal
+        : (VALID_THEMES.includes(bakedTheme) ? bakedTheme : 'regular');
+      const path = (typeof window !== 'undefined' && window.location) ? (window.location.pathname || '').toLowerCase() : '';
+      const isBillsPath = /(?:^|\/)bills(?:\.html)?\/?$/.test(path);
+      const isSabresPath = /(?:^|\/)sabres(?:\.html)?\/?$/.test(path);
+      const isBanditsPath = /(?:^|\/)bandits(?:\.html)?\/?$/.test(path);
+      const hasBakedOverride = Boolean(bakedTheme && bakedTheme !== initialGlobal);
+      const initialBills = (isBillsPath && hasBakedOverride && VALID_BILLS_OVERRIDES.includes(bakedTheme)) ? bakedTheme : null;
+      const initialSabres = (isSabresPath && hasBakedOverride && VALID_SABRES_OVERRIDES.includes(bakedTheme)) ? bakedTheme : null;
+      const initialBandits = (isBanditsPath && hasBakedOverride && VALID_BANDITS_OVERRIDES.includes(bakedTheme)) ? bakedTheme : null;
+      applyTheme(initialGlobal, initialBills, initialSabres, null, initialBandits);
     }
 
     // WAI-ARIA Accessible Tab Switching & URL Hash Deep-Linking
@@ -1514,6 +1551,10 @@
         if (targetTab) targetTab.classList.add('active');
         if (tabId === 'uniforms' && typeof window !== 'undefined' && window.BillsUniforms && typeof window.BillsUniforms.ensureLoaded === 'function') {
           window.BillsUniforms.ensureLoaded();
+        }
+        if (xmasHolidayKey && xmasHolidayKey.indexOf('day:') === 0) {
+          const dayScene = document.documentElement.getAttribute('data-xmas-day-scene');
+          if (dayScene) xmasEnsureDay(dayScene);
         }
 
         try {
@@ -1930,6 +1971,10 @@
         compareEfficiencyRow,
         renderEfficiencyRows,
         renderSeedDistribution,
-        calculateLiveNllWinChance
+        calculateLiveNllWinChance,
+        applyTheme,
+        switchTab,
+        initAccessibleTabs,
+        scheduleEasternMidnightRollover
       };
     }
