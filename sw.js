@@ -1,5 +1,5 @@
 // Service Worker for One Buffalo Tracker
-const CACHE_NAME = 'one-buffalo-v19';
+const CACHE_NAME = 'one-buffalo-v20';
 
 const PRECACHE_ASSETS = [
   './',
@@ -13,8 +13,6 @@ const PRECACHE_ASSETS = [
   './assets/bills-uniforms.js',
   './manifest.json',
   './icon-192.png',
-  './icon-512.png',
-  './og-card.png',
   './favicon.ico',
   './data.json'
 ];
@@ -111,7 +109,11 @@ self.addEventListener('fetch', (event) => {
           return networkResponse;
         })
         .catch(() => {
-          // Network offline; cached response handles it if available
+          // Network offline; return cached response if available, otherwise valid 503 Response
+          return cachedResponse || new Response('Offline', {
+            status: 503,
+            statusText: 'Service Unavailable'
+          });
         });
 
       return cachedResponse || fetchPromise;
