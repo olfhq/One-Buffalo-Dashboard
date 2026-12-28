@@ -37,6 +37,19 @@ if (bSeed1Item) {
   check('Bills seed1 matches seedDistribution #1 Seed', b.seed1 === bSeed1Item.pct, `seed1=${b.seed1}, dist=${bSeed1Item.pct}`);
 }
 
+// Bills 1st-round opponents consistency vs #1 Bye probability
+const bOpps = Array.isArray(b.opponents) ? b.opponents : [];
+const bPlayR1Max = Math.max(0, 100 - (Number(b.seed1) || 0));
+if (b.seed1 === 100) {
+  check('Bills clinched #1 Bye has no 1st-round opponents', bOpps.length === 0, `opponents=${bOpps.length}`);
+} else if (b.seed1 > 99 && b.seed1 < 100) {
+  const hasWholePctOpp = bOpps.some(o => Number(o.pct) >= 1);
+  check('Bills >99% #1 Bye has only <1% 1st-round opponents', !hasWholePctOpp, `seed1=${b.seed1}, opps=${JSON.stringify(bOpps)}`);
+} else {
+  const wholeOppSum = bOpps.filter(o => Number(o.pct) >= 1).reduce((acc, o) => acc + Number(o.pct), 0);
+  check('Bills 1st-round opponent sum <= Round 1 play probability', wholeOppSum <= Math.ceil(bPlayR1Max) + 2, `wholeOppSum=${wholeOppSum}, maxR1=${bPlayR1Max}`);
+}
+
 // Bills clinched magic number & leverage regression checks
 if (b.winDivision === 100) {
   check(
@@ -158,6 +171,13 @@ if (typeof fbSabres === 'object' && fbSabres !== null) {
   check('sabres.html FALLBACK_DATA sabres.makePlayoffs matches data.json', fbSabres.sabres.makePlayoffs === s.makePlayoffs, `sabres=${fbSabres.sabres.makePlayoffs}, data=${s.makePlayoffs}`);
   check('sabres.html FALLBACK_DATA bills.makePlayoffs matches data.json', fbSabres.bills.makePlayoffs === b.makePlayoffs, `sabres=${fbSabres.bills.makePlayoffs}, data=${b.makePlayoffs}`);
 }
+
+// 4. CHECK <1% / >99% ODDS FORMATTING & FIRST-ROUND BYE DISPLAY
+const sharedJs = fs.readFileSync('assets/shared.js', 'utf8');
+check('assets/shared.js defines formatOddsPct', /function\s+formatOddsPct\s*\(/.test(sharedJs), 'formatOddsPct helper present');
+check('bills.html uses formatOddsPct and displays First-Round Bye in matchups', billsHtml.includes('formatOddsPct(b.seed1)') && billsHtml.includes('First-Round Bye'), 'bills.html radar formatting');
+check('sabres.html uses formatOddsPct for radar odds', sabresHtml.includes('formatOddsPct(o.pct)'), 'sabres.html radar formatting');
+check('index.html uses formatOddsPct for portal odds', indexHtml.includes('formatOddsPct(b.seed1)'), 'index.html portal formatting');
 
 console.log('\n=== STATS AUDIT RESULTS ===');
 let failed = 0;

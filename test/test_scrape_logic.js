@@ -4,6 +4,7 @@
 
 const assert = require('assert');
 const {
+  parseCellPct,
   resolveNFLBroadcast,
   getNflBroadcast,
   getNflWindow,
@@ -26,6 +27,11 @@ const {
   classifyRgb: classifyHistoryRgb,
   buildBillsLabel
 } = require('../scripts/build-bills-uniform-history');
+
+const {
+  formatOddsPct,
+  renderSeedDistribution
+} = require('../assets/shared');
 
 console.log('=== TESTING SCRAPE & UNIFORM PIPELINE LOGIC ===');
 
@@ -170,5 +176,27 @@ assert.strictEqual(coldFront.hOverride, 'cold-front');
 assert.strictEqual(coldFront.jOverride, 'ice-white');
 assert.strictEqual(coldFront.pOverride, 'ice-white');
 console.log('[PASS] ColorWay regex, classifyRgb purple/brown, GUD code normalization, and Cold Front overrides');
+
+// 6. PlayoffStatus <1% / >99% parsing & display formatting
+assert.strictEqual(parseCellPct('<1%'), 0.5);
+assert.strictEqual(parseCellPct('>99%'), 99.5);
+assert.strictEqual(parseCellPct('0%'), 0);
+assert.strictEqual(parseCellPct('100%'), 100);
+assert.strictEqual(parseCellPct('-'), 0);
+assert.strictEqual(formatOddsPct(0.5), '<1%');
+assert.strictEqual(formatOddsPct(99.5), '>99%');
+assert.strictEqual(formatOddsPct(0), '0%');
+assert.strictEqual(formatOddsPct(100), '100%');
+assert.strictEqual(formatOddsPct(42), '42%');
+assert.strictEqual(formatOddsPct(null), '--%');
+const distHtml = renderSeedDistribution([
+  { seed: '#1 Seed', pct: 99.5 },
+  { seed: '#2 Seed', pct: 0.5 },
+  { seed: '#3 Seed', pct: 0 }
+]);
+assert.ok(distHtml.includes('&gt;99%') || distHtml.includes('>99%'), 'renderSeedDistribution must render >99% for 99.5');
+assert.ok(distHtml.includes('&lt;1%') || distHtml.includes('<1%'), 'renderSeedDistribution must render <1% for 0.5');
+assert.ok(!distHtml.includes('99.5%') && !distHtml.includes('0.5%'), 'renderSeedDistribution must not leak 99.5% or 0.5%');
+console.log('[PASS] PlayoffStatus <1% / >99% parsing and UI formatting');
 
 console.log('\nAll scrape & uniform pipeline unit tests passed successfully!');

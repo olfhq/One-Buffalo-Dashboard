@@ -73,15 +73,18 @@ if (!data.sabres.nextGame.injuries || data.sabres.nextGame.injuries.length === 0
 }
 
 console.log('\n=== CHECKING 1ST ROUND PLAYOFF OPPONENTS & SPECIAL TEAMS / TURNOVER RATIO ===');
-if (!Array.isArray(data.bills.opponents) || data.bills.opponents.length < 3) {
-  console.error('FAIL: Bills 1st-round opponents list is missing or < 3');
+if (!Array.isArray(data.bills.opponents) || (data.bills.seed1 < 100 && data.bills.opponents.length === 0)) {
+  console.error('FAIL: Bills 1st-round opponents list is missing or empty while #1 Bye is not clinched');
+  errors++;
+} else if (data.bills.seed1 === 100 && data.bills.opponents.length > 0) {
+  console.error('FAIL: Bills clinched #1 Bye (100%) but still lists 1st-round opponents');
   errors++;
 } else {
-  console.log('Bills 1st-round opponents:', data.bills.opponents.map(o => `${o.team} (${o.pct}%)`).join(', '));
+  console.log('Bills 1st-round opponents:', data.bills.opponents.length > 0 ? data.bills.opponents.map(o => `${o.team} (${o.pct}%)`).join(', ') : 'First-Round Bye Clinched');
 }
 
-if (!Array.isArray(data.sabres.opponents) || data.sabres.opponents.length < 3) {
-  console.error('FAIL: Sabres 1st-round opponents list is missing or < 3');
+if (!Array.isArray(data.sabres.opponents) || (data.sabres.makePlayoffs > 0 && data.sabres.opponents.length === 0)) {
+  console.error('FAIL: Sabres 1st-round opponents list is missing or empty');
   errors++;
 } else {
   console.log('Sabres 1st-round opponents:', data.sabres.opponents.map(o => `${o.team} (${o.pct}%)`).join(', '));

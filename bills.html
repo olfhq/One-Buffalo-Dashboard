@@ -858,6 +858,12 @@
       font-size: 0.8rem;
     }
     .opp-pct { font-weight: 700; color: var(--status-warn, #f59e0b); margin-left: 0.3rem; }
+    .opp-chip-bye {
+      background: rgba(56, 189, 248, 0.12);
+      border-color: rgba(56, 189, 248, 0.35);
+      font-weight: 600;
+    }
+    .opp-chip-bye .opp-pct { color: var(--accent-blue, #38bdf8); }
 
     /* OUT-OF-TOWN SCOREBOARD ROOTING CARDS */
     .score-card {
@@ -4848,9 +4854,9 @@
       const nextGame = resolvedNextGame || {};
       currentBillsNextGame = resolvedNextGame || null;
 
-      document.getElementById('bills-playoff-pct').textContent = `${b.makePlayoffs ?? '--'}%`;
-      document.getElementById('bills-div-pct').textContent = `${b.winDivision ?? '--'}%`;
-      document.getElementById('bills-bye-pct').textContent = `${b.seed1 ?? '--'}%`;
+      document.getElementById('bills-playoff-pct').textContent = formatOddsPct(b.makePlayoffs);
+      document.getElementById('bills-div-pct').textContent = formatOddsPct(b.winDivision);
+      document.getElementById('bills-bye-pct').textContent = formatOddsPct(b.seed1);
       document.getElementById('bills-magic-num').textContent = (b.magicNumber !== undefined && b.magicNumber !== null && b.magicNumber !== '') ? b.magicNumber : '--';
       const bMagicSubEl = document.getElementById('bills-magic-sublabel');
       if (bMagicSubEl) bMagicSubEl.textContent = b.magicNumberLabel || 'To Clinch';
@@ -4935,7 +4941,7 @@
         document.getElementById('bills-radar').innerHTML = sortedRadar.map(r => `
           <div class="radar-item">
             <div class="radar-team">${r.team}</div>
-            <div class="radar-val">${r.pct}%</div>
+            <div class="radar-val">${formatOddsPct(r.pct)}</div>
           </div>
         `).join('');
       }
@@ -4946,9 +4952,23 @@
 
       const oppChipsEl = document.getElementById('bills-opponents');
       if (oppChipsEl) {
-        oppChipsEl.innerHTML = Array.isArray(b.opponents) && b.opponents.length > 0
-          ? b.opponents.map(o => `<div class="opp-chip">${o.team} <span class="opp-pct">${o.pct}%</span></div>`).join('')
-          : '<div style="color: var(--text-muted); font-size: 0.8rem;">Matchup probabilities pending.</div>';
+        const seed1Pct = Number(b.seed1) || 0;
+        if (seed1Pct >= 100) {
+          oppChipsEl.innerHTML = `<div class="opp-chip opp-chip-bye">First-Round Bye <span class="opp-pct">100%</span></div>`;
+        } else {
+          const oppChips = [];
+          if (seed1Pct > 0) {
+            oppChips.push(`<div class="opp-chip opp-chip-bye">First-Round Bye <span class="opp-pct">${formatOddsPct(seed1Pct)}</span></div>`);
+          }
+          if (Array.isArray(b.opponents)) {
+            b.opponents.forEach(o => {
+              oppChips.push(`<div class="opp-chip">${o.team} <span class="opp-pct">${formatOddsPct(o.pct)}</span></div>`);
+            });
+          }
+          oppChipsEl.innerHTML = oppChips.length > 0
+            ? oppChips.join('')
+            : '<div style="color: var(--text-muted); font-size: 0.8rem;">Matchup probabilities pending.</div>';
+        }
       }
 
       // Populate Matchup Intel Tab

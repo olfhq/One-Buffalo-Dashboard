@@ -176,9 +176,11 @@ try {
   const sharedJs = fs.readFileSync('assets/shared.js', 'utf8');
   const fnCompare = sharedJs.match(/function compareEfficiencyRow\([\s\S]*?^    \}/m)[0];
   const fnRenderEff = sharedJs.match(/function renderEfficiencyRows\([\s\S]*?^    \}/m)[0];
+  const fnFormatOddsPct = sharedJs.match(/function formatOddsPct\([\s\S]*?^    \}/m)[0];
   const fnRenderDist = sharedJs.match(/function renderSeedDistribution\([\s\S]*?^    \}/m)[0];
   eval(fnCompare);
   eval(fnRenderEff);
+  eval(fnFormatOddsPct);
   eval(fnRenderDist);
 
   const effHtml = renderEfficiencyRows([

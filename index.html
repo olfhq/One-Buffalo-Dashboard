@@ -1381,9 +1381,9 @@
       // Populate Bills Core Card
       const b = data.bills || {};
       const bng = b.nextGame || {};
-      document.getElementById('bills-playoff-pct').textContent = `${b.makePlayoffs ?? '--'}%`;
-      document.getElementById('bills-div-pct').textContent = `${b.winDivision ?? '--'}%`;
-      document.getElementById('bills-bye-pct').textContent = `${b.seed1 ?? '--'}%`;
+      document.getElementById('bills-playoff-pct').textContent = formatOddsPct(b.makePlayoffs);
+      document.getElementById('bills-div-pct').textContent = formatOddsPct(b.winDivision);
+      document.getElementById('bills-bye-pct').textContent = formatOddsPct(b.seed1);
       document.getElementById('bills-magic-num').textContent = (b.magicNumber !== undefined && b.magicNumber !== null && b.magicNumber !== '') ? b.magicNumber : '--';
       const bMagicSubEl = document.getElementById('bills-magic-sublabel');
       if (bMagicSubEl) bMagicSubEl.textContent = b.magicNumberLabel || 'To Clinch';
@@ -1468,9 +1468,9 @@
       // Populate Sabres Core Card
       const s = data.sabres || {};
       const sng = s.nextGame || {};
-      document.getElementById('sabres-playoff-pct').textContent = `${s.makePlayoffs ?? '--'}%`;
-      document.getElementById('sabres-div-pct').textContent = `${s.winDivision ?? '--'}%`;
-      document.getElementById('sabres-wildcard-pct').textContent = `${s.wildcard ?? '--'}%`;
+      document.getElementById('sabres-playoff-pct').textContent = formatOddsPct(s.makePlayoffs);
+      document.getElementById('sabres-div-pct').textContent = formatOddsPct(s.winDivision);
+      document.getElementById('sabres-wildcard-pct').textContent = formatOddsPct(s.wildcard);
       updateSabresProjectionTile(s);
 
       document.getElementById('sabres-game-time').textContent = sng.gameTime || '';

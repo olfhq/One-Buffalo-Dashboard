@@ -1724,6 +1724,15 @@
       }).join('');
     }
 
+    // Format PlayoffStatus odds where 0.5 encodes "<1%" and 99.5 encodes ">99%"
+    function formatOddsPct(val) {
+      if (val === null || val === undefined || val === '' || Number.isNaN(Number(val))) return '--%';
+      const num = Number(val);
+      if (num > 0 && num < 1) return '<1%';
+      if (num > 99 && num < 100) return '>99%';
+      return `${num}%`;
+    }
+
     // Proportional Seeding Distribution Bars
     function renderSeedDistribution(seedDistribution, fillClass = 'dist-fill-bills') {
       if (!Array.isArray(seedDistribution) || seedDistribution.length === 0) return '';
@@ -1743,7 +1752,7 @@
             <div class="dist-track">
               <div class="${fillClass}" style="width: ${scaledWidth}%"></div>
             </div>
-            <span class="dist-pct">${pct}%</span>
+            <span class="dist-pct">${formatOddsPct(pct)}</span>
           </div>
         `;
       }).join('');
@@ -1970,6 +1979,7 @@
         updateAllCountdowns,
         compareEfficiencyRow,
         renderEfficiencyRows,
+        formatOddsPct,
         renderSeedDistribution,
         calculateLiveNllWinChance,
         applyTheme,

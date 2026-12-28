@@ -4397,7 +4397,9 @@ async function scrapePlayoffStatus() {
       }
     });
 
-    if (scrapedOpponents.length >= 3) {
+    if (billsData.seed1 === 100) {
+      billsData.opponents = [];
+    } else if (scrapedOpponents.length > 0) {
       scrapedOpponents.sort((a, b) => b.pct - a.pct);
       billsData.opponents = scrapedOpponents.slice(0, 3);
     }
@@ -4628,7 +4630,9 @@ async function scrapePlayoffStatus() {
       }
     });
 
-    if (scrapedSabresOpponents.length >= 3) {
+    if (sabresData.makePlayoffs === 0) {
+      sabresData.opponents = [];
+    } else if (scrapedSabresOpponents.length > 0) {
       scrapedSabresOpponents.sort((a, b) => b.pct - a.pct);
       sabresData.opponents = scrapedSabresOpponents.slice(0, 3);
     }
@@ -4846,6 +4850,7 @@ if (require.main === module) {
 }
 
 module.exports = {
+  parseCellPct,
   resolveNFLBroadcast,
   getNflBroadcast,
   getNflWindow,
