@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T09:24:57.579Z",
+  "updatedAt": "2026-12-28T11:00:38.472Z",
   "source": "http://www.playoffstatus.com and ESPN API",
   "theme": "regular",
   "billsTheme": "regular",
@@ -1255,8 +1255,8 @@
         "homeName": "Detroit Lions",
         "homeRecord": "11-3, W3",
         "homeScore": "0",
-        "homeWinChance": 73,
-        "awayWinChance": 27,
+        "homeWinChance": 74,
+        "awayWinChance": 26,
         "verdict": "NFC MATCHUP",
         "impactClass": "neutral",
         "target": "Neutral Matchup",
@@ -1390,6 +1390,13 @@
         {
           "player": "Noah Ostlund",
           "pos": "C",
+          "status": "Injured Reserve",
+          "injury": "Lower Body",
+          "team": "Sabres"
+        },
+        {
+          "player": "Matt Grzelcyk",
+          "pos": "D",
           "status": "Injured Reserve",
           "injury": "Lower Body",
           "team": "Sabres"
