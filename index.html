@@ -3,11 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Live postseason odds, matchup intelligence, and rooting guides for Buffalo Bills and Buffalo Sabres fans.">
+  <meta name="description" content="Live postseason odds, matchup intelligence, and rooting guides for Buffalo Bills, Buffalo Sabres, and Buffalo Bandits fans.">
   <link rel="canonical" href="https://onebuffalotracker.fyi/">
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <meta http-equiv="Pragma" content="no-cache">
-  <meta http-equiv="Expires" content="0">
 
   <!-- PWA & Mobile App Meta Tags -->
   <link rel="manifest" href="./manifest.json">
@@ -17,8 +14,8 @@
   <meta name="theme-color" content="#090d16">
 
   <!-- OpenGraph & Twitter Social Cards -->
-  <meta property="og:title" content="One Buffalo Tracker | Live Bills & Sabres Companion">
-  <meta property="og:description" content="Live postseason odds, matchup intelligence, division cutlines, and rooting guides for Buffalo sports.">
+  <meta property="og:title" content="One Buffalo Tracker | Live Bills, Sabres & Bandits Companion">
+  <meta property="og:description" content="Live postseason odds, matchup intelligence, division cutlines, and rooting guides for Buffalo Bills, Sabres, and Bandits fans.">
   <meta property="og:url" content="https://onebuffalotracker.fyi/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://onebuffalotracker.fyi/og-card.png">
@@ -26,8 +23,8 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="One Buffalo Tracker dashboard preview">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="One Buffalo Tracker | Live Bills & Sabres Companion">
-  <meta name="twitter:description" content="Live postseason odds, matchup intelligence, division cutlines, and rooting guides for Buffalo sports.">
+  <meta name="twitter:title" content="One Buffalo Tracker | Live Bills, Sabres & Bandits Companion">
+  <meta name="twitter:description" content="Live postseason odds, matchup intelligence, division cutlines, and rooting guides for Buffalo Bills, Sabres, and Bandits fans.">
   <meta name="twitter:image" content="https://onebuffalotracker.fyi/og-card.png">
 
   <!-- Structured Data: WebApplication / SportsOrganization -->
@@ -37,7 +34,7 @@
     "@type": "WebApplication",
     "name": "One Buffalo Tracker",
     "url": "https://onebuffalotracker.fyi/",
-    "description": "Live postseason odds, matchup intelligence, and rooting guides for Buffalo Bills and Buffalo Sabres fans.",
+    "description": "Live postseason odds, matchup intelligence, and rooting guides for Buffalo Bills, Buffalo Sabres, and Buffalo Bandits fans.",
     "applicationCategory": "SportsApplication",
     "operatingSystem": "All",
     "offers": {
@@ -250,53 +247,9 @@
       margin-top: 0.1rem;
     }
 
-    .live-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background-color: #10b981;
-      display: inline-block;
-      margin-right: 4px;
-      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
-      animation: liveDotPulse 1.8s infinite;
-      vertical-align: middle;
-    }
-    @keyframes liveDotPulse {
-      0% {
-        transform: scale(0.95);
-        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
-      }
-      70% {
-        transform: scale(1);
-        box-shadow: 0 0 0 6px rgba(16, 185, 129, 0);
-      }
-      100% {
-        transform: scale(0.95);
-        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
-      }
-    }
     .live-score-highlight {
-      color: #10b981;
+      color: var(--status-good, #10b981);
       font-weight: 800;
-    }
-    .live-pulse-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
-      font-size: 0.65rem;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      padding: 0.1rem 0.45rem;
-      border-radius: 4px;
-      background: rgba(16, 185, 129, 0.2);
-      border: 1px solid rgba(16, 185, 129, 0.5);
-      color: #34d399;
-      text-transform: uppercase;
-    }
-    .card-live-border {
-      border: 1px solid rgba(16, 185, 129, 0.5) !important;
-      border-top: 4px solid #10b981 !important;
-      box-shadow: 0 4px 20px rgba(16, 185, 129, 0.2) !important;
     }
 
     .stakes-bottom-row {
@@ -382,18 +335,6 @@
       opacity: 0.88;
       letter-spacing: 0;
       white-space: nowrap;
-    }
-
-    .section-subtitle {
-      font-size: 0.8rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: var(--text-muted);
-      margin-bottom: 0.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
     }
 
     /* HUB LAUNCH BUTTON */
@@ -486,7 +427,7 @@
           </div>
 
           <div class="countdown-box">
-            <div class="countdown-val" id="bills-countdown" aria-live="polite">--:--:--</div>
+            <div class="countdown-val" id="bills-countdown">--:--:--</div>
             <div class="countdown-label" id="bills-countdown-label">Kickoff In</div>
           </div>
         </div>
@@ -555,7 +496,7 @@
           </div>
 
           <div class="countdown-box">
-            <div class="countdown-val" id="sabres-countdown" aria-live="polite">--:--:--</div>
+            <div class="countdown-val" id="sabres-countdown">--:--:--</div>
             <div class="countdown-label" id="sabres-countdown-label">Puck Drop In</div>
           </div>
         </div>
@@ -623,7 +564,7 @@
           </div>
 
           <div class="countdown-box">
-            <div class="countdown-val" id="bandits-countdown" aria-live="polite">--:--:--</div>
+            <div class="countdown-val" id="bandits-countdown">--:--:--</div>
             <div class="countdown-label" id="bandits-countdown-label">Faceoff In</div>
           </div>
         </div>
@@ -681,14 +622,34 @@
     let liveBanditsOverrideState = null;
     let liveBanditsOverrideIso = null;
     let livePollTimeout = null;
+    let isLiveCheckRunning = false;
+    let livePollStarted = false;
+
+    function formatNhlFinalLabel(detail) {
+      const d = String(detail || '').toUpperCase();
+      if (d.includes('SO') || d.includes('SHOOTOUT')) return 'FINAL/SO';
+      if (d.includes('OT')) return 'FINAL/OT';
+      return 'FINAL';
+    }
+
+    function applyWinChanceColor(el, prob) {
+      if (!el) return;
+      const n = Number(prob);
+      if (n >= 60) el.style.color = 'var(--status-good, #34d399)';
+      else if (n >= 40) el.style.color = 'var(--status-warn, #fbbf24)';
+      else el.style.color = 'var(--status-bad, #f87171)';
+    }
+
     async function checkLiveScores() {
-      if (document.hidden) return;
+      if (document.hidden || isLiveCheckRunning) return;
+      isLiveCheckRunning = true;
       let anyLive = false;
 
+      try {
       if (typeof resolveTeamNextGame === 'function') {
-        if (data?.bills) data.bills.nextGame = resolveTeamNextGame(data.bills, 'bills');
-        if (data?.sabres) data.sabres.nextGame = resolveTeamNextGame(data.sabres, 'sabres');
-        if (data?.bandits) data.bandits.nextGame = resolveTeamNextGame(data.bandits, 'bandits');
+        if (data?.bills?.nextGame) data.bills.nextGame = resolveTeamNextGame(data.bills, 'bills');
+        if (data?.sabres?.nextGame) data.sabres.nextGame = resolveTeamNextGame(data.sabres, 'sabres');
+        if (data?.bandits?.nextGame) data.bandits.nextGame = resolveTeamNextGame(data.bandits, 'bandits');
       }
 
       // 1. Live NFL Check (Bills)
@@ -725,12 +686,13 @@
               stopCountdown('bills-countdown');
               if (prefixEl) prefixEl.innerHTML = `<span class="live-pulse-badge"><span class="live-dot"></span> LIVE IN PROGRESS</span>`;
               if (countdownEl) {
+                countdownEl.classList.add('is-live');
                 countdownEl.innerHTML = `<span class="live-dot"></span> ${detail}`;
-                countdownEl.style.color = '#10b981';
+                countdownEl.style.color = 'var(--status-good, #10b981)';
               }
               if (countdownLabelEl) {
                 countdownLabelEl.textContent = 'LIVE GAME CLOCK';
-                countdownLabelEl.style.color = '#10b981';
+                countdownLabelEl.style.color = 'var(--status-good, #10b981)';
               }
               if (nextOppEl && buf && opp) {
                 const oppName = opp.team?.shortDisplayName || opp.team?.displayName || (data?.bills?.nextGame?.oppShortName || 'Opponent');
@@ -740,7 +702,7 @@
               if (recordsEl) {
                 const bGameDate = data?.bills?.nextGame?.gameTime ? `📅 ${data.bills.nextGame.gameTime} • ` : '';
                 const bMatchupRec = data?.bills?.nextGame?.matchupRecords || 'Live Game Action';
-                recordsEl.innerHTML = `⏱️ Period / Time: <strong style="color: #10b981;">${detail}</strong> • ${bGameDate}${bMatchupRec}`;
+                recordsEl.innerHTML = `⏱️ Period / Time: <strong style="color: var(--status-good, #10b981);">${detail}</strong> • ${bGameDate}${bMatchupRec}`;
               }
               let bProb = undefined;
               if (comp.predictor?.homeTeam && buf) {
@@ -751,13 +713,11 @@
                 }
               }
               if (bProb === undefined) {
-                bProb = calculateLiveNflWinChance(buf?.score || 0, opp?.score || 0, detail, data?.bills?.nextGame?.winChance || 60);
+                bProb = calculateLiveNflWinChance(buf?.score || 0, opp?.score || 0, detail, data?.bills?.nextGame?.winChance ?? 60);
               }
               if (winChanceEl) {
                 winChanceEl.textContent = `${bProb}%`;
-                if (bProb >= 60) winChanceEl.style.color = '#34d399';
-                else if (bProb >= 40) winChanceEl.style.color = '#fbbf24';
-                else winChanceEl.style.color = '#f87171';
+                applyWinChanceColor(winChanceEl, bProb);
               }
             } else if (state === 'post') {
               liveBillsOverrideState = 'post';
@@ -765,8 +725,9 @@
               stopCountdown('bills-countdown');
               if (prefixEl) prefixEl.textContent = 'FINAL SCORE:';
               if (countdownEl) {
-                countdownEl.textContent = detail.includes('OT') ? 'FINAL/OT' : 'FINAL';
-                countdownEl.style.color = '#fff';
+                countdownEl.classList.remove('is-live');
+                countdownEl.textContent = detail.toUpperCase().includes('OT') ? 'FINAL/OT' : 'FINAL';
+                countdownEl.style.color = 'var(--text-main)';
               }
               if (countdownLabelEl) {
                 countdownLabelEl.textContent = 'FINAL SCORE';
@@ -782,10 +743,12 @@
                 const isHome = buf.homeAway === 'home';
                 recordsEl.textContent = isHome ? `Final: BUF ${buf.score || 0}, ${oppName} ${opp.score || 0}` : `Final: ${oppName} ${opp.score || 0}, BUF ${buf.score || 0}`;
               }
-              const finalProb = (parseInt(buf?.score) || 0) > (parseInt(opp?.score) || 0) ? 100 : 0;
+              const bFinalSc = parseInt(buf?.score, 10) || 0;
+              const oFinalSc = parseInt(opp?.score, 10) || 0;
+              const finalProb = bFinalSc > oFinalSc ? 100 : (bFinalSc < oFinalSc ? 0 : 50);
               if (winChanceEl) {
                 winChanceEl.textContent = `${finalProb}%`;
-                winChanceEl.style.color = finalProb === 100 ? '#34d399' : '#f87171';
+                applyWinChanceColor(winChanceEl, finalProb);
               }
             } else {
               liveBillsOverrideState = null;
@@ -809,11 +772,14 @@
             if (timeEl && bng) timeEl.textContent = bng.gameTime || '';
             if (bcEl && bng) bcEl.textContent = (typeof bng.broadcast === 'object' ? bng.broadcast?.network : bng.broadcast) || 'CBS';
             if (winChanceEl && bng) {
-              const prob = bng.winChance || 60;
+              const prob = bng.winChance ?? 60;
               winChanceEl.textContent = `${prob}%`;
-              winChanceEl.style.color = prob >= 60 ? '#34d399' : (prob >= 40 ? '#fbbf24' : '#f87171');
+              applyWinChanceColor(winChanceEl, prob);
             }
-            if (countdownEl) countdownEl.style.color = '';
+            if (countdownEl) {
+              countdownEl.classList.remove('is-live');
+              countdownEl.style.color = '';
+            }
             if (countdownLabelEl) {
               countdownLabelEl.textContent = 'Kickoff In';
               countdownLabelEl.style.color = '';
@@ -862,12 +828,13 @@
               stopCountdown('sabres-countdown');
               if (prefixEl) prefixEl.innerHTML = `<span class="live-pulse-badge"><span class="live-dot"></span> LIVE IN PROGRESS</span>`;
               if (countdownEl) {
+                countdownEl.classList.add('is-live');
                 countdownEl.innerHTML = `<span class="live-dot"></span> ${detail}`;
-                countdownEl.style.color = '#10b981';
+                countdownEl.style.color = 'var(--status-good, #10b981)';
               }
               if (countdownLabelEl) {
                 countdownLabelEl.textContent = 'LIVE GAME CLOCK';
-                countdownLabelEl.style.color = '#10b981';
+                countdownLabelEl.style.color = 'var(--status-good, #10b981)';
               }
               if (nextOppEl && buf && opp) {
                 const oppName = opp.team?.shortDisplayName || opp.team?.displayName || (data?.sabres?.nextGame?.oppShortName || 'Opponent');
@@ -877,14 +844,12 @@
               if (recordsEl) {
                 const sGameDate = data?.sabres?.nextGame?.gameTime ? `📅 ${data.sabres.nextGame.gameTime} • ` : '';
                 const sMatchupRec = data?.sabres?.nextGame?.matchupRecords || 'Live Game Action';
-                recordsEl.innerHTML = `⏱️ Period / Time: <strong style="color: #10b981;">${detail}</strong> • ${sGameDate}${sMatchupRec}`;
+                recordsEl.innerHTML = `⏱️ Period / Time: <strong style="color: var(--status-good, #10b981);">${detail}</strong> • ${sGameDate}${sMatchupRec}`;
               }
-              const sProb = calculateLiveNhlWinChance(buf?.score || 0, opp?.score || 0, detail, data?.sabres?.nextGame?.winChance || 52);
+              const sProb = calculateLiveNhlWinChance(buf?.score || 0, opp?.score || 0, detail, data?.sabres?.nextGame?.winChance ?? 52);
               if (winChanceEl) {
                 winChanceEl.textContent = `${sProb}%`;
-                if (sProb >= 60) winChanceEl.style.color = '#34d399';
-                else if (sProb >= 40) winChanceEl.style.color = '#fbbf24';
-                else winChanceEl.style.color = '#f87171';
+                applyWinChanceColor(winChanceEl, sProb);
               }
             } else if (state === 'post') {
               liveSabresOverrideState = 'post';
@@ -892,8 +857,9 @@
               stopCountdown('sabres-countdown');
               if (prefixEl) prefixEl.textContent = 'FINAL SCORE:';
               if (countdownEl) {
-                countdownEl.textContent = detail.includes('OT') ? 'FINAL/OT' : 'FINAL';
-                countdownEl.style.color = '#fff';
+                countdownEl.classList.remove('is-live');
+                countdownEl.textContent = formatNhlFinalLabel(detail);
+                countdownEl.style.color = 'var(--text-main)';
               }
               if (countdownLabelEl) {
                 countdownLabelEl.textContent = 'FINAL SCORE';
@@ -909,10 +875,12 @@
                 const isHome = buf.homeAway === 'home';
                 recordsEl.textContent = isHome ? `Final: Sabres ${buf.score || 0}, ${oppName} ${opp.score || 0}` : `Final: ${oppName} ${opp.score || 0}, Sabres ${buf.score || 0}`;
               }
-              const finalProb = (parseInt(buf?.score) || 0) > (parseInt(opp?.score) || 0) ? 100 : 0;
+              const sFinalSc = parseInt(buf?.score, 10) || 0;
+              const oFinalSc = parseInt(opp?.score, 10) || 0;
+              const finalProb = sFinalSc > oFinalSc ? 100 : (sFinalSc < oFinalSc ? 0 : 50);
               if (winChanceEl) {
                 winChanceEl.textContent = `${finalProb}%`;
-                winChanceEl.style.color = finalProb === 100 ? '#34d399' : '#f87171';
+                applyWinChanceColor(winChanceEl, finalProb);
               }
             } else {
               liveSabresOverrideState = null;
@@ -936,11 +904,14 @@
             if (timeEl && sng) timeEl.textContent = sng.gameTime || '';
             if (bcEl && sng) bcEl.textContent = sng.broadcast || 'MSG-B';
             if (winChanceEl && sng) {
-              const prob = sng.winChance || 52;
+              const prob = sng.winChance ?? 52;
               winChanceEl.textContent = `${prob}%`;
-              winChanceEl.style.color = prob >= 60 ? '#34d399' : (prob >= 40 ? '#fbbf24' : '#f87171');
+              applyWinChanceColor(winChanceEl, prob);
             }
-            if (countdownEl) countdownEl.style.color = '';
+            if (countdownEl) {
+              countdownEl.classList.remove('is-live');
+              countdownEl.style.color = '';
+            }
             if (countdownLabelEl) {
               countdownLabelEl.textContent = 'Puck Drop In';
               countdownLabelEl.style.color = '';
@@ -989,12 +960,13 @@
               stopCountdown('bandits-countdown');
               if (prefixEl) prefixEl.innerHTML = `<span class="live-pulse-badge"><span class="live-dot"></span> LIVE IN PROGRESS</span>`;
               if (countdownEl) {
+                countdownEl.classList.add('is-live');
                 countdownEl.innerHTML = `<span class="live-dot"></span> ${detail}`;
-                countdownEl.style.color = '#10b981';
+                countdownEl.style.color = 'var(--status-good, #10b981)';
               }
               if (countdownLabelEl) {
                 countdownLabelEl.textContent = 'LIVE GAME CLOCK';
-                countdownLabelEl.style.color = '#10b981';
+                countdownLabelEl.style.color = 'var(--status-good, #10b981)';
               }
               if (nextOppEl && buf && opp) {
                 const oppName = opp.team?.shortDisplayName || opp.team?.displayName || (data?.bandits?.nextGame?.oppShortName || 'Opponent');
@@ -1004,14 +976,12 @@
               if (recordsEl) {
                 const bdGameDate = data?.bandits?.nextGame?.gameTime ? `📅 ${data.bandits.nextGame.gameTime} • ` : '';
                 const bdMatchupRec = data?.bandits?.nextGame?.matchupRecords || 'Live Game Action';
-                recordsEl.innerHTML = `⏱️ Quarter / Time: <strong style="color: #10b981;">${detail}</strong> • ${bdGameDate}${bdMatchupRec}`;
+                recordsEl.innerHTML = `⏱️ Quarter / Time: <strong style="color: var(--status-good, #10b981);">${detail}</strong> • ${bdGameDate}${bdMatchupRec}`;
               }
-              const bdProb = calculateLiveNllWinChance(buf?.score || 0, opp?.score || 0, detail, data?.bandits?.nextGame?.winChance || 54);
+              const bdProb = calculateLiveNllWinChance(buf?.score || 0, opp?.score || 0, detail, data?.bandits?.nextGame?.winChance ?? 54);
               if (winChanceEl) {
                 winChanceEl.textContent = `${bdProb}%`;
-                if (bdProb >= 60) winChanceEl.style.color = '#34d399';
-                else if (bdProb >= 40) winChanceEl.style.color = '#fbbf24';
-                else winChanceEl.style.color = '#f87171';
+                applyWinChanceColor(winChanceEl, bdProb);
               }
             } else if (state === 'post') {
               liveBanditsOverrideState = 'post';
@@ -1019,8 +989,9 @@
               stopCountdown('bandits-countdown');
               if (prefixEl) prefixEl.textContent = 'FINAL SCORE:';
               if (countdownEl) {
-                countdownEl.textContent = detail.includes('OT') ? 'FINAL/OT' : 'FINAL';
-                countdownEl.style.color = '#fff';
+                countdownEl.classList.remove('is-live');
+                countdownEl.textContent = detail.toUpperCase().includes('OT') ? 'FINAL/OT' : 'FINAL';
+                countdownEl.style.color = 'var(--text-main)';
               }
               if (countdownLabelEl) {
                 countdownLabelEl.textContent = 'FINAL SCORE';
@@ -1036,10 +1007,12 @@
                 const isHome = buf.homeAway === 'home';
                 recordsEl.textContent = isHome ? `Final: Bandits ${buf.score || 0}, ${oppName} ${opp.score || 0}` : `Final: ${oppName} ${opp.score || 0}, Bandits ${buf.score || 0}`;
               }
-              const finalProb = (parseInt(buf?.score, 10) || 0) > (parseInt(opp?.score, 10) || 0) ? 100 : 0;
+              const bdFinalSc = parseInt(buf?.score, 10) || 0;
+              const oFinalSc = parseInt(opp?.score, 10) || 0;
+              const finalProb = bdFinalSc > oFinalSc ? 100 : (bdFinalSc < oFinalSc ? 0 : 50);
               if (winChanceEl) {
                 winChanceEl.textContent = `${finalProb}%`;
-                winChanceEl.style.color = finalProb === 100 ? '#34d399' : '#f87171';
+                applyWinChanceColor(winChanceEl, finalProb);
               }
             } else {
               liveBanditsOverrideState = null;
@@ -1065,11 +1038,14 @@
             if (bcEl && bdng) bcEl.textContent = bdng.broadcast || 'ESPN+';
             if (venueEl && bdng) venueEl.textContent = bdng.venue || 'KeyBank Center, Buffalo, NY';
             if (winChanceEl && bdng) {
-              const prob = bdng.winChance || 54;
+              const prob = bdng.winChance ?? 54;
               winChanceEl.textContent = `${prob}%`;
-              winChanceEl.style.color = prob >= 60 ? '#34d399' : (prob >= 40 ? '#fbbf24' : '#f87171');
+              applyWinChanceColor(winChanceEl, prob);
             }
-            if (countdownEl) countdownEl.style.color = '';
+            if (countdownEl) {
+              countdownEl.classList.remove('is-live');
+              countdownEl.style.color = '';
+            }
             if (countdownLabelEl) {
               countdownLabelEl.textContent = 'Faceoff In';
               countdownLabelEl.style.color = '';
@@ -1084,11 +1060,14 @@
         console.warn('Live NLL scoreboard poll:', err);
       }
 
-      // Schedule next poll
-      const pollDelay = anyLive ? 25000 : 60000;
-      if (!document.hidden) {
-        if (livePollTimeout) clearTimeout(livePollTimeout);
-        livePollTimeout = setTimeout(checkLiveScores, pollDelay);
+      } finally {
+        isLiveCheckRunning = false;
+        // Schedule next poll
+        const pollDelay = anyLive ? 25000 : 60000;
+        if (!document.hidden) {
+          if (livePollTimeout) clearTimeout(livePollTimeout);
+          livePollTimeout = setTimeout(checkLiveScores, pollDelay);
+        }
       }
     }
 
@@ -1370,6 +1349,7 @@
 };
 
       try {
+      try {
         const res = await fetch('./data.json?v=' + Date.now(), { cache: 'no-store' });
         if (!res.ok) throw new Error('data.json not loaded');
         data = await res.json();
@@ -1378,52 +1358,63 @@
         data = FALLBACK_DATA;
       }
 
-      if (data && data.theme && typeof applyTheme === 'function') {
+      if (data && typeof applyTheme === 'function') {
         applyTheme(data.theme, data.billsTheme, data.sabresTheme, data.themeUntil, data.banditsTheme);
       }
 
-      const dateStr = new Date(data.updatedAt).toLocaleDateString(undefined, {
-        month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
+      if (typeof resolveTeamNextGame === 'function') {
+        if (data?.bills?.nextGame) data.bills.nextGame = resolveTeamNextGame(data.bills, 'bills');
+        if (data?.sabres?.nextGame) data.sabres.nextGame = resolveTeamNextGame(data.sabres, 'sabres');
+        if (data?.bandits?.nextGame) data.bandits.nextGame = resolveTeamNextGame(data.bandits, 'bandits');
+      }
+
+      const dateStr = new Date(data.updatedAt || Date.now()).toLocaleDateString('en-US', {
+        timeZone: 'America/New_York',
+        month: 'short',
+        day: 'numeric',
+        hour: 'numeric',
+        minute: '2-digit',
+        hour12: true
       });
-      statusEl.textContent = `Updated: ${dateStr}`;
+      statusEl.textContent = `Updated: ${dateStr} ET`;
 
       // Populate Bills Core Card
-      const b = data.bills;
-      document.getElementById('bills-playoff-pct').textContent = `${b.makePlayoffs}%`;
-      document.getElementById('bills-div-pct').textContent = `${b.winDivision}%`;
-      document.getElementById('bills-bye-pct').textContent = `${b.seed1}%`;
+      const b = data.bills || {};
+      const bng = b.nextGame || {};
+      document.getElementById('bills-playoff-pct').textContent = `${b.makePlayoffs ?? '--'}%`;
+      document.getElementById('bills-div-pct').textContent = `${b.winDivision ?? '--'}%`;
+      document.getElementById('bills-bye-pct').textContent = `${b.seed1 ?? '--'}%`;
       document.getElementById('bills-magic-num').textContent = (b.magicNumber !== undefined && b.magicNumber !== null && b.magicNumber !== '') ? b.magicNumber : '--';
       const bMagicSubEl = document.getElementById('bills-magic-sublabel');
       if (bMagicSubEl) bMagicSubEl.textContent = b.magicNumberLabel || 'To Clinch';
       const bMagicBoxEl = document.getElementById('bills-magic-box');
       if (bMagicBoxEl) bMagicBoxEl.title = b.magicNumberTitle || 'Magic number to clinch the AFC East division title';
       const bLevLabelEl = document.getElementById('bills-leverage-label');
-      if (bLevLabelEl) bLevLabelEl.textContent = b.nextGame.leverageLabel || 'Playoff Leverage Impact';
+      if (bLevLabelEl) bLevLabelEl.textContent = bng.leverageLabel || 'Playoff Leverage Impact';
 
-      document.getElementById('bills-game-time').textContent = b.nextGame.gameTime || '';
-      document.getElementById('bills-broadcast').textContent = (typeof b.nextGame.broadcast === 'object' ? b.nextGame.broadcast?.network : b.nextGame.broadcast) || 'CBS';
-      document.getElementById('bills-if-win').textContent = `Win: ${b.nextGame.ifWin}%`;
-      document.getElementById('bills-if-loss').textContent = `Loss: ${b.nextGame.ifLoss}%`;
+      document.getElementById('bills-game-time').textContent = bng.gameTime || '';
+      document.getElementById('bills-broadcast').textContent = (typeof bng.broadcast === 'object' ? bng.broadcast?.network : bng.broadcast) || 'CBS';
+      document.getElementById('bills-if-win').textContent = `Win: ${bng.ifWin ?? '--'}%`;
+      document.getElementById('bills-if-loss').textContent = `Loss: ${bng.ifLoss ?? '--'}%`;
 
       const bWinChanceEl = document.getElementById('bills-win-chance');
-      if (b.nextGame.statusState === 'in' || b.nextGame.statusState === 'post') {
-        const bProb = (b.nextGame.winChance !== undefined && b.nextGame.winChance !== null)
-          ? b.nextGame.winChance
-          : calculateLiveNflWinChance(b.nextGame.bufScore, b.nextGame.oppScore, b.nextGame.statusDetail, 60);
+      if (bng.statusState === 'in' || bng.statusState === 'post') {
+        const bProb = (bng.winChance !== undefined && bng.winChance !== null)
+          ? bng.winChance
+          : calculateLiveNflWinChance(bng.bufScore, bng.oppScore, bng.statusDetail, 60);
         if (bWinChanceEl) {
           bWinChanceEl.textContent = `${bProb}%`;
-          if (bProb >= 60) bWinChanceEl.style.color = '#34d399';
-          else if (bProb >= 40) bWinChanceEl.style.color = '#fbbf24';
-          else bWinChanceEl.style.color = '#f87171';
+          applyWinChanceColor(bWinChanceEl, bProb);
         }
       } else if (!liveBillsOverrideState) {
         if (bWinChanceEl) {
-          bWinChanceEl.textContent = `${b.nextGame.winChance || 68}%`;
-          bWinChanceEl.style.color = '#34d399';
+          const bPreProb = bng.winChance ?? 68;
+          bWinChanceEl.textContent = `${bPreProb}%`;
+          applyWinChanceColor(bWinChanceEl, bPreProb);
         }
       }
 
-      const bLeverage = b.nextGame.leverage ?? (b.nextGame.ifWin - b.nextGame.ifLoss);
+      const bLeverage = bng.leverage ?? (bng.ifWin !== undefined && bng.ifLoss !== undefined ? Math.abs(bng.ifWin - bng.ifLoss) : '--');
       document.getElementById('bills-leverage').textContent = `±${bLeverage}%`;
 
       const bPrefixEl = document.getElementById('bills-matchup-prefix');
@@ -1432,74 +1423,77 @@
       const bCountdownEl = document.getElementById('bills-countdown');
       const bCountdownLabelEl = document.getElementById('bills-countdown-label');
 
-      if (b.nextGame.statusState === 'in') {
+      if (bng.statusState === 'in') {
         stopCountdown('bills-countdown');
         if (bPrefixEl) bPrefixEl.innerHTML = `<span class="live-pulse-badge"><span class="live-dot"></span> LIVE IN PROGRESS</span>`;
-        if (bNextOppEl) bNextOppEl.innerHTML = `<span class="live-score-highlight">${b.nextGame.liveScore || `Bills ${b.nextGame.bufScore || 0} - ${b.nextGame.oppScore || 0} ${b.nextGame.oppShortName || 'Opponent'}`}</span>`;
-        const bGameDate = b.nextGame.gameTime ? `📅 ${b.nextGame.gameTime} • ` : '';
-        if (bRecordsEl) bRecordsEl.innerHTML = `⏱️ Period / Time: <strong style="color: #10b981;">${b.nextGame.statusDetail || 'LIVE'}</strong> • ${bGameDate}${b.nextGame.matchupRecords || ''}`;
+        if (bNextOppEl) bNextOppEl.innerHTML = `<span class="live-score-highlight">${bng.liveScore || `Bills ${bng.bufScore || 0} - ${bng.oppScore || 0} ${bng.oppShortName || 'Opponent'}`}</span>`;
+        const bGameDate = bng.gameTime ? `📅 ${bng.gameTime} • ` : '';
+        if (bRecordsEl) bRecordsEl.innerHTML = `⏱️ Period / Time: <strong style="color: var(--status-good, #10b981);">${bng.statusDetail || 'LIVE'}</strong> • ${bGameDate}${bng.matchupRecords || ''}`;
         if (bCountdownEl) {
-          bCountdownEl.innerHTML = `<span class="live-dot"></span> ${b.nextGame.statusDetail || 'LIVE'}`;
-          bCountdownEl.style.color = '#10b981';
+          bCountdownEl.classList.add('is-live');
+          bCountdownEl.innerHTML = `<span class="live-dot"></span> ${bng.statusDetail || 'LIVE'}`;
+          bCountdownEl.style.color = 'var(--status-good, #10b981)';
         }
         if (bCountdownLabelEl) {
           bCountdownLabelEl.textContent = 'LIVE GAME CLOCK';
-          bCountdownLabelEl.style.color = '#10b981';
+          bCountdownLabelEl.style.color = 'var(--status-good, #10b981)';
         }
-      } else if (b.nextGame.statusState === 'post') {
+      } else if (bng.statusState === 'post') {
         stopCountdown('bills-countdown');
         if (bPrefixEl) bPrefixEl.textContent = 'FINAL SCORE:';
-        if (bNextOppEl) bNextOppEl.textContent = b.nextGame.liveScore || `Bills ${b.nextGame.bufScore || 0} - ${b.nextGame.oppScore || 0} ${b.nextGame.oppShortName || 'Opponent'}`;
-        if (bRecordsEl) bRecordsEl.textContent = `Final: Bills ${b.nextGame.bufScore || 0}, ${b.nextGame.oppShortName || 'Opponent'} ${b.nextGame.oppScore || 0}`;
+        if (bNextOppEl) bNextOppEl.textContent = bng.liveScore || `Bills ${bng.bufScore || 0} - ${bng.oppScore || 0} ${bng.oppShortName || 'Opponent'}`;
+        if (bRecordsEl) bRecordsEl.textContent = `Final: Bills ${bng.bufScore || 0}, ${bng.oppShortName || 'Opponent'} ${bng.oppScore || 0}`;
         if (bCountdownEl) {
-          bCountdownEl.textContent = (b.nextGame.statusDetail || '').includes('OT') ? 'FINAL/OT' : 'FINAL';
-          bCountdownEl.style.color = '#fff';
+          bCountdownEl.classList.remove('is-live');
+          bCountdownEl.textContent = (bng.statusDetail || '').toUpperCase().includes('OT') ? 'FINAL/OT' : 'FINAL';
+          bCountdownEl.style.color = 'var(--text-main)';
         }
         if (bCountdownLabelEl) {
           bCountdownLabelEl.textContent = 'FINAL SCORE';
         }
       } else if (!liveBillsOverrideState) {
+        if (bCountdownEl) bCountdownEl.classList.remove('is-live');
         if (bPrefixEl) bPrefixEl.textContent = 'Next Matchup:';
-        if (bNextOppEl) bNextOppEl.textContent = b.nextGame.opponent;
-        if (bRecordsEl) bRecordsEl.textContent = b.nextGame.matchupRecords || '';
-        const billsIso = resolveGameIso(b.nextGame);
+        if (bNextOppEl) bNextOppEl.textContent = bng.opponent || 'TBD';
+        if (bRecordsEl) bRecordsEl.textContent = bng.matchupRecords || '';
+        const billsIso = resolveGameIso(bng);
         if (billsIso) {
           startCountdown('bills-countdown', billsIso);
-        } else if (b.nextGame && b.nextGame.gameTime) {
-          if (bCountdownEl) bCountdownEl.textContent = b.nextGame.gameTime;
+        } else if (bng.gameTime) {
+          if (bCountdownEl) bCountdownEl.textContent = bng.gameTime;
           if (bCountdownLabelEl) bCountdownLabelEl.textContent = 'Scheduled';
         }
       }
 
       // Populate Sabres Core Card
-      const s = data.sabres;
-      document.getElementById('sabres-playoff-pct').textContent = `${s.makePlayoffs}%`;
-      document.getElementById('sabres-div-pct').textContent = `${s.winDivision}%`;
-      document.getElementById('sabres-wildcard-pct').textContent = `${s.wildcard}%`;
+      const s = data.sabres || {};
+      const sng = s.nextGame || {};
+      document.getElementById('sabres-playoff-pct').textContent = `${s.makePlayoffs ?? '--'}%`;
+      document.getElementById('sabres-div-pct').textContent = `${s.winDivision ?? '--'}%`;
+      document.getElementById('sabres-wildcard-pct').textContent = `${s.wildcard ?? '--'}%`;
       updateSabresProjectionTile(s);
 
-      document.getElementById('sabres-game-time').textContent = s.nextGame.gameTime || '';
-      document.getElementById('sabres-broadcast').textContent = s.nextGame.broadcast || 'MSG-B';
-      document.getElementById('sabres-if-win').textContent = `Win: ${s.nextGame.ifWin}%`;
-      document.getElementById('sabres-if-loss').textContent = `Loss: ${s.nextGame.ifLoss}%`;
+      document.getElementById('sabres-game-time').textContent = sng.gameTime || '';
+      document.getElementById('sabres-broadcast').textContent = sng.broadcast || 'MSG-B';
+      document.getElementById('sabres-if-win').textContent = `Win: ${sng.ifWin ?? '--'}%`;
+      document.getElementById('sabres-if-loss').textContent = `Loss: ${sng.ifLoss ?? '--'}%`;
 
       const sWinChanceEl = document.getElementById('sabres-win-chance');
-      if (s.nextGame.statusState === 'in' || s.nextGame.statusState === 'post') {
-        const sProb = calculateLiveNhlWinChance(s.nextGame.bufScore, s.nextGame.oppScore, s.nextGame.statusDetail, s.nextGame.winChance || 52);
+      if (sng.statusState === 'in' || sng.statusState === 'post') {
+        const sProb = calculateLiveNhlWinChance(sng.bufScore, sng.oppScore, sng.statusDetail, sng.winChance ?? 52);
         if (sWinChanceEl) {
           sWinChanceEl.textContent = `${sProb}%`;
-          if (sProb >= 60) sWinChanceEl.style.color = '#34d399';
-          else if (sProb >= 40) sWinChanceEl.style.color = '#fbbf24';
-          else sWinChanceEl.style.color = '#f87171';
+          applyWinChanceColor(sWinChanceEl, sProb);
         }
       } else if (!liveSabresOverrideState) {
         if (sWinChanceEl) {
-          sWinChanceEl.textContent = `${s.nextGame.winChance || 50}%`;
-          sWinChanceEl.style.color = '#34d399';
+          const sPreProb = sng.winChance ?? 50;
+          sWinChanceEl.textContent = `${sPreProb}%`;
+          applyWinChanceColor(sWinChanceEl, sPreProb);
         }
       }
 
-      const sLeverage = s.nextGame.leverage || (s.nextGame.ifWin - s.nextGame.ifLoss);
+      const sLeverage = sng.leverage ?? (sng.ifWin !== undefined && sng.ifLoss !== undefined ? Math.abs(sng.ifWin - sng.ifLoss) : '--');
       document.getElementById('sabres-leverage').textContent = `±${sLeverage}%`;
 
       const sPrefixEl = document.getElementById('sabres-matchup-prefix');
@@ -1508,41 +1502,44 @@
       const sCountdownEl = document.getElementById('sabres-countdown');
       const sCountdownLabelEl = document.getElementById('sabres-countdown-label');
 
-      if (s.nextGame.statusState === 'in') {
+      if (sng.statusState === 'in') {
         stopCountdown('sabres-countdown');
         if (sPrefixEl) sPrefixEl.innerHTML = `<span class="live-pulse-badge"><span class="live-dot"></span> LIVE IN PROGRESS</span>`;
-        if (sNextOppEl) sNextOppEl.innerHTML = `<span class="live-score-highlight">${s.nextGame.liveScore || `Sabres ${s.nextGame.bufScore || 0} - ${s.nextGame.oppScore || 0} ${s.nextGame.oppShortName || 'Opponent'}`}</span>`;
-        const sGameDate = s.nextGame.gameTime ? `📅 ${s.nextGame.gameTime} • ` : '';
-        if (sRecordsEl) sRecordsEl.innerHTML = `⏱️ Period / Time: <strong style="color: #10b981;">${s.nextGame.statusDetail || 'LIVE'}</strong> • ${sGameDate}${s.nextGame.matchupRecords || ''}`;
+        if (sNextOppEl) sNextOppEl.innerHTML = `<span class="live-score-highlight">${sng.liveScore || `Sabres ${sng.bufScore || 0} - ${sng.oppScore || 0} ${sng.oppShortName || 'Opponent'}`}</span>`;
+        const sGameDate = sng.gameTime ? `📅 ${sng.gameTime} • ` : '';
+        if (sRecordsEl) sRecordsEl.innerHTML = `⏱️ Period / Time: <strong style="color: var(--status-good, #10b981);">${sng.statusDetail || 'LIVE'}</strong> • ${sGameDate}${sng.matchupRecords || ''}`;
         if (sCountdownEl) {
-          sCountdownEl.innerHTML = `<span class="live-dot"></span> ${s.nextGame.statusDetail || 'LIVE'}`;
-          sCountdownEl.style.color = '#10b981';
+          sCountdownEl.classList.add('is-live');
+          sCountdownEl.innerHTML = `<span class="live-dot"></span> ${sng.statusDetail || 'LIVE'}`;
+          sCountdownEl.style.color = 'var(--status-good, #10b981)';
         }
         if (sCountdownLabelEl) {
           sCountdownLabelEl.textContent = 'LIVE GAME CLOCK';
-          sCountdownLabelEl.style.color = '#10b981';
+          sCountdownLabelEl.style.color = 'var(--status-good, #10b981)';
         }
-      } else if (s.nextGame.statusState === 'post') {
+      } else if (sng.statusState === 'post') {
         stopCountdown('sabres-countdown');
         if (sPrefixEl) sPrefixEl.textContent = 'FINAL SCORE:';
-        if (sNextOppEl) sNextOppEl.textContent = s.nextGame.liveScore || `Sabres ${s.nextGame.bufScore || 0} - ${s.nextGame.oppScore || 0} ${s.nextGame.oppShortName || 'Opponent'}`;
-        if (sRecordsEl) sRecordsEl.textContent = `Final: Sabres ${s.nextGame.bufScore || 0}, ${s.nextGame.oppShortName || 'Opponent'} ${s.nextGame.oppScore || 0}`;
+        if (sNextOppEl) sNextOppEl.textContent = sng.liveScore || `Sabres ${sng.bufScore || 0} - ${sng.oppScore || 0} ${sng.oppShortName || 'Opponent'}`;
+        if (sRecordsEl) sRecordsEl.textContent = `Final: Sabres ${sng.bufScore || 0}, ${sng.oppShortName || 'Opponent'} ${sng.oppScore || 0}`;
         if (sCountdownEl) {
-          sCountdownEl.textContent = (s.nextGame.statusDetail || '').includes('OT') ? 'FINAL/OT' : 'FINAL';
-          sCountdownEl.style.color = '#fff';
+          sCountdownEl.classList.remove('is-live');
+          sCountdownEl.textContent = formatNhlFinalLabel(sng.statusDetail);
+          sCountdownEl.style.color = 'var(--text-main)';
         }
         if (sCountdownLabelEl) {
           sCountdownLabelEl.textContent = 'FINAL SCORE';
         }
       } else if (!liveSabresOverrideState) {
+        if (sCountdownEl) sCountdownEl.classList.remove('is-live');
         if (sPrefixEl) sPrefixEl.textContent = 'Next Matchup:';
-        if (sNextOppEl) sNextOppEl.textContent = s.nextGame.opponent;
-        if (sRecordsEl) sRecordsEl.textContent = s.nextGame.matchupRecords || '';
-        const sabresIso = resolveGameIso(s.nextGame);
+        if (sNextOppEl) sNextOppEl.textContent = sng.opponent || 'TBD';
+        if (sRecordsEl) sRecordsEl.textContent = sng.matchupRecords || '';
+        const sabresIso = resolveGameIso(sng);
         if (sabresIso) {
           startCountdown('sabres-countdown', sabresIso);
-        } else if (s.nextGame && s.nextGame.gameTime) {
-          if (sCountdownEl) sCountdownEl.textContent = s.nextGame.gameTime;
+        } else if (sng.gameTime) {
+          if (sCountdownEl) sCountdownEl.textContent = sng.gameTime;
           if (sCountdownLabelEl) sCountdownLabelEl.textContent = 'Scheduled';
         }
       }
@@ -1556,7 +1553,7 @@
         const bdDiffEl = document.getElementById('bandits-diff-val');
         const bdStreakEl = document.getElementById('bandits-streak-val');
         if (bdRecordEl) bdRecordEl.textContent = bd.record || '0-0';
-        if (bdRankEl) bdRankEl.textContent = bd.standingSummary ? bd.standingSummary.replace(' in NLL', '') : '1st';
+        if (bdRankEl) bdRankEl.textContent = bd.standingSummary ? bd.standingSummary.replace(' in NLL', '') : '--';
         const bdDiff = Number(bd.goalDiff || 0);
         if (bdDiffEl) bdDiffEl.textContent = bdDiff > 0 ? `+${bdDiff}` : String(bdDiff);
         if (bdStreakEl) bdStreakEl.textContent = bd.streak || '—';
@@ -1577,19 +1574,15 @@
         }
 
         if (bdg.statusState === 'in' || bdg.statusState === 'post') {
-          const bdProb = calculateLiveNllWinChance(bdg.bufScore, bdg.oppScore, bdg.statusDetail, bdg.winChance || 54);
+          const bdProb = calculateLiveNllWinChance(bdg.bufScore, bdg.oppScore, bdg.statusDetail, bdg.winChance ?? 54);
           if (bdWinChanceEl) {
             bdWinChanceEl.textContent = `${bdProb}%`;
-            if (bdProb >= 60) bdWinChanceEl.style.color = '#34d399';
-            else if (bdProb >= 40) bdWinChanceEl.style.color = '#fbbf24';
-            else bdWinChanceEl.style.color = '#f87171';
+            applyWinChanceColor(bdWinChanceEl, bdProb);
           }
         } else if (!liveBanditsOverrideState && bdWinChanceEl) {
-          const bdProb = bdg.winChance || 54;
+          const bdProb = bdg.winChance ?? 54;
           bdWinChanceEl.textContent = `${bdProb}%`;
-          if (bdProb >= 60) bdWinChanceEl.style.color = '#34d399';
-          else if (bdProb >= 40) bdWinChanceEl.style.color = '#fbbf24';
-          else bdWinChanceEl.style.color = '#f87171';
+          applyWinChanceColor(bdWinChanceEl, bdProb);
         }
 
         const bdPrefixEl = document.getElementById('bandits-matchup-prefix');
@@ -1604,12 +1597,13 @@
           if (bdNextOppEl) bdNextOppEl.innerHTML = `<span class="live-score-highlight">${bdg.liveScore || `Bandits ${bdg.bufScore || 0} - ${bdg.oppScore || 0} ${bdg.oppShortName || 'Opponent'}`}</span>`;
           if (bdRecordsEl) bdRecordsEl.textContent = bdg.matchupRecords || '';
           if (bdCountdownEl) {
+            bdCountdownEl.classList.add('is-live');
             bdCountdownEl.innerHTML = `<span class="live-dot"></span> ${bdg.statusDetail || 'LIVE'}`;
-            bdCountdownEl.style.color = '#10b981';
+            bdCountdownEl.style.color = 'var(--status-good, #10b981)';
           }
           if (bdCountdownLabelEl) {
             bdCountdownLabelEl.textContent = 'LIVE GAME CLOCK';
-            bdCountdownLabelEl.style.color = '#10b981';
+            bdCountdownLabelEl.style.color = 'var(--status-good, #10b981)';
           }
         } else if (bdg.statusState === 'post') {
           stopCountdown('bandits-countdown');
@@ -1617,11 +1611,13 @@
           if (bdNextOppEl) bdNextOppEl.textContent = bdg.liveScore || `Bandits ${bdg.bufScore || 0} - ${bdg.oppScore || 0} ${bdg.oppShortName || 'Opponent'}`;
           if (bdRecordsEl) bdRecordsEl.textContent = bdg.matchupRecords || '';
           if (bdCountdownEl) {
-            bdCountdownEl.textContent = 'FINAL';
-            bdCountdownEl.style.color = '#fff';
+            bdCountdownEl.classList.remove('is-live');
+            bdCountdownEl.textContent = (bdg.statusDetail || '').toUpperCase().includes('OT') ? 'FINAL/OT' : 'FINAL';
+            bdCountdownEl.style.color = 'var(--text-main)';
           }
           if (bdCountdownLabelEl) bdCountdownLabelEl.textContent = 'FINAL SCORE';
         } else if (!liveBanditsOverrideState) {
+          if (bdCountdownEl) bdCountdownEl.classList.remove('is-live');
           if (bdPrefixEl) bdPrefixEl.textContent = 'Next Matchup:';
           if (bdNextOppEl) bdNextOppEl.textContent = bdg.opponent || 'TBD';
           if (bdRecordsEl) bdRecordsEl.textContent = bdg.matchupRecords || '';
@@ -1635,13 +1631,18 @@
         }
       }
 
-      // Defer real-time live game feeds until main thread is idle (INP optimization)
-      if (typeof scheduleWhenIdle === 'function') {
-        scheduleWhenIdle(checkLiveScores, 1800);
-      } else {
-        setTimeout(checkLiveScores, 300);
+      // Defer real-time live game feeds until main thread is idle (INP optimization) — start once to prevent duplicate polling overlap
+      if (!livePollStarted) {
+        livePollStarted = true;
+        if (typeof scheduleWhenIdle === 'function') {
+          scheduleWhenIdle(checkLiveScores, 1800);
+        } else {
+          setTimeout(checkLiveScores, 300);
+        }
       }
-      isDataLoading = false;
+      } finally {
+        isDataLoading = false;
+      }
     }
 
     // Auto-refresh data: only handle bfcache navigation on pageshow
@@ -1661,7 +1662,17 @@
         loadData();
       }
     }, 60 * 1000);
-    document.addEventListener('DOMContentLoaded', loadData);
+    document.addEventListener('DOMContentLoaded', () => {
+      loadData();
+      if (typeof scheduleEasternMidnightRollover === 'function') {
+        scheduleEasternMidnightRollover(() => {
+          liveBillsOverrideState = null;
+          liveSabresOverrideState = null;
+          liveBanditsOverrideState = null;
+          loadData();
+        });
+      }
+    });
   </script>
 </body>
 </html>

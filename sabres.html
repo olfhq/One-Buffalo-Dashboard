@@ -5,9 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Live postseason odds, matchup intelligence, and rooting guides for Buffalo Sabres fans.">
   <link rel="canonical" href="https://onebuffalotracker.fyi/sabres.html">
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <meta http-equiv="Pragma" content="no-cache">
-  <meta http-equiv="Expires" content="0">
 
   <!-- PWA & Mobile App Meta Tags -->
   <link rel="manifest" href="./manifest.json">
@@ -123,10 +120,13 @@
       gap: 4px;
     }
     .hub-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
       font-size: 0.76rem;
       font-weight: 700;
-      padding: 0.32rem 0.7rem;
-      border-radius: 16px;
+      padding: 0.4rem 0.8rem;
+      border-radius: 18px;
       color: var(--text-muted);
       text-decoration: none;
       transition: all 0.2s ease;
@@ -138,10 +138,11 @@
       background: rgba(255, 255, 255, 0.08);
     }
     .hub-pill.active {
-      background: linear-gradient(135deg, #002654, #FCB514);
+      background: #FCB514;
       color: #090d16;
       font-weight: 800;
-      box-shadow: 0 2px 8px rgba(252, 181, 20, 0.4);
+      border: 1px solid #FCB514;
+      box-shadow: 0 2px 8px rgba(252, 181, 20, 0.35);
     }
 
     /* GRADIENT BACK BUTTON */
@@ -366,11 +367,6 @@
       background: rgba(16, 185, 129, 0.3);
       color: #fff;
     }
-    .card-live-border {
-      border: 1px solid rgba(16, 185, 129, 0.5) !important;
-      border-left: 5px solid #10b981 !important;
-      box-shadow: 0 4px 20px rgba(16, 185, 129, 0.2) !important;
-    }
 
     .countdown-box {
       display: flex;
@@ -406,6 +402,18 @@
       border-top: 1px solid rgba(255, 255, 255, 0.07);
       padding-top: 0.75rem;
       align-items: center;
+    }
+    @media (max-width: 600px) {
+      .stakes-bottom-row {
+        grid-template-columns: 1fr;
+        gap: 0.6rem;
+      }
+      .stakes-bottom-row .metric-panel {
+        align-items: flex-start !important;
+      }
+      .stakes-bottom-row .impact-badges-group {
+        justify-content: flex-start;
+      }
     }
 
     .metric-panel { display: flex; flex-direction: column; gap: 0.25rem; }
@@ -446,6 +454,11 @@
       gap: 0.5rem;
       text-align: center;
     }
+    @media (max-width: 640px) {
+      .stat-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
     .stat-box {
       min-width: 0;
       background: rgba(255, 255, 255, 0.03);
@@ -480,13 +493,21 @@
       text-transform: uppercase;
       letter-spacing: 0.5px;
       color: var(--text-muted);
+      margin-top: 0;
       margin-bottom: 0.5rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 0.4rem;
     }
 
     /* TALE OF THE TAPE MATRIX TABLE */
+    .intel-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
     .intel-table {
       width: 100%;
       border-collapse: collapse;
@@ -516,6 +537,11 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 0.75rem;
+    }
+    @media (max-width: 600px) {
+      .context-grid {
+        grid-template-columns: 1fr;
+      }
     }
     .context-card {
       background: var(--card-inner);
@@ -824,9 +850,9 @@
     .dist-fill-sabres { height: 100%; background: var(--sabres-gold); border-radius: 4px; }
     .dist-pct { width: 35px; text-align: right; font-weight: 600; }
 
-    .radar-wrap { display: flex; gap: 0.5rem; }
+    .radar-wrap { display: flex; flex-wrap: wrap; gap: 0.5rem; }
     .radar-item {
-      flex: 1;
+      flex: 1 1 110px;
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid var(--card-border);
       border-radius: 6px;
@@ -889,50 +915,11 @@
       color: #38bdf8;
       text-transform: uppercase;
     }
-    .game-status-live { color: #10b981; }
+    .game-status-live { color: var(--status-good, #10b981); }
 
-    .live-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background-color: #10b981;
-      display: inline-block;
-      margin-right: 4px;
-      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
-      animation: liveDotPulse 1.8s infinite;
-      vertical-align: middle;
-    }
-    @keyframes liveDotPulse {
-      0% {
-        transform: scale(0.95);
-        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
-      }
-      70% {
-        transform: scale(1);
-        box-shadow: 0 0 0 6px rgba(16, 185, 129, 0);
-      }
-      100% {
-        transform: scale(0.95);
-        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
-      }
-    }
     .live-score-highlight {
-      color: #10b981;
+      color: var(--status-good, #10b981);
       font-weight: 800;
-    }
-    .live-pulse-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
-      font-size: 0.65rem;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      padding: 0.1rem 0.45rem;
-      border-radius: 4px;
-      background: rgba(16, 185, 129, 0.2);
-      border: 1px solid rgba(16, 185, 129, 0.5);
-      color: #34d399;
-      text-transform: uppercase;
     }
 
     .verdict-badge {
@@ -1209,9 +1196,10 @@
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.15);
       color: var(--text-muted);
-      border-radius: 4px;
-      padding: 0.2rem 0.55rem;
-      font-size: 0.7rem;
+      border-radius: 6px;
+      padding: 0.4rem 0.75rem;
+      min-height: 36px;
+      font-size: 0.75rem;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -1341,6 +1329,13 @@
       gap: 0.3rem;
       white-space: nowrap;
     }
+    @media (max-width: 600px) {
+      .venue-pill {
+        white-space: normal;
+        max-width: 100%;
+        flex-wrap: wrap;
+      }
+    }
 
     .venue-pill strong {
       font-weight: 800;
@@ -1445,12 +1440,13 @@
     }
 
     /* FAST CSS FILTERING FOR SLATE (ZERO JS RE-RENDERING ON CLICK) */
+    #sabres-scoreboard-grid[data-filter="upcoming"] .pinned-sabres-card[data-game-state="post"],
     #sabres-scoreboard-grid[data-filter="upcoming"] .divider-upcoming,
     #sabres-scoreboard-grid[data-filter="upcoming"] .divider-results,
     #sabres-scoreboard-grid[data-filter="upcoming"] .slate-section-results {
       display: none !important;
     }
-    #sabres-scoreboard-grid[data-filter="results"] .pinned-sabres-card,
+    #sabres-scoreboard-grid[data-filter="results"] .pinned-sabres-card:not([data-game-state="post"]),
     #sabres-scoreboard-grid[data-filter="results"] .divider-upcoming,
     #sabres-scoreboard-grid[data-filter="results"] .slate-section-upcoming,
     #sabres-scoreboard-grid[data-filter="results"] .divider-results {
@@ -1520,8 +1516,9 @@
       border-radius: 4px;
     }
     .month-pill {
-      padding: 0.4rem 0.75rem;
-      font-size: 0.75rem;
+      padding: 0.45rem 0.85rem;
+      min-height: 36px;
+      font-size: 0.76rem;
       font-weight: 700;
       background: var(--card-inner);
       border: 1px solid var(--card-border);
@@ -1708,14 +1705,14 @@
 <body class="sabres-theme">
 
   <header>
-    <div class="nav-switch-row">
+    <nav class="nav-switch-row" aria-label="Primary">
       <a href="./index.html" class="back-nav-btn" data-umami-event="nav-portal-from-sabres">‹ Portal</a>
       <div class="hub-switcher">
         <a href="./bills.html" class="hub-pill" data-umami-event="nav-bills-from-sabres">🦬 Bills Hub</a>
-        <span class="hub-pill active">⚔️ Sabres Hub</span>
+        <span class="hub-pill active" aria-current="page">⚔️ Sabres Hub</span>
         <a href="./bandits.html" class="hub-pill" data-umami-event="nav-bandits-from-sabres">🥍 Bandits Hub</a>
       </div>
-    </div>
+    </nav>
     <h1>BUFFALO SABRES HUB</h1>
     <div class="meta-bar">
       <span id="update-status" aria-live="polite">Loading data...</span>
@@ -1747,7 +1744,7 @@
             </div>
 
             <div class="countdown-box">
-              <div class="countdown-val" id="sabres-countdown" aria-live="polite">--:--:--</div>
+              <div class="countdown-val" id="sabres-countdown">--:--:--</div>
               <div class="countdown-label" id="sabres-countdown-label">Puck Drop In</div>
             </div>
           </div>
@@ -1770,7 +1767,7 @@
         </div>
 
         <div>
-          <div class="section-subtitle">Game Context & Edge Indicators</div>
+          <h2 class="section-subtitle">Game Context & Edge Indicators</h2>
           <div class="context-grid">
             <div class="context-card">
               <span class="context-card-title">Rest Differential</span>
@@ -1786,29 +1783,31 @@
         </div>
 
         <div>
-          <div class="section-subtitle">
+          <h2 class="section-subtitle">
             <span>Tale of the Tape: Team Efficiency</span>
             <span style="font-size: 0.7rem; color: #fbbf24;" id="intel-opp-header">vs. Opponent</span>
+          </h2>
+          <div class="intel-table-wrap">
+            <table class="intel-table">
+              <thead>
+                <tr>
+                  <th style="width: 44%;">Metric Category</th>
+                  <th style="width: 28%; color: #fbbf24;">Buffalo Sabres</th>
+                  <th style="width: 28%; text-align: right;" id="th-opp-name">Opponent</th>
+                </tr>
+              </thead>
+              <tbody id="intel-efficiency-tbody">
+                <!-- Populated dynamically via JS -->
+              </tbody>
+            </table>
           </div>
-          <table class="intel-table">
-            <thead>
-              <tr>
-                <th style="width: 44%;">Metric Category</th>
-                <th style="width: 28%; color: #fbbf24;">Buffalo Sabres</th>
-                <th style="width: 28%; text-align: right;" id="th-opp-name">Opponent</th>
-              </tr>
-            </thead>
-            <tbody id="intel-efficiency-tbody">
-              <!-- Populated dynamically via JS -->
-            </tbody>
-          </table>
         </div>
 
         <div>
-          <div class="section-subtitle">
+          <h2 class="section-subtitle">
             <span>Key Starter & Goaltender Availability Wire</span>
             <span class="availability-badge" id="intel-injuries-badge">Game Day Wire</span>
-          </div>
+          </h2>
           <div id="intel-injuries-container">
             <!-- Populated dynamically via JS: Sabres on left, Opponent on right -->
           </div>
@@ -1819,10 +1818,10 @@
     <!-- TAB 2: WEEKLY SLATE & TV GUIDE -->
     <section id="tab-rooting" class="tab-content" role="tabpanel" aria-labelledby="tab-btn-rooting">
       <div class="card">
-        <div class="section-subtitle">
+        <h2 class="section-subtitle">
           <span>Weekly NHL Schedule & Broadcast Guide</span>
           <span style="font-size: 0.7rem; color: #fbbf24;">Atlantic & Wild Card Chase</span>
-        </div>
+        </h2>
 
         <!-- SLATE FILTER BAR: ALL / UPCOMING / RESULTS -->
         <div class="slate-filter-bar" role="group" aria-label="Filter Weekly Slate">
@@ -1893,17 +1892,17 @@
         </div>
 
         <div>
-          <div class="section-subtitle">Atlantic Division Radar</div>
+          <h2 class="section-subtitle">Atlantic Division Radar</h2>
           <div class="radar-wrap" id="sabres-radar"></div>
         </div>
 
         <div>
-          <div class="section-subtitle">Playoff Seeding Distribution</div>
+          <h2 class="section-subtitle">Playoff Seeding Distribution</h2>
           <div class="dist-bar-wrap" id="sabres-distribution"></div>
         </div>
 
         <div>
-          <div class="section-subtitle">Likely 1st Round Matchups</div>
+          <h2 class="section-subtitle">Likely 1st Round Matchups</h2>
           <div class="opponent-chips" id="sabres-opponents"></div>
         </div>
       </div>
@@ -1912,10 +1911,10 @@
     <!-- TAB 4: FULL SEASON SCHEDULE -->
     <section id="tab-schedule" class="tab-content" role="tabpanel" aria-labelledby="tab-btn-schedule">
       <div class="card">
-        <div class="section-subtitle">
+        <h2 class="section-subtitle">
           <span>2026-27 Buffalo Sabres Season Schedule</span>
           <span style="font-size: 0.72rem; color: #fcb514;" id="sabres-schedule-summary">82 Games • Results & Upcoming Slate</span>
-        </div>
+        </h2>
 
         <!-- Month Filter Pills -->
         <div class="month-pill-bar" id="sabres-month-pills" role="toolbar" aria-label="Filter schedule by month">
@@ -1929,7 +1928,7 @@
           <button type="button" class="month-pill" data-month="APR" onclick="filterSabresMonth('APR')" aria-pressed="false">APR</button>
         </div>
 
-        <div id="sabres-schedule-list" class="schedule-list" role="feed" aria-label="Sabres Season Schedule">
+        <div id="sabres-schedule-list" class="schedule-list" aria-label="Sabres Season Schedule">
           <!-- Populated dynamically by renderSabresSeasonSchedule -->
         </div>
       </div>
@@ -1942,18 +1941,36 @@
 
   <script>
     let liveSabresPollTimer = null;
+    let liveSabresPollStarted = false;
+    let isSabresPolling = false;
     let liveSabresGameData = null;
     let currentSabresOutOfTownGames = [];
     let currentSabresNextGame = null;
+    let currentSabresData = null;
+
+    function formatNhlFinalLabel(detail) {
+      const d = String(detail || '').toUpperCase();
+      if (d.includes('SO') || d.includes('SHOOTOUT')) return 'FINAL/SO';
+      if (d.includes('OT')) return 'FINAL/OT';
+      return 'FINAL';
+    }
+
+    function applyWinChanceColor(el, prob) {
+      if (!el) return;
+      const n = Number(prob);
+      if (n >= 60) el.style.color = 'var(--status-good, #34d399)';
+      else if (n >= 40) el.style.color = 'var(--status-warn, #fbbf24)';
+      else el.style.color = 'var(--status-bad, #f87171)';
+    }
 
     function updateSabresLiveUI(liveData) {
       if (!liveData) {
         // Reset to pregame scheduled state
         const winChanceEl = document.getElementById('sabres-win-chance');
-        const baseProb = currentSabresNextGame?.winChance || 52;
+        const baseProb = currentSabresNextGame?.winChance ?? 52;
         if (winChanceEl) {
           winChanceEl.textContent = `${baseProb}%`;
-          winChanceEl.style.color = baseProb >= 60 ? '#34d399' : (baseProb >= 40 ? '#fbbf24' : '#f87171');
+          applyWinChanceColor(winChanceEl, baseProb);
         }
         const radarBanner = document.getElementById('sabres-radar-live-banner');
         if (radarBanner) radarBanner.style.display = 'none';
@@ -1967,6 +1984,10 @@
         if (prefixEl) prefixEl.textContent = 'Next Matchup:';
         if (nextOppEl) nextOppEl.textContent = currentSabresNextGame?.opponent || 'Next Matchup';
         if (recordsEl) recordsEl.textContent = currentSabresNextGame?.matchupRecords || '';
+        if (countdownEl) {
+          countdownEl.classList.remove('is-live');
+          countdownEl.style.color = '';
+        }
         if (countdownLabelEl) {
           countdownLabelEl.textContent = 'PUCK DROP COUNTDOWN';
           countdownLabelEl.style.color = 'var(--text-muted)';
@@ -1977,13 +1998,21 @@
         }
 
         const pinnedCardEl = document.getElementById('pinned-sabres-card-wrap');
-        if (pinnedCardEl) pinnedCardEl.classList.remove('card-live-border');
+        if (pinnedCardEl) {
+          pinnedCardEl.classList.remove('card-live-border');
+          pinnedCardEl.setAttribute('data-game-state', 'pre');
+        }
         const pinnedTagEl = document.getElementById('pinned-sabres-tag');
         if (pinnedTagEl) pinnedTagEl.textContent = 'WEEKLY SPOTLIGHT';
         const pinnedTitleEl = document.getElementById('pinned-sabres-title');
         if (pinnedTitleEl) pinnedTitleEl.textContent = `Buffalo Sabres ${currentSabresNextGame?.opponent || 'Next Matchup'}`;
         const pinnedRecordsEl = document.getElementById('pinned-sabres-records');
         if (pinnedRecordsEl) pinnedRecordsEl.textContent = `${currentSabresNextGame?.matchupRecords || ''} • Puck Drop: ${currentSabresNextGame?.gameTime || ''}`;
+        const pinnedCountdownEl = document.getElementById('pinned-sabres-countdown');
+        if (pinnedCountdownEl) {
+          pinnedCountdownEl.classList.remove('is-live');
+          pinnedCountdownEl.style.color = '';
+        }
         const pinnedIso = resolveGameIso(currentSabresNextGame);
         if (pinnedIso) {
           startCountdown('pinned-sabres-countdown', pinnedIso);
@@ -1996,15 +2025,13 @@
 
       // Update Game Win Chance live
       const winChanceEl = document.getElementById('sabres-win-chance');
-      const baseProb = currentSabresNextGame?.winChance || 52;
-      const liveWinChance = liveData.winChance !== undefined
+      const baseProb = currentSabresNextGame?.winChance ?? 52;
+      const liveWinChance = liveData.winChance !== undefined && liveData.winChance !== null
         ? liveData.winChance
         : ((isLive || isPost) ? calculateLiveNhlWinChance(bufScore, oppScore, detail, baseProb) : baseProb);
       if (winChanceEl) {
         winChanceEl.textContent = `${liveWinChance}%`;
-        if (liveWinChance >= 60) winChanceEl.style.color = '#34d399';
-        else if (liveWinChance >= 40) winChanceEl.style.color = '#fbbf24';
-        else winChanceEl.style.color = '#f87171';
+        applyWinChanceColor(winChanceEl, liveWinChance);
       }
 
       // 1. Radar Live Banner (Tab 1)
@@ -2018,23 +2045,23 @@
           radarBanner.style.display = 'flex';
           if (radarClock) radarClock.textContent = detail || 'LIVE';
           if (radarDate) {
-            const rawDate = currentSabresNextGame?.gameTime || 'Wed, Oct 21';
-            radarDate.textContent = `• ${rawDate.split('•')[0].trim()}`;
+            const rawDate = currentSabresNextGame?.gameTime || '';
+            radarDate.textContent = rawDate ? `• ${rawDate.split('•')[0].trim()}` : '';
           }
           if (radarScore) radarScore.textContent = `Sabres ${bufScore ?? 0} - ${oppScore ?? 0} ${oppName || 'Opponent'}`;
           if (radarChance) {
             radarChance.innerHTML = `Win Chance: <strong>${liveWinChance}%</strong>`;
             if (liveWinChance >= 60) {
               radarChance.style.background = 'rgba(16, 185, 129, 0.22)';
-              radarChance.style.color = '#34d399';
+              radarChance.style.color = 'var(--status-good, #34d399)';
               radarChance.style.borderColor = 'rgba(16, 185, 129, 0.45)';
             } else if (liveWinChance >= 40) {
               radarChance.style.background = 'rgba(245, 158, 11, 0.22)';
-              radarChance.style.color = '#fbbf24';
+              radarChance.style.color = 'var(--status-warn, #fbbf24)';
               radarChance.style.borderColor = 'rgba(245, 158, 11, 0.45)';
             } else {
               radarChance.style.background = 'rgba(239, 68, 68, 0.22)';
-              radarChance.style.color = '#f87171';
+              radarChance.style.color = 'var(--status-bad, #f87171)';
               radarChance.style.borderColor = 'rgba(239, 68, 68, 0.45)';
             }
           }
@@ -2056,14 +2083,15 @@
         stopCountdown('sabres-countdown');
         if (prefixEl) prefixEl.innerHTML = `<span class="live-pulse-badge"><span class="live-dot"></span> LIVE IN PROGRESS</span>`;
         if (nextOppEl) nextOppEl.innerHTML = `<span class="live-score-highlight">Sabres ${bufScore ?? 0} - ${oppScore ?? 0} ${oppName || 'Opponent'}</span>`;
-        if (recordsEl) recordsEl.innerHTML = `⏱️ Period / Time: <strong style="color: #10b981;">${detail || 'LIVE'}</strong> • ${sabresGameTime}${records || ''}`;
+        if (recordsEl) recordsEl.innerHTML = `⏱️ Period / Time: <strong style="color: var(--status-good, #10b981);">${detail || 'LIVE'}</strong> • ${sabresGameTime}${records || ''}`;
         if (countdownEl) {
+          countdownEl.classList.add('is-live');
           countdownEl.innerHTML = `<span class="live-dot"></span> ${detail || 'LIVE'}`;
-          countdownEl.style.color = '#10b981';
+          countdownEl.style.color = 'var(--status-good, #10b981)';
         }
         if (countdownLabelEl) {
           countdownLabelEl.textContent = 'LIVE GAME CLOCK';
-          countdownLabelEl.style.color = '#10b981';
+          countdownLabelEl.style.color = 'var(--status-good, #10b981)';
         }
       } else if (isPost) {
         stopCountdown('sabres-countdown');
@@ -2071,8 +2099,9 @@
         if (nextOppEl) nextOppEl.textContent = `Sabres ${bufScore ?? 0} - ${oppScore ?? 0} ${oppName || 'Opponent'}`;
         if (recordsEl) recordsEl.textContent = `Final: Sabres ${bufScore ?? 0}, ${oppName || 'Opponent'} ${oppScore ?? 0} • ${sabresGameTime}${records || ''}`;
         if (countdownEl) {
-          countdownEl.textContent = (detail || '').includes('OT') ? 'FINAL/OT' : 'FINAL';
-          countdownEl.style.color = '#fff';
+          countdownEl.classList.remove('is-live');
+          countdownEl.textContent = formatNhlFinalLabel(detail);
+          countdownEl.style.color = 'var(--text-main)';
         }
         if (countdownLabelEl) {
           countdownLabelEl.textContent = 'FINAL SCORE';
@@ -2092,36 +2121,44 @@
         pinnedWinChanceEl.innerHTML = `Win Chance: <strong>${liveWinChance}%</strong>`;
         if (liveWinChance >= 60) {
           pinnedWinChanceEl.style.background = 'rgba(16, 185, 129, 0.22)';
-          pinnedWinChanceEl.style.color = '#34d399';
+          pinnedWinChanceEl.style.color = 'var(--status-good, #34d399)';
           pinnedWinChanceEl.style.borderColor = 'rgba(16, 185, 129, 0.45)';
         } else if (liveWinChance >= 40) {
           pinnedWinChanceEl.style.background = 'rgba(245, 158, 11, 0.22)';
-          pinnedWinChanceEl.style.color = '#fbbf24';
+          pinnedWinChanceEl.style.color = 'var(--status-warn, #fbbf24)';
           pinnedWinChanceEl.style.borderColor = 'rgba(245, 158, 11, 0.45)';
         } else {
           pinnedWinChanceEl.style.background = 'rgba(239, 68, 68, 0.22)';
-          pinnedWinChanceEl.style.color = '#f87171';
+          pinnedWinChanceEl.style.color = 'var(--status-bad, #f87171)';
           pinnedWinChanceEl.style.borderColor = 'rgba(239, 68, 68, 0.45)';
         }
       }
 
       if (isLive) {
         stopCountdown('pinned-sabres-countdown');
-        if (pinnedCardEl) pinnedCardEl.classList.add('card-live-border');
+        if (pinnedCardEl) {
+          pinnedCardEl.classList.add('card-live-border');
+          pinnedCardEl.setAttribute('data-game-state', 'in');
+        }
         if (pinnedTagEl) pinnedTagEl.innerHTML = `<span class="live-dot"></span> LIVE NOW`;
         if (pinnedCountdownEl) {
+          pinnedCountdownEl.classList.add('is-live');
           pinnedCountdownEl.innerHTML = `<span class="live-dot"></span> ${detail || 'LIVE'}`;
-          pinnedCountdownEl.style.color = '#10b981';
+          pinnedCountdownEl.style.color = 'var(--status-good, #10b981)';
         }
         if (pinnedTitleEl) pinnedTitleEl.innerHTML = `Buffalo Sabres ${bufScore ?? 0} - ${oppScore ?? 0} ${oppName || 'Opponent'}`;
-        if (pinnedRecordsEl) pinnedRecordsEl.innerHTML = `⏱️ Period / Time: <strong style="color: #10b981;">${detail || 'LIVE'}</strong> • ${sabresGameTime}${records || ''}`;
+        if (pinnedRecordsEl) pinnedRecordsEl.innerHTML = `⏱️ Period / Time: <strong style="color: var(--status-good, #10b981);">${detail || 'LIVE'}</strong> • ${sabresGameTime}${records || ''}`;
       } else if (isPost) {
         stopCountdown('pinned-sabres-countdown');
-        if (pinnedCardEl) pinnedCardEl.classList.remove('card-live-border');
+        if (pinnedCardEl) {
+          pinnedCardEl.classList.remove('card-live-border');
+          pinnedCardEl.setAttribute('data-game-state', 'post');
+        }
         if (pinnedTagEl) pinnedTagEl.textContent = 'FINAL';
         if (pinnedCountdownEl) {
-          pinnedCountdownEl.textContent = (detail || '').includes('OT') ? 'FINAL/OT' : 'FINAL';
-          pinnedCountdownEl.style.color = '#fff';
+          pinnedCountdownEl.classList.remove('is-live');
+          pinnedCountdownEl.textContent = formatNhlFinalLabel(detail);
+          pinnedCountdownEl.style.color = 'var(--text-main)';
         }
         if (pinnedTitleEl) pinnedTitleEl.textContent = `Buffalo Sabres ${bufScore ?? 0} - ${oppScore ?? 0} ${oppName || 'Opponent'}`;
         if (pinnedRecordsEl) pinnedRecordsEl.textContent = `Final: Sabres ${bufScore ?? 0}, ${oppName || 'Opponent'} ${oppScore ?? 0} • ${sabresGameTime}${records || ''}`;
@@ -2570,15 +2607,7 @@
         defaultOpenDate = seenDates[0];
       }
 
-      let out = `
-        <div class="slate-accordion-toolbar">
-          <span class="slate-toolbar-note">💡 Tap day headers to expand or collapse slates</span>
-          <div class="slate-toolbar-actions">
-            <button type="button" class="slate-toolbar-btn" onclick="toggleAllSlateAccordions(true)">Expand All</button>
-            <button type="button" class="slate-toolbar-btn" onclick="toggleAllSlateAccordions(false)">Collapse All</button>
-          </div>
-        </div>
-      `;
+      let out = '';
 
       seenDates.forEach(dateKey => {
         const list = grouped[dateKey];
@@ -2642,9 +2671,10 @@
       const resultsGames = allGames.filter(g => g.statusState === 'post');
 
       // Update counter badges to reflect all rendered matchup cards accurately
+      const sgState = liveSabresGameData?.state || sg?.statusState || 'pre';
       const totalAll = allGames.length + (sg ? 1 : 0);
-      const totalUp = upcomingGames.length + (sg && sg.statusState !== 'post' ? 1 : 0);
-      const totalRes = resultsGames.length + (sg && sg.statusState === 'post' ? 1 : 0);
+      const totalUp = upcomingGames.length + (sg && sgState !== 'post' ? 1 : 0);
+      const totalRes = resultsGames.length + (sg && sgState === 'post' ? 1 : 0);
 
       const countAllEl = document.getElementById('count-all');
       const countUpEl = document.getElementById('count-upcoming');
@@ -2669,6 +2699,7 @@
 
         const isLive = liveInfo?.state === 'in';
         const isPost = liveInfo?.state === 'post';
+        const pinnedGameState = isLive ? 'in' : (isPost ? 'post' : 'pre');
 
         const enrichedSabres = {
           opponent: sg.opponent || 'Next Matchup',
@@ -2679,23 +2710,24 @@
           broadcast: sg.broadcast || 'MSG-B',
           announcers: sg.announcers || 'Dan Dunleavy, Rob Ray',
           venue: sg.venue || 'KeyBank Center, Buffalo, NY',
-          winChance: sg.winChance || 52,
-          ifWin: sg.ifWin || 44,
-          ifLoss: sg.ifLoss || 33,
-          leverage: sg.leverage || 11
+          winChance: sg.winChance ?? 52,
+          ifWin: sg.ifWin ?? 44,
+          ifLoss: sg.ifLoss ?? 33,
+          leverage: sg.leverage ?? Math.abs((sg.ifWin ?? 44) - (sg.ifLoss ?? 33))
         };
 
         const bcClass = getNhlBroadcastClass(enrichedSabres.broadcast);
         const cardLiveClass = isLive ? 'card-live-border' : '';
         const tagHtml = isLive ? '<span class="live-dot"></span> LIVE NOW' : (isPost ? 'FINAL' : 'WEEKLY SPOTLIGHT');
-        const countdownHtml = isLive ? `<span class="live-dot"></span> ${liveInfo.detail}` : (isPost ? 'FINAL' : '--:--:--');
-        const countdownStyle = isLive ? 'color: #10b981;' : '';
+        const countdownHtml = isLive ? `<span class="live-dot"></span> ${liveInfo.detail}` : (isPost ? formatNhlFinalLabel(liveInfo.detail) : '--:--:--');
+        const countdownClass = isLive ? 'is-live' : '';
+        const countdownStyle = isLive ? 'color: var(--status-good, #10b981);' : (isPost ? 'color: var(--text-main);' : '');
         const matchupTitleHtml = (isLive || isPost)
           ? `Buffalo Sabres ${liveInfo.bufScore ?? 0} - ${liveInfo.oppScore ?? 0} ${liveInfo.oppName || enrichedSabres.oppShortName}`
           : `Buffalo Sabres ${enrichedSabres.opponent}`;
         const sabresDatePrefix = enrichedSabres.gameTime ? `📅 ${enrichedSabres.gameTime} • ` : '';
         const recordsSubHtml = isLive
-          ? `⏱️ Period / Time: <strong style="color: #10b981;">${liveInfo.detail}</strong> • ${sabresDatePrefix}${enrichedSabres.records}`
+          ? `⏱️ Period / Time: <strong style="color: var(--status-good, #10b981);">${liveInfo.detail}</strong> • ${sabresDatePrefix}${enrichedSabres.records}`
           : (isPost
             ? `Final: Sabres ${liveInfo.bufScore ?? 0}, ${liveInfo.oppName || enrichedSabres.oppShortName} ${liveInfo.oppScore ?? 0} • ${sabresDatePrefix}${enrichedSabres.records}`
             : `${enrichedSabres.records} • Puck Drop: ${enrichedSabres.gameTime}`);
@@ -2704,15 +2736,15 @@
           ? calculateLiveNhlWinChance(liveInfo.bufScore, liveInfo.oppScore, liveInfo.detail, enrichedSabres.winChance)
           : enrichedSabres.winChance;
 
-        let pinnedWinChanceStyle = 'background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.35);';
+        let pinnedWinChanceStyle = 'background: rgba(56, 189, 248, 0.15); color: var(--status-info, #38bdf8); border: 1px solid rgba(56, 189, 248, 0.35);';
         if (isLive || isPost) {
-          if (curPinnedWinProb >= 60) pinnedWinChanceStyle = 'background: rgba(16, 185, 129, 0.22); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.45);';
-          else if (curPinnedWinProb >= 40) pinnedWinChanceStyle = 'background: rgba(245, 158, 11, 0.22); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.45);';
-          else pinnedWinChanceStyle = 'background: rgba(239, 68, 68, 0.22); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.45);';
+          if (curPinnedWinProb >= 60) pinnedWinChanceStyle = 'background: rgba(16, 185, 129, 0.22); color: var(--status-good, #34d399); border: 1px solid rgba(16, 185, 129, 0.45);';
+          else if (curPinnedWinProb >= 40) pinnedWinChanceStyle = 'background: rgba(245, 158, 11, 0.22); color: var(--status-warn, #fbbf24); border: 1px solid rgba(245, 158, 11, 0.45);';
+          else pinnedWinChanceStyle = 'background: rgba(239, 68, 68, 0.22); color: var(--status-bad, #f87171); border: 1px solid rgba(239, 68, 68, 0.45);';
         }
 
         sabresCardHtml = `
-          <div class="pinned-sabres-card ${cardLiveClass}" id="pinned-sabres-card-wrap">
+          <div class="pinned-sabres-card ${cardLiveClass}" id="pinned-sabres-card-wrap" data-game-state="${pinnedGameState}">
             <div class="pinned-header-bar">
               <div class="pinned-title-group">
                 <span>📌</span>
@@ -2721,7 +2753,7 @@
               </div>
               <div class="pinned-countdown-wrap">
                 <span>${isLive ? '⏱️' : '⏳'}</span>
-                <span id="pinned-sabres-countdown" style="${countdownStyle}">${countdownHtml}</span>
+                <span id="pinned-sabres-countdown" class="${countdownClass}" style="${countdownStyle}">${countdownHtml}</span>
               </div>
             </div>
 
@@ -2746,8 +2778,21 @@
         `;
       }
 
-      // Always include pinned Sabres card in DOM; CSS data-filter hides it automatically on results
+      // Always include pinned Sabres card in DOM; CSS data-filter + data-game-state manages visibility
       html += sabresCardHtml;
+
+      // Single Expand/Collapse All toolbar rendered once across Upcoming & Results accordions
+      if (upcomingGames.length > 0 || resultsGames.length > 0) {
+        html += `
+          <div class="slate-accordion-toolbar">
+            <span class="slate-toolbar-note">💡 Tap day headers to expand or collapse slates</span>
+            <div class="slate-toolbar-actions">
+              <button type="button" class="slate-toolbar-btn" onclick="toggleAllSlateAccordions(true)">Expand All</button>
+              <button type="button" class="slate-toolbar-btn" onclick="toggleAllSlateAccordions(false)">Collapse All</button>
+            </div>
+          </div>
+        `;
+      }
 
       // Upcoming Section Container
       if (upcomingGames.length > 0) {
@@ -2799,14 +2844,20 @@
     }
 
     async function pollLiveSabresScoreboard() {
-      if (document.hidden) return;
+      if (document.hidden || isSabresPolling) return;
+      isSabresPolling = true;
       let isAnyLive = false;
 
       try {
+        if (typeof resolveTeamNextGame === 'function' && currentSabresData?.nextGame) {
+          currentSabresData.nextGame = resolveTeamNextGame(currentSabresData, 'sabres');
+          currentSabresNextGame = currentSabresData.nextGame;
+        }
+
         const res = await fetch('https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard', { cache: 'no-store' });
         if (!res.ok) throw new Error('ESPN NHL Scoreboard unavailable');
-        const data = await res.json();
-        const events = data.events || [];
+        const sbData = await res.json();
+        const events = sbData.events || [];
 
         // 1. Check Buffalo Sabres Hero Game (Tab 1, Tab 2, Tab 3)
         const sabresEv = events.find(ev => {
@@ -2814,7 +2865,8 @@
           return comp?.competitors?.some(c => c.team?.abbreviation === 'BUF' || c.team?.id === '2' || c.team?.displayName === 'Buffalo Sabres');
         });
 
-        const isMatchingSabresGame = sabresEv && isSameTeamGame(sabresEv, currentSabresNextGame, 'BUF');
+        const isMatchingSabresGame = sabresEv && isSameTeamGame(sabresEv, currentSabresNextGame, 'BUF') &&
+          (typeof shouldDisplayLiveEvent !== 'function' || shouldDisplayLiveEvent(sabresEv));
 
         if (isMatchingSabresGame) {
           const comp = sabresEv.competitions[0];
@@ -2830,7 +2882,7 @@
 
           if (state === 'in' || state === 'post') {
             const isHome = buf ? buf.homeAway === 'home' : !(currentSabresNextGame?.opponent || '').startsWith('@');
-            const liveWinProb = calculateLiveNhlWinChance(buf?.score || 0, opp?.score || 0, detail, currentSabresNextGame?.winChance || 52);
+            const liveWinProb = calculateLiveNhlWinChance(buf?.score || 0, opp?.score || 0, detail, currentSabresNextGame?.winChance ?? 52);
             liveSabresGameData = {
               state,
               detail,
@@ -2852,19 +2904,21 @@
                 : `${oppName} ${opp?.score || 0} - ${buf?.score || 0} Sabres`;
             }
             updateSabresLiveUI(liveSabresGameData);
-          }
-        } else if (sabresEv && !isMatchingSabresGame) {
-          if (liveSabresGameData) {
+          } else if (liveSabresGameData) {
             liveSabresGameData = null;
-            if (currentSabresNextGame && currentSabresNextGame.statusState !== 'pre') {
-              currentSabresNextGame.statusState = 'pre';
-              currentSabresNextGame.bufScore = '';
-              currentSabresNextGame.oppScore = '';
-              currentSabresNextGame.liveScore = null;
-            }
             updateSabresLiveUI(null);
             renderSabresScoreboard(currentSabresOutOfTownGames, currentSabresNextGame);
           }
+        } else if (liveSabresGameData) {
+          liveSabresGameData = null;
+          if (currentSabresNextGame && currentSabresNextGame.statusState !== 'pre') {
+            currentSabresNextGame.statusState = 'pre';
+            currentSabresNextGame.bufScore = '';
+            currentSabresNextGame.oppScore = '';
+            currentSabresNextGame.liveScore = null;
+          }
+          updateSabresLiveUI(null);
+          renderSabresScoreboard(currentSabresOutOfTownGames, currentSabresNextGame);
         }
 
         // 2. Overlay Out-of-Town Games (Tab 3)
@@ -3003,12 +3057,13 @@
         }
       } catch (err) {
         console.warn('Live Sabres poller catch:', err);
-      }
-
-      const delay = isAnyLive ? 25000 : 60000;
-      if (!document.hidden) {
-        if (liveSabresPollTimer) clearTimeout(liveSabresPollTimer);
-        liveSabresPollTimer = setTimeout(pollLiveSabresScoreboard, delay);
+      } finally {
+        isSabresPolling = false;
+        const delay = isAnyLive ? 25000 : 60000;
+        if (!document.hidden) {
+          if (liveSabresPollTimer) clearTimeout(liveSabresPollTimer);
+          liveSabresPollTimer = setTimeout(pollLiveSabresScoreboard, delay);
+        }
       }
     }
 
@@ -3044,12 +3099,15 @@
         return;
       }
 
-      // Find next upcoming game
+      // Find next upcoming game; in offseason fall back to last played or first available month
       const nextGameIdx = games.findIndex(g => g.statusState === 'pre' || g.statusState === 'in');
-      const nextGameMonth = nextGameIdx !== -1 ? games[nextGameIdx].monthLabel : 'NOV';
+      const lastPlayedGame = [...games].reverse().find(g => g.statusState === 'post');
+      const defaultMonth = nextGameIdx !== -1
+        ? games[nextGameIdx].monthLabel
+        : (lastPlayedGame?.monthLabel || games[0]?.monthLabel || 'ALL');
 
       if (!activeMonth) {
-        activeMonth = currentSabresActiveMonth || nextGameMonth || 'NOV';
+        activeMonth = currentSabresActiveMonth || defaultMonth;
         currentSabresActiveMonth = activeMonth;
       }
 
@@ -5799,28 +5857,41 @@
 };
 
       try {
+      let usedFallback = false;
+      try {
         const res = await fetch('./data.json?v=' + Date.now(), { cache: 'no-store' });
         if (!res.ok) throw new Error('data.json not loaded');
         data = await res.json();
       } catch (err) {
         console.warn('Network/CORS fetch failed, using embedded fallback data:', err);
         data = FALLBACK_DATA;
+        usedFallback = true;
       }
 
-      if (data && data.theme && typeof applyTheme === 'function') {
+      if (data && typeof applyTheme === 'function') {
         applyTheme(data.theme, data.billsTheme, data.sabresTheme, data.themeUntil, data.banditsTheme);
       }
 
-      const dateStr = new Date(data.updatedAt).toLocaleDateString(undefined, {
-        month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
+      const dateStr = new Date(data.updatedAt || Date.now()).toLocaleDateString('en-US', {
+        timeZone: 'America/New_York',
+        month: 'short',
+        day: 'numeric',
+        hour: 'numeric',
+        minute: '2-digit',
+        hour12: true
       });
-      statusEl.textContent = `Updated: ${dateStr}`;
+      statusEl.textContent = `Updated: ${dateStr} ET`;
 
-      const s = data.sabres;
-      currentSabresNextGame = s.nextGame;
-      document.getElementById('sabres-playoff-pct').textContent = `${s.makePlayoffs}%`;
-      document.getElementById('sabres-div-pct').textContent = `${s.winDivision}%`;
-      document.getElementById('sabres-wildcard-pct').textContent = `${s.wildcard}%`;
+      const s = data.sabres || {};
+      currentSabresData = s;
+      if (typeof resolveTeamNextGame === 'function' && s.nextGame) {
+        s.nextGame = resolveTeamNextGame(s, 'sabres');
+      }
+      const ng = s.nextGame || {};
+      currentSabresNextGame = s.nextGame || null;
+      document.getElementById('sabres-playoff-pct').textContent = `${s.makePlayoffs ?? '--'}%`;
+      document.getElementById('sabres-div-pct').textContent = `${s.winDivision ?? '--'}%`;
+      document.getElementById('sabres-wildcard-pct').textContent = `${s.wildcard ?? '--'}%`;
       updateSabresProjectionTile(s);
 
       const sClinchBox = document.getElementById('sabres-clinch-box');
@@ -5836,23 +5907,23 @@
         sClinchText.textContent = `No clinching scenarios available this week (${statusDetail})`;
       }
 
-      document.getElementById('sabres-game-time').textContent = s.nextGame.gameTime || '';
-      document.getElementById('sabres-broadcast').textContent = s.nextGame.broadcast || 'MSG-B';
-      document.getElementById('sabres-if-win').textContent = `Win: ${s.nextGame.ifWin}%`;
-      document.getElementById('sabres-if-loss').textContent = `Loss: ${s.nextGame.ifLoss}%`;
+      document.getElementById('sabres-game-time').textContent = ng.gameTime || '';
+      document.getElementById('sabres-broadcast').textContent = ng.broadcast || 'MSG-B';
+      document.getElementById('sabres-if-win').textContent = `Win: ${ng.ifWin ?? '--'}%`;
+      document.getElementById('sabres-if-loss').textContent = `Loss: ${ng.ifLoss ?? '--'}%`;
 
-      const sLeverage = s.nextGame.leverage || (s.nextGame.ifWin - s.nextGame.ifLoss);
+      const sLeverage = ng.leverage ?? (ng.ifWin !== undefined && ng.ifLoss !== undefined ? Math.abs(ng.ifWin - ng.ifLoss) : '--');
       document.getElementById('sabres-leverage').textContent = `±${sLeverage}%`;
 
-      if (s.nextGame.statusState === 'in' || s.nextGame.statusState === 'post') {
+      if (ng.statusState === 'in' || ng.statusState === 'post') {
         liveSabresGameData = {
-          state: s.nextGame.statusState,
-          detail: s.nextGame.statusDetail || (s.nextGame.statusState === 'in' ? 'LIVE' : 'FINAL'),
-          bufScore: s.nextGame.bufScore ?? 0,
-          oppScore: s.nextGame.oppScore ?? 0,
-          oppName: s.nextGame.oppShortName || 'Opponent',
-          records: s.nextGame.matchupRecords || '',
-          winChance: s.nextGame.winChance
+          state: ng.statusState,
+          detail: ng.statusDetail || (ng.statusState === 'in' ? 'LIVE' : 'FINAL'),
+          bufScore: ng.bufScore ?? 0,
+          oppScore: ng.oppScore ?? 0,
+          oppName: ng.oppShortName || 'Opponent',
+          records: ng.matchupRecords || '',
+          winChance: ng.winChance
         };
         updateSabresLiveUI(liveSabresGameData);
       } else if (liveSabresGameData && (liveSabresGameData.state === 'in' || liveSabresGameData.state === 'post')) {
@@ -5872,17 +5943,23 @@
           updateSabresLiveUI(null);
         }
       } else {
-        document.getElementById('sabres-win-chance').textContent = `${s.nextGame.winChance || 52}%`;
+        const sWinEl = document.getElementById('sabres-win-chance');
+        const sBaseProb = ng.winChance ?? 52;
+        if (sWinEl) {
+          sWinEl.textContent = `${sBaseProb}%`;
+          applyWinChanceColor(sWinEl, sBaseProb);
+        }
         document.getElementById('sabres-matchup-prefix').textContent = 'Next Matchup:';
-        document.getElementById('sabres-next-opp').textContent = s.nextGame.opponent;
-        document.getElementById('sabres-records').textContent = s.nextGame.matchupRecords || '';
-        const sabresIso = resolveGameIso(s.nextGame);
+        document.getElementById('sabres-next-opp').textContent = ng.opponent || 'TBD';
+        document.getElementById('sabres-records').textContent = ng.matchupRecords || '';
+        const sCountdownEl = document.getElementById('sabres-countdown');
+        if (sCountdownEl) sCountdownEl.classList.remove('is-live');
+        const sabresIso = resolveGameIso(ng);
         if (sabresIso) {
           startCountdown('sabres-countdown', sabresIso);
-        } else if (s.nextGame && s.nextGame.gameTime) {
-          const sCountdownEl = document.getElementById('sabres-countdown');
+        } else if (ng.gameTime) {
           const sCountdownLabelEl = document.getElementById('sabres-countdown-label');
-          if (sCountdownEl) sCountdownEl.textContent = s.nextGame.gameTime;
+          if (sCountdownEl) sCountdownEl.textContent = ng.gameTime;
           if (sCountdownLabelEl) sCountdownLabelEl.textContent = 'Scheduled';
         }
       }
@@ -5909,56 +5986,87 @@
       }
 
       // Populate Matchup Intel Tab
-      const oppShort = s.nextGame.oppShortName || 'Opponent';
+      const oppShort = ng.oppShortName || 'Opponent';
       document.getElementById('intel-opp-header').textContent = `vs. ${oppShort}`;
       document.getElementById('th-opp-name').textContent = oppShort;
 
-      if (s.nextGame.restAdvantage) {
-        document.getElementById('intel-rest-diff').textContent = s.nextGame.restAdvantage.summary || 'Even';
-        document.getElementById('intel-rest-sub').textContent = `Sabres: ${s.nextGame.restAdvantage.sabresDays}d | ${oppShort}: ${s.nextGame.restAdvantage.oppDays}d`;
+      if (ng.restAdvantage) {
+        document.getElementById('intel-rest-diff').textContent = ng.restAdvantage.summary || 'Even';
+        document.getElementById('intel-rest-sub').textContent = `Sabres: ${ng.restAdvantage.sabresDays ?? '--'}d | ${oppShort}: ${ng.restAdvantage.oppDays ?? '--'}d`;
       }
-      if (s.nextGame.specialTeams) {
-        document.getElementById('intel-st-margin').textContent = s.nextGame.specialTeams?.advantage || 'Even Differential';
-        const bufST = s.nextGame.specialTeams?.sabres ? s.nextGame.specialTeams.sabres.split('|')[0].trim() : 'PP: --';
-        const oppST = s.nextGame.specialTeams?.opp ? s.nextGame.specialTeams.opp.split('|')[0].trim() : 'PP: --';
+      if (ng.specialTeams) {
+        document.getElementById('intel-st-margin').textContent = ng.specialTeams?.advantage || 'Even Differential';
+        const bufST = ng.specialTeams?.sabres ? ng.specialTeams.sabres.split('|')[0].trim() : 'PP: --';
+        const oppST = ng.specialTeams?.opp ? ng.specialTeams.opp.split('|')[0].trim() : 'PP: --';
         document.getElementById('intel-st-sub').textContent = `BUF: ${bufST} | ${oppShort}: ${oppST}`;
       }
 
       const tbody = document.getElementById('intel-efficiency-tbody');
-      const efficiencyData = (Array.isArray(s.nextGame?.efficiency) && s.nextGame.efficiency.length > 0)
-        ? s.nextGame.efficiency
-        : (FALLBACK_DATA.sabres.nextGame.efficiency || []);
+      const efficiencyData = (Array.isArray(ng.efficiency) && ng.efficiency.length > 0)
+        ? ng.efficiency
+        : (usedFallback ? (FALLBACK_DATA.sabres.nextGame.efficiency || []) : []);
 
-      if (tbody && efficiencyData.length > 0) {
-        tbody.innerHTML = renderEfficiencyRows(efficiencyData, 'sabres');
+      if (tbody) {
+        if (efficiencyData.length > 0) {
+          tbody.innerHTML = renderEfficiencyRows(efficiencyData, 'sabres');
+        } else {
+          tbody.innerHTML = `<tr><td colspan="3" style="text-align:center; color: var(--text-muted);">Team efficiency stats unavailable for this matchup.</td></tr>`;
+        }
       }
 
       // Populate Full Dynamic Injury / Goaltender Wire (Split: Sabres on left, Opponent on right)
       const injuryContainer = document.getElementById('intel-injuries-container');
-      const injuriesList = (Array.isArray(s.nextGame?.injuries) && s.nextGame.injuries.length > 0)
-        ? s.nextGame.injuries
-        : (FALLBACK_DATA.sabres.nextGame.injuries || []);
+      const injuriesList = (Array.isArray(ng.injuries) && ng.injuries.length > 0)
+        ? ng.injuries
+        : (usedFallback ? (FALLBACK_DATA.sabres.nextGame.injuries || []) : []);
 
       const injuryBadge = document.getElementById('intel-injuries-badge');
-      if (injuryBadge && injuriesList.length > 0) {
-        injuryBadge.textContent = `${injuriesList.length} Active Reports`;
+      if (injuryBadge) {
+        injuryBadge.textContent = injuriesList.length > 0 ? `${injuriesList.length} Active Reports` : 'Game Day Wire';
       }
 
       if (injuryContainer && injuriesList.length > 0) {
         const teamAbbrMap = {
-          'sabres': 'BUF', 'buffalo': 'BUF', 'buffalo sabres': 'BUF',
-          'washington': 'WSH', 'capitals': 'WSH', 'washington capitals': 'WSH',
-          'bruins': 'BOS', 'boston': 'BOS', 'leafs': 'TOR', 'maple leafs': 'TOR',
-          'lightning': 'TBL', 'panthers': 'FLA', 'senators': 'OTT', 'red wings': 'DET',
-          'canadiens': 'MTL', 'rangers': 'NYR', 'islanders': 'NYI', 'devils': 'NJD',
-          'hurricanes': 'CAR', 'flyers': 'PHI', 'penguins': 'PIT', 'blue jackets': 'CBJ'
+          'ana': 'ANA', 'anaheim': 'ANA', 'ducks': 'ANA', 'anaheim ducks': 'ANA',
+          'bos': 'BOS', 'boston': 'BOS', 'bruins': 'BOS', 'boston bruins': 'BOS',
+          'buf': 'BUF', 'buffalo': 'BUF', 'sabres': 'BUF', 'buffalo sabres': 'BUF',
+          'cgy': 'CGY', 'calgary': 'CGY', 'flames': 'CGY', 'calgary flames': 'CGY',
+          'car': 'CAR', 'carolina': 'CAR', 'hurricanes': 'CAR', 'canes': 'CAR', 'carolina hurricanes': 'CAR',
+          'chi': 'CHI', 'chicago': 'CHI', 'blackhawks': 'CHI', 'hawks': 'CHI', 'chicago blackhawks': 'CHI',
+          'col': 'COL', 'colorado': 'COL', 'avalanche': 'COL', 'avs': 'COL', 'colorado avalanche': 'COL',
+          'cbj': 'CBJ', 'columbus': 'CBJ', 'blue jackets': 'CBJ', 'jackets': 'CBJ', 'columbus blue jackets': 'CBJ',
+          'dal': 'DAL', 'dallas': 'DAL', 'stars': 'DAL', 'dallas stars': 'DAL',
+          'det': 'DET', 'detroit': 'DET', 'red wings': 'DET', 'wings': 'DET', 'detroit red wings': 'DET',
+          'edm': 'EDM', 'edmonton': 'EDM', 'oilers': 'EDM', 'edmonton oilers': 'EDM',
+          'fla': 'FLA', 'florida': 'FLA', 'panthers': 'FLA', 'florida panthers': 'FLA',
+          'lak': 'LAK', 'la': 'LAK', 'los angeles': 'LAK', 'la kings': 'LAK', 'kings': 'LAK', 'los angeles kings': 'LAK',
+          'min': 'MIN', 'minnesota': 'MIN', 'wild': 'MIN', 'minnesota wild': 'MIN',
+          'mtl': 'MTL', 'montreal': 'MTL', 'montréal': 'MTL', 'canadiens': 'MTL', 'habs': 'MTL', 'montreal canadiens': 'MTL', 'montréal canadiens': 'MTL',
+          'nsh': 'NSH', 'nashville': 'NSH', 'predators': 'NSH', 'preds': 'NSH', 'nashville predators': 'NSH',
+          'njd': 'NJD', 'nj': 'NJD', 'new jersey': 'NJD', 'devils': 'NJD', 'new jersey devils': 'NJD',
+          'nyi': 'NYI', 'new york islanders': 'NYI', 'ny islanders': 'NYI', 'islanders': 'NYI', 'isles': 'NYI',
+          'nyr': 'NYR', 'new york rangers': 'NYR', 'ny rangers': 'NYR', 'rangers': 'NYR',
+          'ott': 'OTT', 'ottawa': 'OTT', 'senators': 'OTT', 'sens': 'OTT', 'ottawa senators': 'OTT',
+          'phi': 'PHI', 'philadelphia': 'PHI', 'flyers': 'PHI', 'philadelphia flyers': 'PHI',
+          'pit': 'PIT', 'pittsburgh': 'PIT', 'penguins': 'PIT', 'pens': 'PIT', 'pittsburgh penguins': 'PIT',
+          'sjs': 'SJS', 'sj': 'SJS', 'san jose': 'SJS', 'sharks': 'SJS', 'san jose sharks': 'SJS',
+          'sea': 'SEA', 'seattle': 'SEA', 'kraken': 'SEA', 'seattle kraken': 'SEA',
+          'stl': 'STL', 'st. louis': 'STL', 'st louis': 'STL', 'saint louis': 'STL', 'blues': 'STL', 'st. louis blues': 'STL', 'st louis blues': 'STL',
+          'tbl': 'TBL', 'tb': 'TBL', 'tampa bay': 'TBL', 'tampa': 'TBL', 'lightning': 'TBL', 'bolts': 'TBL', 'tampa bay lightning': 'TBL',
+          'tor': 'TOR', 'toronto': 'TOR', 'maple leafs': 'TOR', 'leafs': 'TOR', 'toronto maple leafs': 'TOR',
+          'uta': 'UTA', 'utah': 'UTA', 'utah hockey club': 'UTA', 'utah hc': 'UTA', 'utah mammoth': 'UTA', 'mammoth': 'UTA',
+          'van': 'VAN', 'vancouver': 'VAN', 'canucks': 'VAN', 'vancouver canucks': 'VAN',
+          'vgk': 'VGK', 'vegas': 'VGK', 'las vegas': 'VGK', 'golden knights': 'VGK', 'knights': 'VGK', 'vegas golden knights': 'VGK',
+          'wsh': 'WSH', 'was': 'WSH', 'washington': 'WSH', 'capitals': 'WSH', 'caps': 'WSH', 'washington capitals': 'WSH',
+          'wpg': 'WPG', 'winnipeg': 'WPG', 'jets': 'WPG', 'winnipeg jets': 'WPG'
         };
 
         const renderSingleCard = (inj, isHome) => {
           const rawStatus = (inj.status || '').trim();
           const st = rawStatus.toLowerCase();
-          const teamLower = (inj.team || '').toLowerCase();
-          const teamAbbr = teamAbbrMap[teamLower] || (inj.team ? inj.team.slice(0, 3).toUpperCase() : 'NHL');
+          const teamLower = (inj.team || '').toLowerCase().trim();
+          const teamClean = teamLower.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+          const teamAbbr = teamAbbrMap[teamLower] || teamAbbrMap[teamClean] || (inj.team ? inj.team.slice(0, 3).toUpperCase() : 'NHL');
 
           let statusClass = 'status-questionable';
           let pillClass = 'pill-questionable';
@@ -6103,13 +6211,18 @@
       renderSabresScoreboard(currentSabresOutOfTownGames, currentSabresNextGame);
       renderSabresSeasonSchedule(s.seasonSchedule);
 
-      // Defer real-time live scores until main thread is idle (INP optimization)
-      if (typeof scheduleWhenIdle === 'function') {
-        scheduleWhenIdle(pollLiveSabresScoreboard, 1800);
-      } else {
-        setTimeout(pollLiveSabresScoreboard, 300);
+      // Defer real-time live scores until main thread is idle (INP optimization) — start once to prevent duplicate polling overlap
+      if (!liveSabresPollStarted) {
+        liveSabresPollStarted = true;
+        if (typeof scheduleWhenIdle === 'function') {
+          scheduleWhenIdle(pollLiveSabresScoreboard, 1800);
+        } else {
+          setTimeout(pollLiveSabresScoreboard, 300);
+        }
       }
-      isDataLoading = false;
+      } finally {
+        isDataLoading = false;
+      }
     }
 
     // Auto-refresh data: only handle bfcache navigation on pageshow
@@ -6129,7 +6242,15 @@
         loadData();
       }
     }, 60 * 1000);
-    document.addEventListener('DOMContentLoaded', loadData);
+    document.addEventListener('DOMContentLoaded', () => {
+      loadData();
+      if (typeof scheduleEasternMidnightRollover === 'function') {
+        scheduleEasternMidnightRollover(() => {
+          liveSabresGameData = null;
+          loadData();
+        });
+      }
+    });
   </script>
 </body>
 </html>
