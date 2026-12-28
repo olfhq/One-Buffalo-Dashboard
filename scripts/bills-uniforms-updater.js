@@ -6,7 +6,8 @@
 const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
-const cheerio = require('cheerio');
+let cheerio;
+try { cheerio = require('cheerio'); } catch (_) { cheerio = null; }
 
 const ROOT = path.join(__dirname, '..');
 const HISTORY_PATH = path.join(ROOT, 'data', 'bills-uniform-history.json');
@@ -78,7 +79,13 @@ function classifyRgb(r, g, b, isBills = false) {
   const lum = 0.299 * r + 0.587 * g + 0.114 * b;
   if (lum >= 218 && sat < 0.15) return 'white';
   if (sat < 0.16 && lum >= 105 && lum < 218) return 'gray';
-  if (lum < 48 && sat < 0.30) return 'black';
+  if (lum < 38 && sat < 0.30) return 'black';
+  if (!isBills) {
+    // Purple (Vikings, Ravens) must be checked BEFORE blue/navy
+    if (b > 60 && r > g + 8 && b > g + 20 && r >= b * 0.25 && b >= r * 0.85) return 'purple';
+    // Dark brown (Browns) must be checked BEFORE navy/black
+    if (r >= 35 && r < 185 && g >= 18 && g < 125 && b < 80 && r > g + 6 && g > b + 5 && r > b + 15 && g >= r * 0.42) return 'brown';
+  }
   if (b > r + 15 && b >= g) {
     if (isBills) return 'royal';
     if (lum < 70) return 'navy';
@@ -165,7 +172,7 @@ function buildBillsComboFromText(rawText, isHomeHint = null) {
   if (t.includes('all white')) {
     return { h: 'white', j: 'white', p: 'white', label: 'All White', tags: ['monochrome'] };
   }
-  if (t.includes('white') && (t.includes('blue pants') || t.includes('royal pants'))) {
+  if (t.includes('white on royal') || t.includes('white on blue') || (t.includes('white') && (t.includes('blue pants') || t.includes('royal pants')))) {
     return { h: 'white', j: 'white', p: 'royal', label: 'White on Royal Blue', tags: ['contrast'] };
   }
   if (t.includes('all blue') || (t.includes('blue') && t.includes('blue pants'))) {
@@ -207,33 +214,41 @@ function buildBillsComboFromColors(h, j, p, code) {
   return { h, j, p, label, tags: Array.from(new Set(tags)), code };
 }
 
+const COLORWAY_WEEK_REGEX = /WEEK\s+(\d+)\s*((?:at|vs|Bye)[\s\S]*?)(?=WEEK\s+\d+|$)/gi;
+
+function parseColorWayWeeks(blockText) {
+  const byWeek = {};
+  const regex = new RegExp(COLORWAY_WEEK_REGEX.source, 'gi');
+  let m;
+  while ((m = regex.exec(blockText || '')) !== null) {
+    const week = parseInt(m[1], 10);
+    const body = m[2].trim();
+    if (/^bye/i.test(body)) continue;
+    const combo = buildBillsComboFromText(body);
+    if (combo) {
+      const isConfirmed = body.includes('★') || /confirmed/i.test(body);
+      byWeek[week] = {
+        buf: combo,
+        status: isConfirmed ? 'confirmed' : 'expected',
+        sourceText: body.slice(0, 120)
+      };
+    }
+  }
+  return byWeek;
+}
+
 async function fetchColorWay2026() {
   const res = await fetch(COLORWAY_URL, { headers: { 'User-Agent': USER_AGENT } });
   if (!res.ok) throw new Error(`ColorWay HTTP ${res.status}`);
   const html = await res.text();
   const $ = cheerio.load(html);
-  const byWeek = {};
+  let byWeek = {};
 
   // Parse Week-by-Week section text blocks
   const wkHdr = $('h2, h3').filter((_, el) => $(el).text().includes('Week by Week')).first();
   if (wkHdr.length) {
     const blockText = wkHdr.nextAll().slice(0, 4).text().replace(/\s+/g, ' ');
-    const regex = /WEEK\s+(\d+)\s*((?:at|vs|Bye)[^W]*?)(?=WEEK\s+\d+|$)/gi;
-    let m;
-    while ((m = regex.exec(blockText)) !== null) {
-      const week = parseInt(m[1], 10);
-      const body = m[2].trim();
-      if (/^bye/i.test(body)) continue;
-      const combo = buildBillsComboFromText(body);
-      if (combo) {
-        const isConfirmed = body.includes('★') || /confirmed/i.test(body);
-        byWeek[week] = {
-          buf: combo,
-          status: isConfirmed ? 'confirmed' : 'expected',
-          sourceText: body.slice(0, 120)
-        };
-      }
-    }
+    byWeek = parseColorWayWeeks(blockText);
   }
 
   // Also check special confirmed notes (e.g. Week 16 Red Helmet at Denver, Week 18 Red Alternate)
@@ -285,10 +300,12 @@ async function fetchGud2026() {
     if (!awayFile || !homeFile) return;
 
     const isPlayoff = !/^\d+$/.test(wkTok);
+    const oppCodeRaw = bufIsHome ? away : home;
     rawGames.push({
       w: isPlayoff ? wkTok : parseInt(wkTok, 10),
       po: isPlayoff,
       home: bufIsHome,
+      opp: oppCodeRaw,
       bufFile: bufIsHome ? homeFile : awayFile,
       oppFile: bufIsHome ? awayFile : homeFile
     });
@@ -355,7 +372,7 @@ async function fetchGud2026() {
 
     const bufSuffix = bufCode.toUpperCase().replace(/\.(PNG|GIF)$/i, '').split('_').slice(2).join('_');
     const isGudConfirmed = !bufSuffix.includes('TBA');
-    byWeek[g.w] = { buf, oppUni, status: isGudConfirmed ? 'confirmed' : 'expected' };
+    byWeek[g.w] = { buf, oppUni, status: isGudConfirmed ? 'confirmed' : 'expected', po: g.po, home: g.home, opp: g.opp };
   }
   return byWeek;
 }
@@ -460,12 +477,19 @@ async function updateBillsUniforms(billsData) {
     }
 
     const isPlayed = schedGame.statusState === 'post' && schedGame.result;
+    let gameYear = '2026';
+    if (schedGame.date) {
+      const dt = new Date(schedGame.date);
+      if (!isNaN(dt.getTime())) {
+        gameYear = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', year: 'numeric' }).format(dt);
+      }
+    }
     const entry = {
       s: 2026,
       w: wk,
       po: false,
       home: !!schedGame.isHome,
-      date: schedGame.dateFormatted ? `${schedGame.dateFormatted}, 2026` : '2026',
+      date: schedGame.dateFormatted ? `${schedGame.dateFormatted}, ${gameYear}` : gameYear,
       opp: schedGame.oppAbbrev || 'OPP',
       oppName: schedGame.oppShortName || schedGame.opponent || 'Opponent',
       res: isPlayed ? schedGame.result : null,
@@ -484,6 +508,37 @@ async function updateBillsUniforms(billsData) {
       buf: buf ? { h: buf.h, j: buf.j, p: buf.p, label: buf.label } : null,
       opp: oppUni ? { h: oppUni.h, j: oppUni.j, p: oppUni.p, label: oppUni.label } : null
     };
+  }
+
+  // 4b. Append any 2026 playoff uniform games from GUD or overrides (wc, div, conf, sb)
+  const poKeys = ['wc', 'div', 'conf', 'sb'];
+  for (const poKey of poKeys) {
+    const ovr = overrides[`2026-PO-${poKey}`] || overrides[`2026-${poKey}`];
+    const gud = gud2026[poKey];
+    if (!ovr && !gud) continue;
+    const buf = (ovr && ovr.buf) || (gud && gud.buf) || null;
+    const oppUni = (ovr && ovr.oppUni) || (gud && gud.oppUni) || null;
+    if (!buf && !oppUni) continue;
+    if (buf && oppUni && buf.j !== 'white' && buf.j !== 'ice-white' && oppUni.j !== 'white') {
+      if (!buf.tags.includes('color-vs-color')) buf.tags = [...buf.tags, 'color-vs-color'];
+      if (!oppUni.tags.includes('color-vs-color')) oppUni.tags = [...oppUni.tags, 'color-vs-color'];
+    }
+    season2026Games.push({
+      s: 2026,
+      w: poKey,
+      po: true,
+      home: ovr?.home !== undefined ? !!ovr.home : Boolean(gud?.home),
+      date: ovr?.date || 'Jan 2027',
+      opp: ovr?.opp || gud?.opp || 'OPP',
+      oppName: ovr?.oppName || ovr?.opp || gud?.opp || 'Opponent',
+      res: ovr?.res || null,
+      pts: ovr?.pts ?? null,
+      oppPts: ovr?.oppPts ?? null,
+      status: ovr?.status || gud?.status || 'confirmed',
+      era: 'modern',
+      buf,
+      oppUni
+    });
   }
 
   // 5. Merge historical + 2026
@@ -518,6 +573,7 @@ async function updateBillsUniforms(billsData) {
     played: !!g.res
   }));
 
+  const redHelmetGames = findWeeks(g => g.buf && g.buf.h === 'red');
   const wardrobe2026 = [
     {
       id: 'nickel-city',
@@ -536,11 +592,29 @@ async function updateBillsUniforms(billsData) {
     {
       id: 'red-helmet',
       name: 'Red Alternate Helmet',
-      max: 2,
+      max: Math.max(3, redHelmetGames.length),
       kit: { h: 'red', j: 'white', p: 'white', label: 'Red Helmet' },
-      games: findWeeks(g => g.buf && g.buf.h === 'red')
+      games: redHelmetGames
     }
   ];
+
+  let existingPayload = null;
+  if (fs.existsSync(OUTPUT_PATH)) {
+    try {
+      existingPayload = JSON.parse(fs.readFileSync(OUTPUT_PATH, 'utf8'));
+    } catch (_) {
+      existingPayload = null;
+    }
+  }
+
+  const semanticChanged = !existingPayload ||
+    JSON.stringify({ wardrobe2026, games: allGames }) !==
+    JSON.stringify({ wardrobe2026: existingPayload.wardrobe2026, games: existingPayload.games });
+
+  if (!semanticChanged) {
+    console.log(`bills-uniforms.json unchanged (${allGames.length} games); preserving updatedAt ${existingPayload.updatedAt}`);
+    return existingPayload;
+  }
 
   const payload = {
     updatedAt: new Date().toISOString(),
@@ -557,4 +631,10 @@ async function updateBillsUniforms(billsData) {
   return payload;
 }
 
-module.exports = { updateBillsUniforms };
+module.exports = {
+  updateBillsUniforms,
+  classifyRgb,
+  buildBillsComboFromText,
+  parseColorWayWeeks,
+  COLORWAY_WEEK_REGEX
+};

@@ -68,7 +68,7 @@ const redWingsScoreboardEvent = {
     status: { type: { state: 'post', shortDetail: 'Final' } },
     competitors: [
       { id: '2', homeAway: 'home', score: '4', team: { id: '2', abbreviation: 'BUF', displayName: 'Buffalo Sabres' } },
-      { id: '17', homeAway: 'away', score: '2', team: { id: '17', abbreviation: 'DET', displayName: 'Detroit Red Wings', shortDisplayName: 'Red Wings' } }
+      { id: '5', homeAway: 'away', score: '2', team: { id: '5', abbreviation: 'DET', displayName: 'Detroit Red Wings', shortDisplayName: 'Red Wings' } }
     ]
   }]
 };

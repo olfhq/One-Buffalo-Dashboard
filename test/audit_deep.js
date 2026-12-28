@@ -155,9 +155,10 @@ if (!Array.isArray(data.bills.seasonSchedule) || data.bills.seasonSchedule.lengt
     errors++;
   }
   const played = data.bills.seasonSchedule.filter(g => g.statusState === 'post');
+  const inProgress = data.bills.seasonSchedule.filter(g => g.statusState === 'in');
   const future = data.bills.seasonSchedule.filter(g => g.statusState === 'pre');
-  if (played.length === 0 || future.length === 0) {
-    console.error(`FAIL: Bills seasonSchedule must have played and future games (played=${played.length}, future=${future.length})`);
+  if (played.length + inProgress.length + future.length < 17) {
+    console.error(`FAIL: Bills seasonSchedule must have at least 17 non-bye games (played=${played.length}, in=${inProgress.length}, future=${future.length})`);
     errors++;
   }
   played.forEach(g => {

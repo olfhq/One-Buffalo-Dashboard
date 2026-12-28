@@ -9,7 +9,8 @@
 const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
-const cheerio = require('cheerio');
+let cheerio;
+try { cheerio = require('cheerio'); } catch (_) { cheerio = null; }
 
 const START_YEAR = 1960;
 const END_YEAR = 2025;
@@ -30,19 +31,19 @@ const TEAM_NAMES = {
 
 function normalizeTeamCode(code, year) {
   const c = (code || '').toUpperCase().replace(/[^A-Z]/g, '');
-  if (c === 'HOUO' || (c === 'HOU' && year <= 1996)) return { code: 'TEN', name: 'Oilers' };
+  if (c === 'HOUO' || c === 'OIL' || c === 'TNO' || (c === 'HOU' && year <= 1996)) return { code: 'TEN', name: 'Oilers' };
   if (c === 'TEN') return { code: 'TEN', name: 'Titans' };
   if (c === 'BOS') return { code: 'NE', name: 'Patriots' };
   if (c === 'NYT') return { code: 'NYJ', name: 'Titans (NY)' };
-  if (c === 'DTX') return { code: 'KC', name: 'Texans (DAL)' };
-  if (c === 'SD') return { code: 'LAC', name: 'Chargers' };
-  if (c === 'OAK' || c === 'LAR' && year <= 1994) return { code: 'LV', name: 'Raiders' };
-  if (c === 'STL' && year >= 1995) return { code: 'LAR', name: 'Rams' };
-  if (c === 'STL' && year < 1988) return { code: 'ARI', name: 'Cardinals' };
+  if (c === 'DTX' || c === 'DLT') return { code: 'KC', name: 'Texans (DAL)' };
+  if (c === 'SD' || c === 'LC') return { code: 'LAC', name: 'Chargers' };
+  if (c === 'OAK' || c === 'RAI' || c === 'LR' || (c === 'LAR' && year <= 1994)) return { code: 'LV', name: 'Raiders' };
+  if (c === 'RAM' || (c === 'STL' && year >= 1995)) return { code: 'LAR', name: 'Rams' };
+  if (c === 'SLC' || (c === 'STL' && year < 1988)) return { code: 'ARI', name: 'Cardinals' };
   if (c === 'PHX') return { code: 'ARI', name: 'Cardinals' };
-  if (c === 'BAL' && year <= 1983) return { code: 'IND', name: 'Colts' };
+  if (c === 'BLT' || (c === 'BAL' && year <= 1983)) return { code: 'IND', name: 'Colts' };
   if (c === 'LA' && year <= 1994) return { code: 'LAR', name: 'Rams' };
-  if (c === 'WFT' || c === 'WAS') return { code: 'WAS', name: 'Commanders' };
+  if (c === 'WFT' || c === 'WSH' || c === 'WAS') return { code: 'WAS', name: 'Commanders' };
   if (c === 'JAC') return { code: 'JAX', name: 'Jaguars' };
   if (c === 'ARZ') return { code: 'ARI', name: 'Cardinals' };
   return { code: c, name: TEAM_NAMES[c] || c };
@@ -257,7 +258,13 @@ function classifyRgb(r, g, b, isBills = false, year = 2025) {
   // Silver / Gray
   if (sat < 0.16 && lum >= 105 && lum < 218) return 'gray';
   // Black / Charcoal
-  if (lum < 48 && sat < 0.30) return 'black';
+  if (lum < 38 && sat < 0.30) return 'black';
+
+  // Purple (Vikings, Ravens) & Dark Brown (Browns) must be checked BEFORE blue/navy
+  if (!isBills) {
+    if (b > 60 && r > g + 8 && b > g + 20 && r >= b * 0.25 && b >= r * 0.85) return 'purple';
+    if (r >= 35 && r < 185 && g >= 18 && g < 125 && b < 80 && r > g + 6 && g > b + 5 && r > b + 15 && g >= r * 0.42) return 'brown';
+  }
 
   // Hue-based classification
   if (b > r + 15 && b >= g) {
@@ -556,13 +563,20 @@ async function main() {
     const oppCol = pngColors.get(g._oppFile) || { h: 'white', j: 'white', p: 'white' };
 
     // Bills historical helmet sanity guard (1984-2010 Bills primarily wore red helmets except 2002-2010 Standing Buffalo throwbacks)
-    const bufCode = g._bufFile.replace(/\.png$/i, '');
-    const oppCode = g._oppFile.replace(/\.png$/i, '');
-    const { label: bufLabel, tags: bufTags } = buildBillsLabel(bufCol.h, bufCol.j, bufCol.p, g.s, bufCode);
+    const bufCode = g._bufFile.replace(/\.(png|gif)$/i, '');
+    const oppCode = g._oppFile.replace(/\.(png|gif)$/i, '');
+    const builtBuf = buildBillsLabel(bufCol.h, bufCol.j, bufCol.p, g.s, bufCode);
+    const finalBufCol = {
+      h: builtBuf.hOverride || bufCol.h,
+      j: builtBuf.jOverride || bufCol.j,
+      p: builtBuf.pOverride || bufCol.p
+    };
+    const bufLabel = builtBuf.label;
+    const bufTags = [...builtBuf.tags];
     const oppTags = classifyOpponentTags(oppCol, !g.home, oppCode);
 
     // Color vs Color tag
-    if (bufCol.j !== 'white' && oppCol.j !== 'white') {
+    if (finalBufCol.j !== 'white' && finalBufCol.j !== 'ice-white' && oppCol.j !== 'white') {
       bufTags.push('color-vs-color');
       oppTags.push('color-vs-color');
     }
@@ -593,9 +607,9 @@ async function main() {
       status: 'confirmed',
       era: g.era,
       buf: {
-        h: bufCol.h,
-        j: bufCol.j,
-        p: bufCol.p,
+        h: finalBufCol.h,
+        j: finalBufCol.j,
+        p: finalBufCol.p,
         label: bufLabel,
         tags: Array.from(new Set(bufTags)),
         code: bufCode
@@ -645,7 +659,15 @@ async function main() {
   console.log('Josh Allen Era (2018–2025) Bills Uniform Summary:', byLabel);
 }
 
-main().catch(err => {
-  console.error(err);
-  process.exit(1);
-});
+if (require.main === module) {
+  main().catch(err => {
+    console.error(err);
+    process.exit(1);
+  });
+}
+
+module.exports = {
+  normalizeTeamCode,
+  classifyRgb,
+  buildBillsLabel
+};

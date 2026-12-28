@@ -1,7 +1,7 @@
 {
   "updatedAt": "2026-12-23T13:18:53.865Z",
   "source": "http://www.playoffstatus.com and ESPN API",
-  "theme": "christmas",
+  "theme": "regular",
   "billsTheme": null,
   "sabresTheme": null,
   "banditsTheme": null,
@@ -827,7 +827,7 @@
         "date": "2027-01-10T05:00Z",
         "dayOfWeek": "Sun",
         "dateFormatted": "Jan 10",
-        "timeFormatted": "12:00 AM ET",
+        "timeFormatted": "TBD",
         "opponent": "New York Jets",
         "oppShortName": "Jets",
         "oppAbbrev": "NYJ",
@@ -837,8 +837,8 @@
         "bufScore": null,
         "oppScore": null,
         "result": null,
-        "broadcast": "NBC",
-        "primeTime": "SNF",
+        "broadcast": "TBD",
+        "primeTime": null,
         "uniforms": {
           "status": "confirmed",
           "buf": {
@@ -1007,17 +1007,17 @@
         "statusState": "post",
         "statusDetail": "Final/OT",
         "awayName": "Baltimore Ravens",
-        "awayRecord": "4-9-1, -",
+        "awayRecord": "4-9-1",
         "awayScore": "13",
         "homeName": "Pittsburgh Steelers",
-        "homeRecord": "8-5-1, -",
+        "homeRecord": "8-5-1",
         "homeScore": "13",
         "homeWinChance": 79,
         "awayWinChance": 21,
-        "verdict": "RIVAL WIN",
+        "verdict": "TIED",
         "impactClass": "neutral",
         "target": "Root for Baltimore Ravens",
-        "why": "Pittsburgh Steelers won, keeping pace in the AFC playoff picture."
+        "why": "Baltimore Ravens and Pittsburgh Steelers finished tied (13-13), splitting the AFC seeding impact."
       },
       {
         "isoTime": "2026-12-20T18:00Z",
@@ -1523,7 +1523,7 @@
         "awayRecord": "8-6, W2",
         "awayScore": "0",
         "homeName": "Pittsburgh Steelers",
-        "homeRecord": "8-5-1, -",
+        "homeRecord": "8-5-1",
         "homeScore": "0",
         "homeWinChance": 42,
         "awayWinChance": 58,
@@ -1550,7 +1550,7 @@
         "awayRecord": "8-6, L1",
         "awayScore": "0",
         "homeName": "Baltimore Ravens",
-        "homeRecord": "4-9-1, -",
+        "homeRecord": "4-9-1",
         "homeScore": "0",
         "homeWinChance": 57,
         "awayWinChance": 43,
@@ -1683,8 +1683,8 @@
       "scenario": "No clinching scenarios available this week."
     },
     "nextGame": {
-      "opponent": "vs. New Jersey",
-      "oppShortName": "New Jersey",
+      "opponent": "vs. New Jersey Devils",
+      "oppShortName": "Devils",
       "gameTime": "Sat, Dec 26 • 7:00 PM ET",
       "isoTime": "2026-12-27T00:00:00Z",
       "winChance": 40,
@@ -1744,18 +1744,11 @@
       ],
       "injuries": [
         {
-          "player": "Ukko-Pekka Luukkonen",
-          "pos": "G",
-          "status": "Probable",
-          "injury": "Expected Starter (3.08 GAA, .888 SV%)",
-          "team": "Sabres"
-        },
-        {
           "player": "Connor Hellebuyck",
           "pos": "G",
           "status": "Probable",
           "injury": "Expected Starter (2.33 GAA, .909 SV%)",
-          "team": "New Jersey"
+          "team": "New Jersey Devils"
         },
         {
           "player": "Jiri Kulich",
@@ -1804,14 +1797,14 @@
           "pos": "D",
           "status": "Injured Reserve",
           "injury": "Neck",
-          "team": "New Jersey"
+          "team": "New Jersey Devils"
         },
         {
           "player": "Johnathan Kovacevic",
           "pos": "D",
           "status": "Injured Reserve",
           "injury": "Ankle",
-          "team": "New Jersey"
+          "team": "New Jersey Devils"
         }
       ]
     },
@@ -3771,8 +3764,8 @@
       {
         "isoTime": "2026-12-22T00:00:00Z",
         "slot": "Mon, Dec 21 • 7:00 PM ET",
-        "broadcast": "Sportsnet",
-        "announcers": "Rick Ball, Kelly Hrudey",
+        "broadcast": "NBCS Philadelphia",
+        "announcers": "Jim Jackson, Keith Jones",
         "venue": "Xfinity Mobile Arena, Philadelphia, PA",
         "window": "MON",
         "windowLabel": "Monday Night NHL Action",
@@ -3796,7 +3789,7 @@
         "isoTime": "2026-12-22T03:00:00Z",
         "slot": "Mon, Dec 21 • 10:00 PM ET",
         "broadcast": "Scripps Sports",
-        "announcers": "Steve Goldstein, Randy Moller",
+        "announcers": "Dave Goucher, Shane Hnidy",
         "venue": "T-Mobile Arena, Las Vegas, NV",
         "window": "MON",
         "windowLabel": "Monday Night NHL Action",
@@ -3843,8 +3836,8 @@
       {
         "isoTime": "2026-12-23T00:00:00Z",
         "slot": "Tue, Dec 22 • 7:00 PM ET",
-        "broadcast": "Sportsnet",
-        "announcers": "John Bartlett, Garry Galley",
+        "broadcast": "MSGSN",
+        "announcers": "Brendan Burke, Butch Goring",
         "venue": "UBS Arena, Elmont, NY",
         "window": "TUE",
         "windowLabel": "Tuesday Night NHL Slate",
@@ -3892,7 +3885,7 @@
         "isoTime": "2026-12-23T00:00:00Z",
         "slot": "Tue, Dec 22 • 7:00 PM ET",
         "broadcast": "CBJHN",
-        "announcers": "Columbus Blue Jackets Regional Broadcast Crew",
+        "announcers": "Steve Mears, Jody Shelley",
         "venue": "Nationwide Arena, Columbus, OH",
         "window": "TUE",
         "windowLabel": "Tuesday Night NHL Slate",
@@ -3963,8 +3956,8 @@
       {
         "isoTime": "2026-12-27T00:00:00Z",
         "slot": "Sat, Dec 26 • 7:00 PM ET",
-        "broadcast": "Sportsnet",
-        "announcers": "Harnarayan Singh, Louie DeBrusk",
+        "broadcast": "NESN",
+        "announcers": "Judd Sirott, Andy Brickley",
         "venue": "TD Garden, Boston, MA",
         "window": "SAT",
         "windowLabel": "Hockey Night in Canada & Saturday National",
@@ -4012,7 +4005,7 @@
         "isoTime": "2026-12-27T00:00:00Z",
         "slot": "Sat, Dec 26 • 7:00 PM ET",
         "broadcast": "HHN",
-        "announcers": "Carolina Hurricanes Regional Broadcast Crew",
+        "announcers": "Mike Maniscalco, Tripp Tracy",
         "venue": "Lenovo Center, Raleigh, NC",
         "window": "SAT",
         "windowLabel": "Hockey Night in Canada & Saturday National",
@@ -4036,7 +4029,7 @@
         "isoTime": "2026-12-27T00:00:00Z",
         "slot": "Sat, Dec 26 • 7:00 PM ET",
         "broadcast": "Scripps Sports",
-        "announcers": "Steve Goldstein, Randy Moller",
+        "announcers": "Scripps Sports Broadcast Crew",
         "venue": "Bridgestone Arena, Nashville, TN",
         "window": "SAT",
         "windowLabel": "Hockey Night in Canada & Saturday National",
@@ -4083,8 +4076,8 @@
       {
         "isoTime": "2026-12-27T20:00:00Z",
         "slot": "Sun, Dec 27 • 3:00 PM ET",
-        "broadcast": "Sportsnet",
-        "announcers": "Chris Cuthbert, Craig Simpson",
+        "broadcast": "CHSN",
+        "announcers": "Rick Ball, Darren Pang",
         "venue": "United Center, Chicago, IL",
         "window": "SUN",
         "windowLabel": "Sunday NHL Showcase Slate",
@@ -4107,8 +4100,8 @@
       {
         "isoTime": "2026-12-27T22:00:00Z",
         "slot": "Sun, Dec 27 • 5:00 PM ET",
-        "broadcast": "Sportsnet",
-        "announcers": "Chris Cuthbert, Craig Simpson",
+        "broadcast": "FDSN Midwest",
+        "announcers": "John Kelly, Jamie Rivers",
         "venue": "Enterprise Center, St. Louis, MO",
         "window": "SUN",
         "windowLabel": "Sunday NHL Showcase Slate",
@@ -4179,8 +4172,8 @@
       {
         "isoTime": "2026-12-28T00:00:00Z",
         "slot": "Sun, Dec 27 • 7:00 PM ET",
-        "broadcast": "Sportsnet",
-        "announcers": "Rick Ball, Kelly Hrudey",
+        "broadcast": "MSGSN",
+        "announcers": "Bill Spaulding, Ken Daneyko",
         "venue": "Prudential Center, Newark, NJ",
         "window": "SUN",
         "windowLabel": "Sunday NHL Showcase Slate",
@@ -4276,7 +4269,7 @@
         "isoTime": "2026-12-29T00:00:00Z",
         "slot": "Mon, Dec 28 • 7:00 PM ET",
         "broadcast": "HHN",
-        "announcers": "Carolina Hurricanes Regional Broadcast Crew",
+        "announcers": "Mike Maniscalco, Tripp Tracy",
         "venue": "Lenovo Center, Raleigh, NC",
         "window": "MON",
         "windowLabel": "Monday Night NHL Action",

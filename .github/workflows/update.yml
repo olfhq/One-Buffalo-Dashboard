@@ -93,35 +93,56 @@ jobs:
 
       - name: Apply Theme Selection
         if: "${{ github.event_name == 'workflow_dispatch' }}"
+        env:
+          INPUT_THEME: ${{ github.event.inputs.theme }}
+          INPUT_BILLS_THEME: ${{ github.event.inputs.billsTheme }}
+          INPUT_SABRES_THEME: ${{ github.event.inputs.sabresTheme }}
+          INPUT_BANDITS_THEME: ${{ github.event.inputs.banditsTheme }}
+          INPUT_THEME_UNTIL: ${{ github.event.inputs.themeUntil }}
         run: |
           node -e '
             const fs = require("fs");
             const p = "./data.json";
             const data = JSON.parse(fs.readFileSync(p, "utf8"));
-            const inputTheme = "${{ github.event.inputs.theme }}".trim();
-            if (inputTheme && inputTheme !== "keep-current") {
+            const inputTheme = (process.env.INPUT_THEME || "").trim();
+            const bTheme = (process.env.INPUT_BILLS_THEME || "").trim();
+            const sTheme = (process.env.INPUT_SABRES_THEME || "").trim();
+            const bdTheme = (process.env.INPUT_BANDITS_THEME || "").trim();
+            const untilInput = (process.env.INPUT_THEME_UNTIL || "").trim();
+
+            const globalChanged = Boolean(inputTheme && inputTheme !== "keep-current");
+            const teamOverrideChanged = Boolean(
+              (bTheme && bTheme !== "keep-current") ||
+              (sTheme && sTheme !== "keep-current") ||
+              (bdTheme && bdTheme !== "keep-current")
+            );
+
+            if (globalChanged) {
               data.theme = inputTheme;
             }
-            const bTheme = "${{ github.event.inputs.billsTheme }}".trim();
             if (bTheme && bTheme !== "keep-current") {
               data.billsTheme = (bTheme !== "follow-global") ? bTheme : null;
             }
-            const sTheme = "${{ github.event.inputs.sabresTheme }}".trim();
             if (sTheme && sTheme !== "keep-current") {
               data.sabresTheme = (sTheme !== "follow-global") ? sTheme : null;
             }
-            const bdTheme = "${{ github.event.inputs.banditsTheme }}".trim();
             if (bdTheme && bdTheme !== "keep-current") {
               data.banditsTheme = (bdTheme !== "follow-global") ? bdTheme : null;
             }
-            const untilInput = "${{ github.event.inputs.themeUntil }}".trim();
+
+            const ISO_UTC_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d{1,3})?)?(?:Z|[+-]\d{2}:\d{2})$/;
             if (untilInput === "clear") {
               data.themeUntil = null;
             } else if (untilInput) {
-              data.themeUntil = untilInput;
-            } else if (inputTheme && inputTheme !== "keep-current") {
+              if (!ISO_UTC_RE.test(untilInput) || isNaN(Date.parse(untilInput))) {
+                console.error(`Invalid themeUntil ISO timestamp: "${untilInput}". Expected e.g. 2026-11-01T23:59:59Z`);
+                process.exit(1);
+              }
+              data.themeUntil = new Date(untilInput).toISOString();
+            } else if (globalChanged && !teamOverrideChanged) {
               data.themeUntil = null;
             }
+
             fs.writeFileSync(p, JSON.stringify(data, null, 2), "utf8");
             console.log("Themes updated -> Global:", data.theme, "| Bills:", data.billsTheme, "| Sabres:", data.sabresTheme, "| Bandits:", data.banditsTheme, "| Until:", data.themeUntil);
           '

@@ -1,7 +1,8 @@
 // scripts/scrape.js
 const fs = require('fs');
 const path = require('path');
-const cheerio = require('cheerio');
+let cheerio;
+try { cheerio = require('cheerio'); } catch (_) { cheerio = null; }
 
 async function fetchHtml(url) {
   const response = await fetch(url, {
@@ -42,21 +43,21 @@ function calculateLiveNhlWinChance(bufScore, oppScore, statusDetail, preGameProb
   }
 
   let minsRemaining = 60;
-  if (detail.includes('ot') || detail.includes('overtime') || detail.includes('so') || detail.includes('shootout')) {
+  if (/\bot\b|\bovertime\b|\bso\b|\bshootout\b/i.test(detail)) {
     minsRemaining = 2.0;
   } else if (detail.includes('end of 2') || detail.includes('end of the 2')) {
     minsRemaining = 20.0;
   } else if (detail.includes('end of 1') || detail.includes('end of the 1')) {
     minsRemaining = 40.0;
-  } else if (detail.includes('3') || detail.includes('3rd')) {
+  } else if (/\b3rd\b|\bperiod\s*3\b|\bp3\b/i.test(detail)) {
     const match = detail.match(/(\d+):(\d+)/);
-    minsRemaining = match ? Math.max(0.1, parseInt(match[1]) + parseInt(match[2]) / 60) : 10;
-  } else if (detail.includes('2') || detail.includes('2nd')) {
+    minsRemaining = match ? Math.max(0.1, parseInt(match[1], 10) + parseInt(match[2], 10) / 60) : 10;
+  } else if (/\b2nd\b|\bperiod\s*2\b|\bp2\b/i.test(detail)) {
     const match = detail.match(/(\d+):(\d+)/);
-    minsRemaining = match ? Math.max(20.1, 20 + parseInt(match[1]) + parseInt(match[2]) / 60) : 30;
-  } else if (detail.includes('1') || detail.includes('1st')) {
+    minsRemaining = match ? Math.max(20.1, 20 + parseInt(match[1], 10) + parseInt(match[2], 10) / 60) : 30;
+  } else if (/\b1st\b|\bperiod\s*1\b|\bp1\b/i.test(detail)) {
     const match = detail.match(/(\d+):(\d+)/);
-    minsRemaining = match ? Math.max(40.1, 40 + parseInt(match[1]) + parseInt(match[2]) / 60) : 50;
+    minsRemaining = match ? Math.max(40.1, 40 + parseInt(match[1], 10) + parseInt(match[2], 10) / 60) : 50;
   }
 
   if (diff === 0 && minsRemaining <= 1.0) return 50;
@@ -84,18 +85,22 @@ function calculateLiveNflWinChance(bufScore, oppScore, statusDetail, preGameProb
   }
 
   let minsRemaining = 60;
-  if (detail.includes('ot') || detail.includes('overtime')) {
+  if (/\bot\b|\bovertime\b/i.test(detail)) {
     minsRemaining = 5.0;
-  } else if (detail.includes('4') || detail.includes('4th')) {
+  } else if (/\b4th\b|\bq4\b|\b4q\b/i.test(detail)) {
     const match = detail.match(/(\d+):(\d+)/);
-    minsRemaining = match ? Math.max(0.2, parseInt(match[1]) + parseInt(match[2]) / 60) : 7.5;
-  } else if (detail.includes('3') || detail.includes('3rd')) {
+    minsRemaining = match ? Math.max(0.2, parseInt(match[1], 10) + parseInt(match[2], 10) / 60) : 7.5;
+  } else if (/\b3rd\b|\bq3\b|\b3q\b/i.test(detail)) {
     const match = detail.match(/(\d+):(\d+)/);
-    minsRemaining = match ? Math.max(15.2, 15 + parseInt(match[1]) + parseInt(match[2]) / 60) : 22.5;
-  } else if (detail.includes('2') || detail.includes('2nd') || detail.includes('half')) {
+    minsRemaining = match ? Math.max(15.2, 15 + parseInt(match[1], 10) + parseInt(match[2], 10) / 60) : 22.5;
+  } else if (/\bhalf\b|\bhalftime\b/i.test(detail)) {
     minsRemaining = 30;
-  } else if (detail.includes('1') || detail.includes('1st')) {
-    minsRemaining = 45;
+  } else if (/\b2nd\b|\bq2\b|\b2q\b/i.test(detail)) {
+    const match = detail.match(/(\d+):(\d+)/);
+    minsRemaining = match ? Math.max(30.2, 30 + parseInt(match[1], 10) + parseInt(match[2], 10) / 60) : 37.5;
+  } else if (/\b1st\b|\bq1\b|\b1q\b/i.test(detail)) {
+    const match = detail.match(/(\d+):(\d+)/);
+    minsRemaining = match ? Math.max(45.2, 45 + parseInt(match[1], 10) + parseInt(match[2], 10) / 60) : 52.5;
   }
 
   if (diff === 0 && minsRemaining <= 1.0) return 50;
@@ -441,9 +446,9 @@ async function getNflStadium(teamName, compVenue, compWeather, isoTime) {
   let surface = isNeutralVenue ? 'Natural Grass' : base.surface;
   let weather = isNeutralVenue ? (compVenue?.indoor ? 'Controlled 70°F Climate' : '58°F, 9mph Wind, 15% PoP') : base.weather;
 
-  if (compWeather && compWeather.temperature) {
-    const gust = compWeather.gust ? `${compWeather.gust}mph Wind` : '10mph Wind';
-    const pop = compWeather.precipitation !== undefined ? `${compWeather.precipitation}% PoP` : '10% PoP';
+  if (compWeather && compWeather.temperature !== undefined && compWeather.temperature !== null) {
+    const gust = (compWeather.gust !== undefined && compWeather.gust !== null) ? `${compWeather.gust}mph Wind` : '10mph Wind';
+    const pop = (compWeather.precipitation !== undefined && compWeather.precipitation !== null) ? `${compWeather.precipitation}% PoP` : '10% PoP';
     weather = `${compWeather.temperature}°F, ${gust}, ${pop}`;
   } else if (roof.includes('Open-Air') && isoTime) {
     let lat = isNeutralVenue ? null : base.lat;
@@ -472,7 +477,33 @@ async function getNflStadium(teamName, compVenue, compWeather, isoTime) {
   };
 }
 
-function resolveNFLBroadcast(rawNetwork, date) {
+function getEtHour(dt) {
+  if (!dt || isNaN(dt.getTime())) return 13;
+  const h = parseInt(dt.toLocaleTimeString('en-US', { timeZone: 'America/New_York', hourCycle: 'h23', hour: '2-digit' }), 10);
+  return Number.isNaN(h) ? 13 : (h % 24);
+}
+
+function getEtMinute(dt) {
+  if (!dt || isNaN(dt.getTime())) return 0;
+  const m = parseInt(dt.toLocaleTimeString('en-US', { timeZone: 'America/New_York', hourCycle: 'h23', minute: '2-digit' }), 10);
+  return Number.isNaN(m) ? 0 : m;
+}
+
+function isNflTimeTbd(isoTime, statusDetail = '', timeValid = true) {
+  if (timeValid === false) return true;
+  if (/^\s*tbd\s*$/i.test(String(statusDetail || ''))) return true;
+  if (isoTime) {
+    const dt = new Date(isoTime);
+    if (!isNaN(dt.getTime())) {
+      const h = getEtHour(dt);
+      const m = getEtMinute(dt);
+      if (h === 0 && m === 0) return true;
+    }
+  }
+  return false;
+}
+
+function resolveNFLBroadcast(rawNetwork, date, opts = {}) {
   if (rawNetwork && typeof rawNetwork === 'object' && rawNetwork.network && rawNetwork.badgeTitle && rawNetwork.crew) {
     const netName = String(rawNetwork.network);
     const badge = String(rawNetwork.badgeTitle);
@@ -487,6 +518,7 @@ function resolveNFLBroadcast(rawNetwork, date) {
 
   const net = String(rawNetwork || '').trim().toUpperCase();
   const dateStr = String(date || '');
+  const isTbd = Boolean(opts.isTbd || isNflTimeTbd(date, opts.statusDetail, opts.timeValid));
   let day = '';
   let hour = 13;
 
@@ -494,7 +526,7 @@ function resolveNFLBroadcast(rawNetwork, date) {
     const dt = new Date(date);
     if (!isNaN(dt.getTime())) {
       day = dt.toLocaleDateString('en-US', { timeZone: 'America/New_York', weekday: 'short' });
-      hour = parseInt(dt.toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour12: false, hour: '2-digit' }), 10);
+      hour = getEtHour(dt);
     } else if (/\bmon/i.test(dateStr)) {
       day = 'Mon';
     } else if (/\bthu/i.test(dateStr)) {
@@ -504,25 +536,38 @@ function resolveNFLBroadcast(rawNetwork, date) {
     }
   }
 
-  const isMonday = day === 'Mon' || /\bmonday\b|\bmon\b/i.test(dateStr);
-  const isThursday = day === 'Thu' || /\bthursday\b|\bthu\b/i.test(dateStr);
-  const isSundayNight = (day === 'Sun' && hour >= 20) || /\bsnf\b/i.test(dateStr);
+  if (isTbd && (!net || net === 'TBD')) {
+    return {
+      network: 'TBD',
+      badgeTitle: 'Broadcast TBD',
+      crew: 'Broadcast Crew TBD',
+      displayString: 'TBD • Broadcast Crew TBD (Broadcast TBD)'
+    };
+  }
+
+  const isMonday = !isTbd && (day === 'Mon' || /\bmonday\b|\bmon\b/i.test(dateStr));
+  const isThursday = !isTbd && (day === 'Thu' || /\bthursday\b|\bthu\b/i.test(dateStr));
+  const isSundayNight = !isTbd && ((day === 'Sun' && hour >= 20) || /\bsnf\b/i.test(dateStr));
 
   let network = 'CBS';
   let badgeTitle = 'NFL on CBS';
   let crew = 'Jim Nantz, Tony Romo, Tracy Wolfson';
 
-  if (isMonday || net.includes('ESPN') || net.includes('ABC') || net.includes('MNF')) {
-    network = 'ESPN';
+  if (isMonday || net.includes('MNF')) {
+    network = (net.includes('ABC') && !net.includes('ESPN')) ? 'ABC' : 'ESPN';
     badgeTitle = 'Monday Night Football';
+    crew = 'Joe Buck, Troy Aikman, Lisa Salters';
+  } else if (net.includes('ESPN') || net.includes('ABC')) {
+    network = (net.includes('ABC') && !net.includes('ESPN')) ? 'ABC' : 'ESPN';
+    badgeTitle = network === 'ABC' ? 'NFL on ABC' : 'NFL on ESPN';
     crew = 'Joe Buck, Troy Aikman, Lisa Salters';
   } else if (net.includes('PRIME') || net.includes('AMAZON') || net.includes('TNF') || (isThursday && !net.includes('NBC') && !net.includes('CBS') && !net.includes('FOX'))) {
     network = 'Prime Video';
-    badgeTitle = 'Thursday Night Football';
+    badgeTitle = isThursday || net.includes('TNF') ? 'Thursday Night Football' : 'NFL on Prime Video';
     crew = 'Al Michaels, Kirk Herbstreit, Kaylee Hartung';
   } else if (net.includes('NBC') || net.includes('PEACOCK') || net.includes('SNF') || isSundayNight) {
     network = 'NBC';
-    badgeTitle = 'Sunday Night Football';
+    badgeTitle = (isSundayNight || net.includes('SNF') || (!isTbd && day === 'Sun')) ? 'Sunday Night Football' : 'NFL on NBC';
     crew = 'Mike Tirico, Cris Collinsworth, Melissa Stark';
   } else if (net.includes('FOX')) {
     network = 'FOX';
@@ -550,17 +595,19 @@ function resolveNFLBroadcast(rawNetwork, date) {
   };
 }
 
-function getNflBroadcast(rawNet, homeName, awayName, isoTime, isBillsGame = false) {
-  const resolved = resolveNFLBroadcast(rawNet, isoTime);
-  if (isBillsGame || resolved.network !== 'CBS' && resolved.network !== 'FOX') {
+function getNflBroadcast(rawNet, homeName, awayName, isoTime, isBillsGame = false, opts = {}) {
+  const resolved = resolveNFLBroadcast(rawNet, isoTime, opts);
+  if (isBillsGame || (resolved.network !== 'CBS' && resolved.network !== 'FOX')) {
     const tagMap = {
       'ESPN': 'tv-espn',
+      'ABC': 'tv-espn',
       'Prime Video': 'tv-prime',
       'NBC': 'tv-nbc',
       'FOX': 'tv-fox',
       'Netflix': 'tv-nfln',
       'NFL Network': 'tv-nfln',
-      'CBS': 'tv-cbs'
+      'CBS': 'tv-cbs',
+      'TBD': 'tv-cbs'
     };
     return {
       ...resolved,
@@ -569,7 +616,7 @@ function getNflBroadcast(rawNet, homeName, awayName, isoTime, isBillsGame = fals
   }
 
   const dt = new Date(isoTime);
-  const hour = parseInt(dt.toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour12: false, hour: '2-digit' }), 10);
+  const hour = getEtHour(dt);
   const matchHash = ((homeName || '').length * 7 + (awayName || '').length * 13 + (homeName || '').charCodeAt(0) || 0);
 
   if (resolved.network === 'FOX') {
@@ -614,10 +661,13 @@ function getNflBroadcast(rawNet, homeName, awayName, isoTime, isBillsGame = fals
   };
 }
 
-function getNflWindow(isoTime) {
+function getNflWindow(isoTime, opts = {}) {
+  if (opts.isTbd || isNflTimeTbd(isoTime, opts.statusDetail, opts.timeValid)) {
+    return { key: 'TBD', label: 'Flex / TBD Window', badge: 'Kickoff Time TBD', order: 8 };
+  }
   const dt = new Date(isoTime);
   const day = dt.toLocaleDateString('en-US', { timeZone: 'America/New_York', weekday: 'short' });
-  const hour = parseInt(dt.toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour12: false, hour: '2-digit' }), 10);
+  const hour = getEtHour(dt);
   
   if (day === 'Thu') {
     return { key: 'TNF', label: 'Thursday Night Football', badge: 'Prime Video Exclusive', order: 1 };
@@ -712,26 +762,214 @@ function calculateNhlOddsProb(homeName, awayName, standingsMap, comp) {
     }
   }
 
-  const pH = Math.min(0.90, Math.max(0.10, homePct || 0.50));
-  const pA = Math.min(0.90, Math.max(0.10, awayPct || 0.50));
+  const pH = Math.min(0.90, Math.max(0.10, homePct ?? 0.50));
+  const pA = Math.min(0.90, Math.max(0.10, awayPct ?? 0.50));
   const log5 = (pH - pH * pA) / (pH + pA - 2 * pH * pA);
   const homeProb = Math.min(88, Math.max(12, Math.round((log5 + 0.035) * 100)));
   return { homeWinChance: homeProb, awayWinChance: 100 - homeProb };
 }
 
+function evaluateNflRooting({ awayName, homeName, awayScore, homeScore, awayMetric, homeMetric, statusState, billsDivClinched = false }) {
+  const afcEastPriority = ['New England Patriots', 'Miami Dolphins', 'New York Jets'];
+  const afcConferenceTeams = [
+    'Kansas City Chiefs', 'Baltimore Ravens', 'Houston Texans', 'Pittsburgh Steelers',
+    'Los Angeles Chargers', 'Denver Broncos', 'Indianapolis Colts', 'Cincinnati Bengals',
+    'Jacksonville Jaguars', 'Las Vegas Raiders', 'Cleveland Browns', 'Tennessee Titans'
+  ];
+
+  let verdict = 'NFC MATCHUP';
+  let impactClass = 'neutral';
+  let target = 'Neutral Matchup';
+  let why = 'Non-conference NFC matchup with zero direct AFC tiebreaker leverage.';
+
+  const isAwayEast = afcEastPriority.includes(awayName);
+  const isHomeEast = afcEastPriority.includes(homeName);
+  const isAwayAfc = isAwayEast || afcConferenceTeams.includes(awayName);
+  const isHomeAfc = isHomeEast || afcConferenceTeams.includes(homeName);
+  const hasChiefs = awayName === 'Kansas City Chiefs' || homeName === 'Kansas City Chiefs';
+
+  const aScore = parseInt(awayScore, 10);
+  const hScore = parseInt(homeScore, 10);
+  const isFinalTie = statusState === 'post' && !Number.isNaN(aScore) && !Number.isNaN(hScore) && aScore === hScore;
+
+  if (!billsDivClinched && isAwayEast && isHomeEast) {
+    const awayHigher = awayMetric.pct > homeMetric.pct || (awayMetric.pct === homeMetric.pct && awayMetric.wins > homeMetric.wins);
+    const biggerThreat = awayHigher ? awayName : homeName;
+    const underdog = biggerThreat === awayName ? homeName : awayName;
+
+    target = `Root for ${underdog}`;
+    why = `A ${biggerThreat} loss knocks down the higher-standing AFC East rival in the division race.`;
+
+    if (isFinalTie) {
+      verdict = 'TIED';
+      impactClass = 'neutral';
+      why = `${awayName} and ${homeName} finished tied (${awayScore}-${homeScore}), splitting the AFC East standings impact.`;
+    } else if (statusState === 'post') {
+      const biggerScore = biggerThreat === awayName ? aScore : hScore;
+      const underScore = underdog === awayName ? aScore : hScore;
+
+      if (underScore > biggerScore) {
+        verdict = 'GOOD FOR BUFFALO';
+        impactClass = 'good';
+        why = `${underdog} beat ${biggerThreat}, pulling Buffalo further ahead in the division.`;
+      } else {
+        verdict = 'BAD FOR BUFFALO';
+        impactClass = 'bad';
+        why = `${biggerThreat} win keeps division pressure on the Bills.`;
+      }
+    } else {
+      verdict = 'AFC EAST WATCH';
+      impactClass = 'bad';
+    }
+  } else if (!billsDivClinched && hasChiefs && (isAwayEast || isHomeEast)) {
+    const rival = isAwayEast ? awayName : homeName;
+    const rivalMetric = isAwayEast ? awayMetric : homeMetric;
+    if (rivalMetric.pct >= 0.45) {
+      target = `Root for Kansas City Chiefs`;
+      why = `AFC East division title takes precedence: A ${rival} loss widens Buffalo's division lead.`;
+    } else {
+      target = `Root for ${rival}`;
+      why = `With ${rival} buried in the standings, a Chiefs loss directly boosts Buffalo's #1 AFC seed odds.`;
+    }
+
+    if (isFinalTie) {
+      verdict = 'TIED';
+      impactClass = 'neutral';
+      why = `${awayName} and ${homeName} finished tied (${awayScore}-${homeScore}), splitting the standings impact.`;
+    } else if (statusState === 'post') {
+      const rivalScore = rival === awayName ? aScore : hScore;
+      const kcScore = rival === awayName ? hScore : aScore;
+      const wantedKc = rivalMetric.pct >= 0.45;
+      const goodOutcome = wantedKc ? (kcScore > rivalScore) : (rivalScore > kcScore);
+
+      if (goodOutcome) {
+        verdict = 'GOOD FOR BUFFALO';
+        impactClass = 'good';
+        why = wantedKc
+          ? `Kansas City defeated ${rival}, protecting Buffalo's lead in the AFC East.`
+          : `${rival} upset Kansas City, boosting Buffalo's path to the AFC #1 seed.`;
+      } else {
+        verdict = 'BAD FOR BUFFALO';
+        impactClass = 'bad';
+        why = wantedKc
+          ? `${rival} won, keeping division pressure on the Bills.`
+          : `Kansas City won, maintaining pressure in the AFC #1 seed race.`;
+      }
+    } else {
+      verdict = 'AFC EAST WATCH';
+      impactClass = 'bad';
+    }
+  } else if (!billsDivClinched && (isAwayEast || isHomeEast)) {
+    const rival = isAwayEast ? awayName : homeName;
+    const opponent = isAwayEast ? homeName : awayName;
+
+    target = `Root for ${opponent}`;
+    why = `${rival} loss suppresses division pressure in the AFC East standings.`;
+
+    if (isFinalTie) {
+      verdict = 'TIED';
+      impactClass = 'neutral';
+      why = `${awayName} and ${homeName} finished tied (${awayScore}-${homeScore}), splitting the AFC East standings impact.`;
+    } else if (statusState === 'post') {
+      const rivalScore = rival === awayName ? aScore : hScore;
+      const oppScore = rival === awayName ? hScore : aScore;
+
+      if (rivalScore > oppScore) {
+        verdict = 'BAD FOR BUFFALO';
+        impactClass = 'bad';
+        why = `${rival} win keeps pressure on Buffalo's AFC East lead.`;
+      } else {
+        verdict = 'GOOD FOR BUFFALO';
+        impactClass = 'good';
+        why = `${rival} dropped a game, widening Buffalo's division lead.`;
+      }
+    } else {
+      verdict = 'AFC EAST WATCH';
+      impactClass = 'bad';
+    }
+  } else if (isAwayAfc && isHomeAfc) {
+    const awayHigher = awayMetric.pct > homeMetric.pct || (awayMetric.pct === homeMetric.pct && awayMetric.wins >= homeMetric.wins);
+    const contender = awayHigher ? awayName : homeName;
+    const opponent = contender === awayName ? homeName : awayName;
+
+    target = `Root for ${opponent}`;
+    why = billsDivClinched
+      ? `With AFC East clinched, a ${contender} loss boosts Buffalo's #1 AFC seed and conference tiebreakers.`
+      : `A ${contender} loss knocks down the higher-standing AFC team in conference tiebreakers.`;
+    verdict = billsDivClinched ? '#1 SEED WATCH' : 'SEEDING WATCH';
+    impactClass = 'good';
+
+    if (isFinalTie) {
+      verdict = 'TIED';
+      impactClass = 'neutral';
+      why = `${awayName} and ${homeName} finished tied (${awayScore}-${homeScore}), splitting the AFC seeding impact.`;
+    } else if (statusState === 'post') {
+      const contScore = contender === awayName ? aScore : hScore;
+      const oppScore = contender === awayName ? hScore : aScore;
+
+      if (oppScore > contScore) {
+        verdict = 'GOOD FOR BUFFALO';
+        impactClass = 'good';
+        why = `${opponent} defeated ${contender}, improving Buffalo's AFC seeding cushion.`;
+      } else {
+        verdict = 'RIVAL WIN';
+        impactClass = 'neutral';
+        why = `${contender} won, keeping pace in the AFC playoff picture.`;
+      }
+    }
+  } else if (isAwayAfc || isHomeAfc) {
+    const afcTeam = isAwayAfc ? awayName : homeName;
+    const nfcTeam = isAwayAfc ? homeName : awayName;
+
+    target = `Root for ${nfcTeam}`;
+    why = billsDivClinched
+      ? `With AFC East clinched, an NFC win over ${afcTeam} strengthens Buffalo's #1 AFC seed position.`
+      : `An NFC win over ${afcTeam} hands an AFC team a loss without adding a win to the AFC standings pool.`;
+    verdict = billsDivClinched ? '#1 SEED WATCH' : 'SEEDING WATCH';
+    impactClass = 'good';
+
+    if (isFinalTie) {
+      verdict = 'TIED';
+      impactClass = 'neutral';
+      why = `${awayName} and ${homeName} finished tied (${awayScore}-${homeScore}), leaving ${afcTeam} with a half-game split.`;
+    } else if (statusState === 'post') {
+      const afcScore = afcTeam === awayName ? aScore : hScore;
+      const nfcScore = afcTeam === awayName ? hScore : aScore;
+
+      if (nfcScore > afcScore) {
+        verdict = 'GOOD FOR BUFFALO';
+        impactClass = 'good';
+        why = `${nfcTeam} defeated ${afcTeam}, knocking an AFC rival down a game in conference standings.`;
+      } else {
+        verdict = 'RIVAL WIN';
+        impactClass = 'neutral';
+        why = `${afcTeam} picked up an out-of-conference victory.`;
+      }
+    }
+  }
+
+  return { verdict, impactClass, target, why };
+}
+
 // Fetch live out-of-town scoreboard and rooting leverage tags
-async function fetchNflScoreboard() {
+async function fetchNflScoreboard(billsDivClinchedOverride = null) {
   const outOfTownGames = [];
+  let fetchedFromApi = false;
   try {
     const [res, standingsRes] = await Promise.all([
       fetch('https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard'),
       fetch('https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings').catch(() => null)
     ]);
-    if (!res.ok) return outOfTownGames;
+    if (!res.ok) {
+      Object.defineProperty(outOfTownGames, '_fromApi', { value: false, enumerable: false });
+      return outOfTownGames;
+    }
+    fetchedFromApi = true;
     const data = await res.json();
     const events = data.events || [];
 
     const nflStandingsMap = new Map();
+    let espnBillsDivClinched = false;
     if (standingsRes && standingsRes.ok) {
       try {
         const standData = await standingsRes.json();
@@ -739,12 +977,17 @@ async function fetchNflScoreboard() {
           if (node.standings?.entries) {
             node.standings.entries.forEach(entry => {
               const wlt = entry.stats?.find(s => s.name === 'overall')?.displayValue || '';
-              const streak = entry.stats?.find(s => s.name === 'streak')?.displayValue || '';
+              const rawStreak = (entry.stats?.find(s => s.name === 'streak')?.displayValue || '').trim();
+              const streak = rawStreak && !/^[-—]$/.test(rawStreak) ? rawStreak : '';
               const recStr = streak ? `${wlt}, ${streak}` : wlt;
               const name = entry.team?.displayName;
               const short = entry.team?.shortDisplayName;
               const tName = entry.team?.name;
               const id = entry.team?.id;
+              if (String(id) === '2') {
+                const clincher = String(entry.stats?.find(s => s.name === 'clincher')?.displayValue || '').trim().toLowerCase();
+                if (['y', 'z', '*'].includes(clincher)) espnBillsDivClinched = true;
+              }
               if (name) nflStandingsMap.set(name.toLowerCase().trim(), recStr);
               if (short) nflStandingsMap.set(short.toLowerCase().trim(), recStr);
               if (tName) nflStandingsMap.set(tName.toLowerCase().trim(), recStr);
@@ -758,14 +1001,17 @@ async function fetchNflScoreboard() {
         console.warn('NFL standings extract warning:', err.message);
       }
     }
+    const billsDivClinched = billsDivClinchedOverride !== null ? Boolean(billsDivClinchedOverride) : espnBillsDivClinched;
 
     function getNflRecordStr(competitor, teamName) {
       const id = competitor?.team?.id ? String(competitor.team.id) : '';
       if (id && nflStandingsMap.has(id)) return nflStandingsMap.get(id);
       const cleanName = (teamName || '').toLowerCase().trim();
-      if (nflStandingsMap.has(cleanName)) return nflStandingsMap.get(cleanName);
-      for (const [k, v] of nflStandingsMap.entries()) {
-        if (cleanName.includes(k) || k.includes(cleanName)) return v;
+      if (cleanName && nflStandingsMap.has(cleanName)) return nflStandingsMap.get(cleanName);
+      if (cleanName.length >= 4) {
+        for (const [k, v] of nflStandingsMap.entries()) {
+          if (k.length >= 4 && !/^\d+$/.test(k) && (cleanName.includes(k) || k.includes(cleanName))) return v;
+        }
       }
       const totalRec = competitor?.records?.find(r => r.type === 'total')?.summary;
       return totalRec || '';
@@ -773,11 +1019,12 @@ async function fetchNflScoreboard() {
 
     // Ensure we capture both current results and upcoming games
     const currentWeekNum = data.week?.number;
-    const allFinished = events.every(e => e.competitions?.[0]?.status?.type?.state === 'post');
-    const allUpcoming = events.every(e => e.competitions?.[0]?.status?.type?.state === 'pre');
+    const seasonType = data.season?.type || 2;
+    const allFinished = events.length > 0 && events.every(e => e.competitions?.[0]?.status?.type?.state === 'post');
+    const allUpcoming = events.length > 0 && events.every(e => e.competitions?.[0]?.status?.type?.state === 'pre');
 
     let extraEvents = [];
-    if (allFinished && currentWeekNum) {
+    if (allFinished && seasonType === 2 && currentWeekNum && currentWeekNum < 18) {
       try {
         const nextWeekRes = await fetch(`https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?week=${currentWeekNum + 1}&seasontype=2`);
         if (nextWeekRes.ok) {
@@ -787,7 +1034,7 @@ async function fetchNflScoreboard() {
       } catch (e) {
         console.warn('Next week fetch fallback:', e.message);
       }
-    } else if (allUpcoming && currentWeekNum && currentWeekNum > 1) {
+    } else if (allUpcoming && seasonType === 2 && currentWeekNum && currentWeekNum > 1 && currentWeekNum <= 18) {
       try {
         const prevWeekRes = await fetch(`https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?week=${currentWeekNum - 1}&seasontype=2`);
         if (prevWeekRes.ok) {
@@ -801,11 +1048,6 @@ async function fetchNflScoreboard() {
 
     const combinedEvents = [...events, ...extraEvents];
     const afcEastPriority = ['New England Patriots', 'Miami Dolphins', 'New York Jets'];
-    const afcConferenceTeams = [
-      'Kansas City Chiefs', 'Baltimore Ravens', 'Houston Texans', 'Pittsburgh Steelers',
-      'Los Angeles Chargers', 'Denver Broncos', 'Indianapolis Colts', 'Cincinnati Bengals',
-      'Jacksonville Jaguars', 'Las Vegas Raiders', 'Cleveland Browns', 'Tennessee Titans'
-    ];
 
     function parseNflStandingMetric(recStr, fallbackIdx = 99) {
       const m = String(recStr || '').match(/(\d+)-(\d+)(?:-(\d+))?/);
@@ -836,6 +1078,8 @@ async function fetchNflScoreboard() {
       const awayScore = away.score || '0';
       const statusState = comp.status?.type?.state;
       const statusDetail = comp.status?.type?.shortDetail || 'Scheduled';
+      const timeValid = comp.timeValid !== false;
+      const isTbd = isNflTimeTbd(ev.date, statusDetail, timeValid);
       const broadcast = (comp.broadcasts?.[0]?.media?.shortName || comp.broadcasts?.[0]?.names?.[0] || comp.geoBroadcasts?.[0]?.media?.shortName || '').trim();
 
       const awayRecordStr = getNflRecordStr(away, awayName);
@@ -844,155 +1088,25 @@ async function fetchNflScoreboard() {
       const homeMetric = parseNflStandingMetric(homeRecordStr, afcEastPriority.indexOf(homeName));
 
       const d = new Date(ev.date);
-      const slot = d.toLocaleDateString('en-US', { timeZone: 'America/New_York', weekday: 'short', month: 'short', day: 'numeric' }) +
-        ' • ' + d.toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit', hour12: true }) + ' ET';
+      const slotDate = d.toLocaleDateString('en-US', { timeZone: 'America/New_York', weekday: 'short', month: 'short', day: 'numeric' });
+      const slot = isTbd
+        ? `${slotDate} • TBD`
+        : slotDate + ' • ' + d.toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit', hour12: true }) + ' ET';
 
-      let verdict = 'NFC MATCHUP';
-      let impactClass = 'neutral';
-      let target = 'Neutral Matchup';
-      let why = 'Non-conference NFC matchup with zero direct AFC tiebreaker leverage.';
-
-      const isAwayEast = afcEastPriority.includes(awayName);
-      const isHomeEast = afcEastPriority.includes(homeName);
-      const isAwayAfc = isAwayEast || afcConferenceTeams.includes(awayName);
-      const isHomeAfc = isHomeEast || afcConferenceTeams.includes(homeName);
-      const hasChiefs = awayName === 'Kansas City Chiefs' || homeName === 'Kansas City Chiefs';
-
-      if (isAwayEast && isHomeEast) {
-        const awayHigher = awayMetric.pct > homeMetric.pct || (awayMetric.pct === homeMetric.pct && awayMetric.wins > homeMetric.wins);
-        const biggerThreat = awayHigher ? awayName : homeName;
-        const underdog = biggerThreat === awayName ? homeName : awayName;
-
-        target = `Root for ${underdog}`;
-        why = `A ${biggerThreat} loss knocks down the higher-standing AFC East rival in the division race.`;
-
-        if (statusState === 'post') {
-          const biggerScore = biggerThreat === awayName ? parseInt(awayScore) : parseInt(homeScore);
-          const underScore = underdog === awayName ? parseInt(awayScore) : parseInt(homeScore);
-
-          if (underScore > biggerScore) {
-            verdict = 'GOOD FOR BUFFALO';
-            impactClass = 'good';
-            why = `${underdog} beat ${biggerThreat}, pulling Buffalo further ahead in the division.`;
-          } else {
-            verdict = 'BAD FOR BUFFALO';
-            impactClass = 'bad';
-            why = `${biggerThreat} win keeps division pressure on the Bills.`;
-          }
-        } else {
-          verdict = 'AFC EAST WATCH';
-          impactClass = 'bad';
-        }
-      } else if (hasChiefs && (isAwayEast || isHomeEast)) {
-        const rival = isAwayEast ? awayName : homeName;
-        const rivalMetric = isAwayEast ? awayMetric : homeMetric;
-        if (rivalMetric.pct >= 0.45) {
-          target = `Root for Kansas City Chiefs`;
-          why = `AFC East division title takes precedence: A ${rival} loss widens Buffalo's division lead.`;
-        } else {
-          target = `Root for ${rival}`;
-          why = `With ${rival} buried in the standings, a Chiefs loss directly boosts Buffalo's #1 AFC seed odds.`;
-        }
-
-        if (statusState === 'post') {
-          const rivalScore = rival === awayName ? parseInt(awayScore) : parseInt(homeScore);
-          const kcScore = rival === awayName ? parseInt(homeScore) : parseInt(awayScore);
-          const wantedKc = rivalMetric.pct >= 0.45;
-          const goodOutcome = wantedKc ? (kcScore > rivalScore) : (rivalScore > kcScore);
-
-          if (goodOutcome) {
-            verdict = 'GOOD FOR BUFFALO';
-            impactClass = 'good';
-            why = wantedKc
-              ? `Kansas City defeated ${rival}, protecting Buffalo's lead in the AFC East.`
-              : `${rival} upset Kansas City, boosting Buffalo's path to the AFC #1 seed.`;
-          } else {
-            verdict = 'BAD FOR BUFFALO';
-            impactClass = 'bad';
-            why = wantedKc
-              ? `${rival} won, keeping division pressure on the Bills.`
-              : `Kansas City won, maintaining pressure in the AFC #1 seed race.`;
-          }
-        } else {
-          verdict = 'AFC EAST WATCH';
-          impactClass = 'bad';
-        }
-      } else if (isAwayEast || isHomeEast) {
-        const rival = isAwayEast ? awayName : homeName;
-        const opponent = isAwayEast ? homeName : awayName;
-
-        target = `Root for ${opponent}`;
-        why = `${rival} loss suppresses division pressure in the AFC East standings.`;
-
-        if (statusState === 'post') {
-          const rivalScore = rival === awayName ? parseInt(awayScore) : parseInt(homeScore);
-          const oppScore = rival === awayName ? parseInt(homeScore) : parseInt(awayScore);
-
-          if (rivalScore > oppScore) {
-            verdict = 'BAD FOR BUFFALO';
-            impactClass = 'bad';
-            why = `${rival} win keeps pressure on Buffalo's AFC East lead.`;
-          } else {
-            verdict = 'GOOD FOR BUFFALO';
-            impactClass = 'good';
-            why = `${rival} dropped a game, widening Buffalo's division lead.`;
-          }
-        } else {
-          verdict = 'AFC EAST WATCH';
-          impactClass = 'bad';
-        }
-      } else if (isAwayAfc && isHomeAfc) {
-        const awayHigher = awayMetric.pct > homeMetric.pct || (awayMetric.pct === homeMetric.pct && awayMetric.wins >= homeMetric.wins);
-        const contender = awayHigher ? awayName : homeName;
-        const opponent = contender === awayName ? homeName : awayName;
-
-        target = `Root for ${opponent}`;
-        why = `A ${contender} loss knocks down the higher-standing AFC team in conference tiebreakers.`;
-        verdict = 'SEEDING WATCH';
-        impactClass = 'good';
-
-        if (statusState === 'post') {
-          const contScore = contender === awayName ? parseInt(awayScore) : parseInt(homeScore);
-          const oppScore = contender === awayName ? parseInt(homeScore) : parseInt(awayScore);
-
-          if (oppScore > contScore) {
-            verdict = 'GOOD FOR BUFFALO';
-            impactClass = 'good';
-            why = `${opponent} defeated ${contender}, improving Buffalo's AFC seeding cushion.`;
-          } else {
-            verdict = 'RIVAL WIN';
-            impactClass = 'neutral';
-            why = `${contender} won, keeping pace in the AFC playoff picture.`;
-          }
-        }
-      } else if (isAwayAfc || isHomeAfc) {
-        const afcTeam = isAwayAfc ? awayName : homeName;
-        const nfcTeam = isAwayAfc ? homeName : awayName;
-
-        target = `Root for ${nfcTeam}`;
-        why = `An NFC win over ${afcTeam} hands an AFC team a loss without adding a win to the AFC standings pool.`;
-        verdict = 'SEEDING WATCH';
-        impactClass = 'good';
-
-        if (statusState === 'post') {
-          const afcScore = afcTeam === awayName ? parseInt(awayScore) : parseInt(homeScore);
-          const nfcScore = afcTeam === awayName ? parseInt(homeScore) : parseInt(awayScore);
-
-          if (nfcScore > afcScore) {
-            verdict = 'GOOD FOR BUFFALO';
-            impactClass = 'good';
-            why = `${nfcTeam} defeated ${afcTeam}, knocking an AFC rival down a game in conference standings.`;
-          } else {
-            verdict = 'RIVAL WIN';
-            impactClass = 'neutral';
-            why = `${afcTeam} picked up an out-of-conference victory.`;
-          }
-        }
-      }
+      const { verdict, impactClass, target, why } = evaluateNflRooting({
+        awayName,
+        homeName,
+        awayScore,
+        homeScore,
+        awayMetric,
+        homeMetric,
+        statusState,
+        billsDivClinched
+      });
 
       const stadium = await getNflStadium(homeName, comp.venue, comp.weather, ev.date);
-      const broadcastDetails = getNflBroadcast(broadcast, homeName, awayName, ev.date);
-      const windowInfo = getNflWindow(ev.date);
+      const broadcastDetails = getNflBroadcast(broadcast, homeName, awayName, ev.date, false, { isTbd, statusDetail, timeValid });
+      const windowInfo = getNflWindow(ev.date, { isTbd, statusDetail, timeValid });
 
       const nflOdds = calculateNflOddsProb(comp);
 
@@ -1033,7 +1147,7 @@ async function fetchNflScoreboard() {
   if (outOfTownGames.length === 0) {
     outOfTownGames.push(
       {
-        isoTime: '2026-10-22T00:15:00Z',
+        isoTime: '2026-10-23T00:15:00Z',
         slot: 'Thu, Oct 22 • 8:15 PM ET',
         broadcast: 'Prime Video',
         announcers: 'Al Michaels, Kirk Herbstreit',
@@ -1068,9 +1182,9 @@ async function fetchNflScoreboard() {
         roof: 'Retractable Roof (Closed)',
         surface: 'Shaw Momentum Turf',
         weather: 'Controlled 72°F Climate',
-        window: 'SUN_EARLY',
-        windowLabel: 'Sunday Early Window',
-        windowBadge: 'CBS / FOX Regional Action',
+        window: 'EARLY',
+        windowLabel: 'Sunday 1:00 PM ET Early Window',
+        windowBadge: 'Regional CBS / FOX Lineups',
         statusState: 'pre',
         statusDetail: 'Sun, Oct 25 • 1:00 PM ET',
         awayName: 'Miami Dolphins',
@@ -1095,9 +1209,9 @@ async function fetchNflScoreboard() {
         roof: 'Open-Air Stadium',
         surface: 'Natural Kentucky Bluegrass',
         weather: '52°F, 11mph Wind, 20% PoP',
-        window: 'SUN_EARLY',
-        windowLabel: 'Sunday Early Window',
-        windowBadge: 'CBS / FOX Regional Action',
+        window: 'EARLY',
+        windowLabel: 'Sunday 1:00 PM ET Early Window',
+        windowBadge: 'Regional CBS / FOX Lineups',
         statusState: 'pre',
         statusDetail: 'Sun, Oct 25 • 1:00 PM ET',
         awayName: 'New York Jets',
@@ -1122,9 +1236,9 @@ async function fetchNflScoreboard() {
         roof: 'Open-Air Stadium',
         surface: 'Natural Bermuda Grass',
         weather: '68°F, 7mph Wind, 0% PoP',
-        window: 'SUN_LATE',
-        windowLabel: 'Sunday Late National Window',
-        windowBadge: 'CBS Game of the Week',
+        window: 'LATE',
+        windowLabel: 'Sunday 4:25 PM ET National Window',
+        windowBadge: "America's Game of the Week",
         statusState: 'pre',
         statusDetail: 'Sun, Oct 25 • 4:25 PM ET',
         awayName: 'Kansas City Chiefs',
@@ -1194,6 +1308,7 @@ async function fetchNflScoreboard() {
       }
     );
   }
+  Object.defineProperty(outOfTownGames, '_fromApi', { value: fetchedFromApi, enumerable: false });
   return outOfTownGames;
 }
 
@@ -1201,7 +1316,7 @@ async function fetchNflScoreboard() {
 const NHL_ARENA_DATABASE = [
   { aliases: ['Sabres', 'Buffalo', 'BUF', 'Buffalo Sabres'], venue: 'KeyBank Center', city: 'Buffalo, NY' },
   { aliases: ['Panthers', 'Florida', 'FLA', 'Florida Panthers'], venue: 'Amerant Bank Arena', city: 'Sunrise, FL' },
-  { aliases: ['Lightning', 'Tampa Bay', 'Tampa', 'TBL', 'Tampa Bay Lightning'], venue: 'Amalie Arena', city: 'Tampa, FL' },
+  { aliases: ['Lightning', 'Tampa Bay', 'Tampa', 'TBL', 'Tampa Bay Lightning'], venue: 'Benchmark International Arena', city: 'Tampa, FL' },
   { aliases: ['Bruins', 'Boston', 'BOS', 'Boston Bruins'], venue: 'TD Garden', city: 'Boston, MA' },
   { aliases: ['Maple Leafs', 'Leafs', 'Toronto', 'TOR', 'Toronto Maple Leafs'], venue: 'Scotiabank Arena', city: 'Toronto, ON' },
   { aliases: ['Canadiens', 'Montreal', 'Montréal', 'MTL', 'Montreal Canadiens'], venue: 'Bell Centre', city: 'Montreal, QC' },
@@ -1210,7 +1325,7 @@ const NHL_ARENA_DATABASE = [
   { aliases: ['Rangers', 'NY Rangers', 'New York Rangers', 'NYR'], venue: 'Madison Square Garden', city: 'New York, NY' },
   { aliases: ['Islanders', 'NY Islanders', 'New York Islanders', 'NYI'], venue: 'UBS Arena', city: 'Elmont, NY' },
   { aliases: ['Devils', 'New Jersey', 'NJD', 'New Jersey Devils'], venue: 'Prudential Center', city: 'Newark, NJ' },
-  { aliases: ['Flyers', 'Philadelphia', 'PHI', 'Philadelphia Flyers'], venue: 'Wells Fargo Center', city: 'Philadelphia, PA' },
+  { aliases: ['Flyers', 'Philadelphia', 'PHI', 'Philadelphia Flyers'], venue: 'Xfinity Mobile Arena', city: 'Philadelphia, PA' },
   { aliases: ['Penguins', 'Pittsburgh', 'PIT', 'Pittsburgh Penguins'], venue: 'PPG Paints Arena', city: 'Pittsburgh, PA' },
   { aliases: ['Capitals', 'Washington', 'WSH', 'Washington Capitals'], venue: 'Capital One Arena', city: 'Washington, DC' },
   { aliases: ['Hurricanes', 'Carolina', 'CAR', 'Carolina Hurricanes'], venue: 'Lenovo Center', city: 'Raleigh, NC' },
@@ -1279,8 +1394,9 @@ function getNhlBroadcast(rawNet, homeName, awayName, isSabresGame = false, marke
   const rsnTeam = market === 'A' ? (awayName || homeName || 'Away') : (homeName || awayName || 'Home');
 
   if (isSabresGame) {
-    if (net.includes('TNT') || net.includes('TBS') || net.includes('TRU')) return { network: 'TNT', crew: 'Kenny Albert, Eddie Olczyk, Brian Boucher', tag: 'tv-tnt' };
+    if (net.includes('TNT') || net.includes('MAX') || net.includes('TBS') || net.includes('TRU')) return { network: 'TNT', crew: 'Kenny Albert, Eddie Olczyk, Brian Boucher', tag: 'tv-tnt' };
     if (net.includes('ABC') || (net.includes('ESPN') && !net.includes('ESPN+'))) return { network: net.includes('ABC') ? 'ABC' : 'ESPN', crew: 'Sean McDonough, Ray Ferraro', tag: 'tv-espn' };
+    if (net.includes('NHLN') || net.includes('NHL NET')) return { network: 'NHL Net', crew: 'E.J. Hradek, Kevin Weekes', tag: 'tv-nhln' };
     if ((net.includes('ESPN+') || net.includes('HULU')) && market === 'N') return { network: 'ESPN+ / Hulu', crew: 'Bob Wischusen, Ryan Callahan', tag: 'tv-espn' };
     return { network: 'MSG-B', crew: 'Dan Dunleavy, Rob Ray', tag: 'tv-msg' };
   }
@@ -1305,7 +1421,13 @@ function getNhlBroadcast(rawNet, homeName, awayName, isSabresGame = false, marke
   }
   if (net.includes('ESPN')) return { network: 'ESPN', crew: 'Bob Wischusen, Ray Ferraro', tag: 'tv-espn' };
   if (net.includes('PRIME')) return { network: 'Prime Video', crew: 'John Forslund, Jody Shelley, Thomas Hickey', tag: 'tv-prime' };
-  if (net.includes('SN') || net.includes('SPORTSNET') || net.includes('CBC') || net.includes('CITY')) {
+  if (net === 'SNP' || net.includes('SPORTSNET PITTSBURGH')) {
+    return { network: 'SportsNet Pittsburgh', crew: 'Josh Getzoff, Colby Armstrong', tag: 'tv-rsn' };
+  }
+  const SPORTSNET_EXACT = new Set(['SN', 'SN1', 'SN360', 'SNE', 'SNO', 'SNW', 'SNWL', 'SPORTSNET', 'CBC', 'CITY', 'CITYTV']);
+  const netTokens = net.split(/[^A-Z0-9+]+/).filter(Boolean);
+  const isSportsnet = netTokens.some(tok => SPORTSNET_EXACT.has(tok)) || (net.includes('SPORTSNET') && !net.includes('PITTSBURGH'));
+  if (isSportsnet) {
     const snCrews = [
       'Chris Cuthbert, Craig Simpson',
       'John Bartlett, Garry Galley',
@@ -1329,13 +1451,29 @@ function getNhlBroadcast(rawNet, homeName, awayName, isSabresGame = false, marke
     return { network: cleanRaw, crew: 'Kenny Albert, Dave Maloney', tag: 'tv-msg' };
   }
 
+  if (net === 'SCRIPPS' || net.includes('SCRIPPS')) {
+    const rsnLower = rsnTeam.toLowerCase();
+    if (rsnLower.includes('panthers') || rsnLower.includes('florida')) {
+      return { network: 'Scripps Sports', crew: 'Steve Goldstein, Randy Moller', tag: 'tv-rsn' };
+    }
+    if (rsnLower.includes('golden knights') || rsnLower.includes('vegas')) {
+      return { network: 'Scripps Sports', crew: 'Dave Goucher, Shane Hnidy', tag: 'tv-rsn' };
+    }
+    if (rsnLower.includes('mammoth') || rsnLower.includes('utah')) {
+      return { network: 'Scripps Sports', crew: 'Matt McConnell, Dominic Moore', tag: 'tv-rsn' };
+    }
+    return { network: 'Scripps Sports', crew: 'Scripps Sports Broadcast Crew', tag: 'tv-rsn' };
+  }
+
   const rsnMap = {
     'ALT': { network: 'Altitude', crew: 'Marc Moser, Mark Rycroft' },
     'ABTV': { network: 'Altitude', crew: 'Marc Moser, Mark Rycroft' },
     'CHSN': { network: 'CHSN', crew: 'Rick Ball, Darren Pang' },
     'MNMT': { network: 'Monumental', crew: 'Joe Beninati, Craig Laughlin' },
     'CARNHL': { network: 'FDSN South', crew: 'Mike Maniscalco, Tripp Tracy' },
+    'HHN': { network: 'HHN', crew: 'Mike Maniscalco, Tripp Tracy' },
     'CBJNHL': { network: 'FDSN Ohio', crew: 'Steve Mears, Jody Shelley' },
+    'CBJHN': { network: 'CBJHN', crew: 'Steve Mears, Jody Shelley' },
     'FDSNOH': { network: 'FDSN Ohio', crew: 'Steve Mears, Jody Shelley' },
     'FDSNSW': { network: 'FDSN Southwest', crew: 'Josh Bogorad, Daryl Reaugh' },
     'FDSNDET': { network: 'FDSN Detroit', crew: 'Ken Daniels, Mickey Redmond' },
@@ -1346,7 +1484,6 @@ function getNhlBroadcast(rawNet, homeName, awayName, isSabresGame = false, marke
     'FDSNSUN': { network: 'FDSN Sun', crew: 'Dave Randorf, Brian Engblom' },
     'THE SPOT': { network: 'The Spot (WXPX)', crew: 'Dave Randorf, Brian Engblom' },
     'STLNHL': { network: 'FDSN Midwest', crew: 'John Kelly, Jamie Rivers' },
-    'FDSBMW': { network: 'FDSN Midwest', crew: 'John Kelly, Jamie Rivers' },
     'FDSNMW': { network: 'FDSN Midwest', crew: 'John Kelly, Jamie Rivers' },
     'FDSNW': { network: 'FDSN West', crew: 'Nick Nickson, Jim Fox' },
     'NBCSCA': { network: 'NBCS California', crew: 'Randy Hahn, Bret Hedican' },
@@ -1355,7 +1492,6 @@ function getNhlBroadcast(rawNet, homeName, awayName, isSabresGame = false, marke
     'VICTORY+': { network: 'Victory+', crew: 'Josh Bogorad, Daryl Reaugh' },
     'KCOP': { network: 'Victory+ / KCOP', crew: 'John Ahlers, Brian Hayward' },
     'FOXLA+': { network: 'Victory+ / KCOP', crew: 'John Ahlers, Brian Hayward' },
-    'SCRIPPS': { network: 'Scripps Sports', crew: 'Steve Goldstein, Randy Moller' },
     'KHN': { network: 'KHN / KONG', crew: 'John Forslund, JT Brown, Eddie Olczyk' },
     'KONG': { network: 'KHN / KONG', crew: 'John Forslund, JT Brown, Eddie Olczyk' },
     'MAMMOTH+': { network: 'Utah16 / Mammoth+', crew: 'Matt McConnell, Dominic Moore' },
@@ -1401,9 +1537,14 @@ async function fetchNhlScoreboard() {
 
   try {
     const now = new Date();
-    // Look back 2 days to capture recently completed results for the current weekly cycle
+    // Look back 2 days in America/New_York to capture recently completed results for the current weekly cycle
     const past = new Date(now.getTime() - 2 * 24 * 60 * 60 * 1000);
-    const pastStr = past.toISOString().slice(0, 10);
+    const pastStr = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'America/New_York',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit'
+    }).format(past);
 
     const [nowRes, pastRes, espnRes, standingsRes] = await Promise.allSettled([
       fetch('https://api-web.nhle.com/v1/schedule/now'),
@@ -1418,7 +1559,7 @@ async function fetchNhlScoreboard() {
       try {
         const standingsData = await standingsRes.value.json();
         (standingsData.standings || []).forEach(t => {
-          const ptPct = t.pointPctg || (t.points && t.gamesPlayed ? t.points / (t.gamesPlayed * 2) : 0.50);
+          const ptPct = t.pointPctg ?? (t.gamesPlayed ? (t.points ?? 0) / (t.gamesPlayed * 2) : 0.50);
           if (t.teamName?.default) standingsMap.set(normalizeName(t.teamName.default), ptPct);
           if (t.teamCommonName?.default) standingsMap.set(normalizeName(t.teamCommonName.default), ptPct);
           if (t.teamAbbrev?.default) standingsMap.set(t.teamAbbrev.default, ptPct);
@@ -1439,13 +1580,17 @@ async function fetchNhlScoreboard() {
 
     function getNhlRecordStr(teamName, comp) {
       const cleanName = normalizeName(teamName || '').toLowerCase().trim();
-      if (nhlRecordsMap.has(cleanName)) return nhlRecordsMap.get(cleanName);
-      for (const [k, v] of nhlRecordsMap.entries()) {
-        if (cleanName.includes(k) || k.includes(cleanName)) return v;
+      if (cleanName && nhlRecordsMap.has(cleanName)) return nhlRecordsMap.get(cleanName);
+      if (cleanName.length >= 4) {
+        for (const [k, v] of nhlRecordsMap.entries()) {
+          if (k.length >= 4 && (cleanName.includes(k) || k.includes(cleanName))) return v;
+        }
       }
       const totalRec = comp?.records?.[0]?.summary;
       return totalRec || '';
     }
+
+    const CANADIAN_NHL_ABBREVS = new Set(['TOR', 'MTL', 'OTT', 'WPG', 'CGY', 'EDM', 'VAN']);
 
     function processNhlScheduleData(data) {
       if (!data?.gameWeek) return;
@@ -1458,7 +1603,9 @@ async function fetchNhlScoreboard() {
 
           if (awayName.includes('Sabres') || homeName.includes('Sabres')) continue;
 
-          const gameDate = g.startTimeUTC ? g.startTimeUTC.slice(0, 10) : week.date;
+          const gameDate = g.startTimeUTC
+            ? new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(g.startTimeUTC))
+            : week.date;
           const key = `${gameDate}_${g.awayTeam?.abbrev}_${g.homeTeam?.abbrev}`;
 
           let statusState = 'pre';
@@ -1475,11 +1622,14 @@ async function fetchNhlScoreboard() {
           }
 
           const broadcasts = Array.isArray(g.tvBroadcasts) ? g.tvBroadcasts : [];
+          const hasCanadianTeam = CANADIAN_NHL_ABBREVS.has(g.homeTeam?.abbrev) || CANADIAN_NHL_ABBREVS.has(g.awayTeam?.abbrev);
           const usNat = broadcasts.find(b => b.market === 'N' && b.countryCode === 'US');
           const caNat = broadcasts.find(b => b.market === 'N' && b.countryCode === 'CA' && !String(b.network || '').toUpperCase().includes('TVAS'));
           const homeBc = broadcasts.find(b => b.market === 'H');
           const awayBc = broadcasts.find(b => b.market === 'A');
-          const chosenBc = usNat || caNat || homeBc || awayBc || broadcasts[0];
+          const chosenBc = hasCanadianTeam
+            ? (usNat || caNat || homeBc || awayBc || broadcasts[0])
+            : (usNat || homeBc || awayBc || caNat || broadcasts[0]);
           const tvNet = chosenBc?.network || 'ESPN+';
           const tvMarket = chosenBc?.market || 'H';
 
@@ -1526,9 +1676,13 @@ async function fetchNhlScoreboard() {
           const aName = normalizeName(a.team?.displayName);
           if (hName.includes('Sabres') || aName.includes('Sabres')) continue;
 
+          const evTimeMs = new Date(ev.date).getTime();
           let found = null;
           for (const [k, g] of rawGamesMap.entries()) {
-            if ((g.homeName.includes(hName) || hName.includes(g.homeName)) &&
+            const gTimeMs = new Date(g.isoTime).getTime();
+            const withinOneDay = !isNaN(evTimeMs) && !isNaN(gTimeMs) && Math.abs(evTimeMs - gTimeMs) <= 24 * 60 * 60 * 1000;
+            if (withinOneDay &&
+                (g.homeName.includes(hName) || hName.includes(g.homeName)) &&
                 (g.awayName.includes(aName) || aName.includes(g.awayName))) {
               found = g;
               break;
@@ -1559,7 +1713,7 @@ async function fetchNhlScoreboard() {
               id: ev.id,
               isoTime: ev.date,
               slot,
-              awayName,
+              awayName: aName,
               homeName: hName,
               awayScore: a.score !== undefined ? String(a.score) : '',
               homeScore: h.score !== undefined ? String(h.score) : '',
@@ -1778,6 +1932,7 @@ async function fetchNhlScoreboard() {
     console.warn('NHL Scoreboard scrape fallback:', err.message);
   }
 
+  const nhlFromApi = rawGamesMap.size > 0;
   if (outOfTownGames.length === 0) {
     outOfTownGames.push(
       {
@@ -1901,6 +2056,7 @@ async function fetchNhlScoreboard() {
     );
   }
 
+  Object.defineProperty(outOfTownGames, '_fromApi', { value: nhlFromApi, enumerable: false });
   return outOfTownGames;
 }
 
@@ -1999,10 +2155,10 @@ const NHL_STARTING_GOALIES = {
 };
 
 const ESPN_NHL_TEAM_IDS = {
-  'BOS': '1', 'BUF': '2', 'CGY': '3', 'CHI': '4', 'DET': '6', 'CAR': '7', 'EDM': '8', 'DAL': '9',
-  'MTL': '10', 'NJD': '11', 'NYI': '12', 'NYR': '13', 'OTT': '14', 'PHI': '15', 'PIT': '16', 'COL': '17',
-  'NSH': '18', 'STL': '19', 'VAN': '20', 'TOR': '21', 'LAK': '22', 'WSH': '23', 'SJS': '24', 'ANA': '25',
-  'FLA': '26', 'TBL': '27', 'WPG': '28', 'CBJ': '29', 'MIN': '30', 'VGK': '31', 'SEA': '32', 'UTA': '34'
+  'BOS': '1', 'BUF': '2', 'CGY': '3', 'CHI': '4', 'DET': '5', 'EDM': '6', 'CAR': '7', 'LAK': '8',
+  'DAL': '9', 'MTL': '10', 'NJD': '11', 'NYI': '12', 'NYR': '13', 'OTT': '14', 'PHI': '15', 'PIT': '16',
+  'COL': '17', 'NSH': '18', 'STL': '19', 'VAN': '20', 'TOR': '21', 'WSH': '23', 'SJS': '24', 'ANA': '25',
+  'FLA': '26', 'TBL': '27', 'WPG': '28', 'CBJ': '29', 'MIN': '30', 'VGK': '37', 'SEA': '124292', 'UTA': '129764'
 };
 
 async function fetchNhlGameInjuries(oppName, oppAbbrev) {
@@ -2056,12 +2212,12 @@ async function fetchNhlGameInjuries(oppName, oppAbbrev) {
 
   function resolveExpectedStarter(clubStats, teamInjuries, fallbackObj) {
     const goalies = Array.isArray(clubStats?.goalies) ? clubStats.goalies : [];
+    const unavailable = new Set(
+      (teamInjuries || [])
+        .filter(i => /out|injured reserve|ir|day-to-day|questionable|doubtful/i.test(i.status || ''))
+        .map(i => (i.player || '').toLowerCase().trim())
+    );
     if (goalies.length > 0) {
-      const unavailable = new Set(
-        (teamInjuries || [])
-          .filter(i => /out|injured reserve|ir/i.test(i.status || ''))
-          .map(i => (i.player || '').toLowerCase().trim())
-      );
       const activePool = goalies.filter(g => {
         const fullName = `${g.firstName?.default || ''} ${g.lastName?.default || ''}`.trim().toLowerCase();
         return !unavailable.has(fullName);
@@ -2079,35 +2235,42 @@ async function fetchNhlGameInjuries(oppName, oppAbbrev) {
         const svp = Number(top.savePercentage || 0).toFixed(3).replace(/^0/, '');
         return {
           name: fullName,
-          injury: `Expected Starter (${gaa} GAA, ${svp} SV%)`
+          injury: `Expected Starter (${gaa} GAA, ${svp} SV%)`,
+          isInjured: unavailable.has(fullName.toLowerCase())
         };
       }
     }
     return {
       name: fallbackObj.name,
-      injury: fallbackObj.gaa.includes('GAA') ? `Expected Starter (${fallbackObj.gaa})` : fallbackObj.gaa
+      injury: fallbackObj.gaa.includes('GAA') ? `Expected Starter (${fallbackObj.gaa})` : fallbackObj.gaa,
+      isInjured: unavailable.has((fallbackObj.name || '').toLowerCase().trim())
     };
   }
 
   const bufStarter = resolveExpectedStarter(bufGoalieData, bInj, fallbackBufGoalie);
   const oppStarter = resolveExpectedStarter(oppGoalieData, oInj, fallbackOppGoalie);
 
-  injuries.push(
-    {
+  const bInjNames = new Set(bInj.map(i => (i.player || '').toLowerCase().trim()));
+  const oInjNames = new Set(oInj.map(i => (i.player || '').toLowerCase().trim()));
+
+  if (!bufStarter.isInjured && !bInjNames.has(bufStarter.name.toLowerCase().trim())) {
+    injuries.push({
       player: bufStarter.name,
       pos: 'G',
       status: 'Probable',
       injury: bufStarter.injury,
       team: 'Sabres'
-    },
-    {
+    });
+  }
+  if (!oppStarter.isInjured && !oInjNames.has(oppStarter.name.toLowerCase().trim())) {
+    injuries.push({
       player: oppStarter.name,
       pos: 'G',
       status: 'Probable',
       injury: oppStarter.injury,
       team: cleanOpp
-    }
-  );
+    });
+  }
 
   if (bInj.length > 0 || oInj.length > 0) {
     injuries.push(...bInj, ...oInj);
@@ -2236,9 +2399,27 @@ async function fetchNflTeamEfficiency(oppId, oppName, seasonYear = 2026) {
       return rankStr ? `${valStr} (${rankStr})` : valStr;
     };
 
+    const fmtNetTotalYards = (data) => {
+      const netTotal = findStat(data, 'netTotalYardsPerGame', 'passing')
+        || findStat(data, 'netYardsPerGame', 'passing')
+        || findStat(data, 'netTotalYardsPerGame', 'miscellaneous')
+        || findStat(data, 'netYardsPerGame', 'miscellaneous');
+      if (netTotal && netTotal.value !== undefined) {
+        const valStr = Number(netTotal.value).toFixed(1);
+        const rankStr = netTotal.rank ? formatOrdinal(netTotal.rank) : (netTotal.rankDisplayValue || '');
+        return rankStr ? `${valStr} (${rankStr})` : valStr;
+      }
+      const netPass = findStat(data, 'netPassingYardsPerGame', 'passing');
+      const rush = findStat(data, 'rushingYardsPerGame', 'rushing');
+      if (netPass?.value !== undefined && rush?.value !== undefined) {
+        return (Number(netPass.value) + Number(rush.value)).toFixed(1);
+      }
+      return fmtStat(data, 'yardsPerGame', 'passing', false);
+    };
+
     const specs = [
       { metric: 'Points / Game', name: 'totalPointsPerGame', cat: 'scoring', pct: false },
-      { metric: 'Total Yards / Game', name: 'yardsPerGame', cat: 'passing', pct: false },
+      { metric: 'Total Yards / Game', custom: fmtNetTotalYards },
       { metric: 'Passing Yards / Game', name: 'netPassingYardsPerGame', cat: 'passing', pct: false },
       { metric: 'Rushing Yards / Game', name: 'rushingYardsPerGame', cat: 'rushing', pct: false },
       { metric: '3rd Down Conversion %', name: 'thirdDownConvPct', cat: 'miscellaneous', pct: true },
@@ -2246,8 +2427,8 @@ async function fetchNflTeamEfficiency(oppId, oppName, seasonYear = 2026) {
     ];
 
     const efficiency = specs.map(sp => {
-      const bVal = fmtStat(bufData, sp.name, sp.cat, sp.pct);
-      const oVal = fmtStat(oppData, sp.name, sp.cat, sp.pct);
+      const bVal = sp.custom ? sp.custom(bufData) : fmtStat(bufData, sp.name, sp.cat, sp.pct);
+      const oVal = sp.custom ? sp.custom(oppData) : fmtStat(oppData, sp.name, sp.cat, sp.pct);
       return bVal && oVal ? { metric: sp.metric, bills: bVal, opp: oVal } : null;
     }).filter(Boolean);
 
@@ -2296,40 +2477,66 @@ async function fetchNflTeamEfficiency(oppId, oppName, seasonYear = 2026) {
 
 async function fetchNhlTeamEfficiency(oppAbbrev, oppName, allStandings = [], seasonId = 20262027) {
   try {
-    const url = `https://api.nhle.com/stats/rest/en/team/summary?isAggregate=false&isGame=false&cayenneExp=seasonId=${seasonId}%20and%20gameTypeId=2`;
-    const res = await fetch(url);
-    if (!res.ok) return null;
+    const cayenne = encodeURIComponent(`seasonId=${seasonId} and gameTypeId=2`);
+    const url = `https://api.nhle.com/stats/rest/en/team/summary?isAggregate=false&isGame=false&limit=50&cayenneExp=${cayenne}`;
+    const res = await fetch(url, {
+      headers: {
+        'Accept': 'application/json',
+        'User-Agent': 'Mozilla/5.0 (compatible; OneBuffaloTracker/1.0)'
+      }
+    });
+    if (!res.ok) {
+      console.warn(`NHL team efficiency HTTP ${res.status} for season ${seasonId}`);
+      return null;
+    }
     const json = await res.json();
     const rows = Array.isArray(json?.data) ? json.data : [];
-    if (rows.length < 16) return null;
+    if (rows.length < 16) {
+      console.warn(`NHL team efficiency returned insufficient rows (${rows.length}) for season ${seasonId}`);
+      return null;
+    }
 
     const norm = (str) => String(str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
     const findTeamRow = (abbrev, fallbackName) => {
       const standEntry = (allStandings || []).find(s => s.teamAbbrev?.default === abbrev);
-      const targetFull = norm(standEntry?.teamName?.default || fallbackName);
-      const targetCommon = norm(standEntry?.teamCommonName?.default || fallbackName);
+      const dbEntry = NHL_ARENA_DATABASE.find(item => item.aliases.some(a => a.toUpperCase() === String(abbrev || '').toUpperCase()));
+      const candidates = [
+        standEntry?.teamName?.default,
+        standEntry?.teamCommonName?.default,
+        ...(dbEntry ? dbEntry.aliases : []),
+        fallbackName
+      ].map(norm).filter(s => s.length >= 4);
+
       return rows.find(r => {
+        if (abbrev && r.triCode && String(r.triCode).toUpperCase() === String(abbrev).toUpperCase()) return true;
         const rn = norm(r.teamFullName);
-        return rn === targetFull || (targetFull && rn.includes(targetFull)) || (targetCommon && rn.includes(targetCommon));
+        return candidates.some(c => rn === c || rn.includes(c) || c.includes(rn));
       });
     };
 
     const bufRow = findTeamRow('BUF', 'Buffalo Sabres');
     const oppRow = findTeamRow(oppAbbrev, oppName);
-    if (!bufRow || !oppRow) return null;
+    if (!bufRow || !oppRow) {
+      console.warn(`NHL team efficiency could not match team row (BUF=${Boolean(bufRow)}, ${oppAbbrev || oppName}=${Boolean(oppRow)})`);
+      return null;
+    }
 
     const rankStat = (field, ascending = false) => {
+      const getNum = (row) => {
+        const n = Number(row?.[field]);
+        return Number.isFinite(n) ? n : 0;
+      };
       const sorted = [...rows].sort((a, b) => ascending
-        ? (Number(a[field] || 0) - Number(b[field] || 0))
-        : (Number(b[field] || 0) - Number(a[field] || 0))
+        ? (getNum(a) - getNum(b))
+        : (getNum(b) - getNum(a))
       );
-      const bIdx = sorted.findIndex(r => r.teamId === bufRow.teamId);
-      const oIdx = sorted.findIndex(r => r.teamId === oppRow.teamId);
+      const bIdx = sorted.findIndex(r => r.teamId === bufRow.teamId || r.teamFullName === bufRow.teamFullName);
+      const oIdx = sorted.findIndex(r => r.teamId === oppRow.teamId || r.teamFullName === oppRow.teamFullName);
       return {
-        bVal: Number(bufRow[field] || 0),
-        bRank: formatOrdinal(bIdx + 1),
-        oVal: Number(oppRow[field] || 0),
-        oRank: formatOrdinal(oIdx + 1)
+        bVal: getNum(bufRow),
+        bRank: formatOrdinal(Math.max(1, bIdx + 1)),
+        oVal: getNum(oppRow),
+        oRank: formatOrdinal(Math.max(1, oIdx + 1))
       };
     };
 
@@ -2340,12 +2547,13 @@ async function fetchNhlTeamEfficiency(oppAbbrev, oppName, allStandings = [], sea
     const sf = rankStat('shotsForPerGame', false);
     const fo = rankStat('faceoffWinPct', false);
 
-    const bPP = pp.bVal * 100;
-    const oPP = pp.oVal * 100;
-    const bPK = pk.bVal * 100;
-    const oPK = pk.oVal * 100;
-    const bFO = fo.bVal * 100;
-    const oFO = fo.oVal * 100;
+    const toPct = (v) => (v > 0 && v <= 1 ? v * 100 : v);
+    const bPP = toPct(pp.bVal);
+    const oPP = toPct(pp.oVal);
+    const bPK = toPct(pk.bVal);
+    const oPK = toPct(pk.oVal);
+    const bFO = toPct(fo.bVal);
+    const oFO = toPct(fo.oVal);
 
     const efficiency = [
       { metric: 'Goals / Game', sabres: `${gf.bVal.toFixed(2)} (${gf.bRank})`, opp: `${gf.oVal.toFixed(2)} (${gf.oRank})` },
@@ -2394,9 +2602,9 @@ async function fetchNextGameSchedule() {
     windowLabel: defaultBillsBroadcast.badgeTitle,
     windowBadge: defaultBillsBroadcast.badgeTitle,
     venue: 'Highmark Stadium, Orchard Park',
-    restBills: 14,
+    restBills: 7,
     restOpp: 7,
-    restDiff: 'Bills +7 (Post-Bye Week)',
+    restDiff: 'Even Rest (Both on 7 Days Rest)',
     efficiency: [
       { metric: 'Points / Game', bills: '28.4 (4th)', opp: '24.5 (10th)' },
       { metric: 'Total Yards / Game', bills: '374.2 (5th)', opp: '360.2 (7th)' },
@@ -2451,8 +2659,7 @@ async function fetchNextGameSchedule() {
       { player: 'Ukko-Pekka Luukkonen', pos: 'G', status: 'Probable', injury: 'Expected Starter (2.78 GAA, .912 SV%)', team: 'Sabres' },
       { player: 'Charlie Lindgren', pos: 'G', status: 'Probable', injury: 'Expected Starter (2.67 GAA, .914 SV%)', team: 'Washington' },
       { player: 'Zach Benson', pos: 'LW', status: 'Questionable', injury: 'Lower Body', team: 'Sabres' },
-      { player: 'Mattias Samuelsson', pos: 'D', status: 'Injured Reserve', injury: 'Lower Body', team: 'Sabres' },
-      { player: 'T.J. Oshie', pos: 'RW', status: 'Injured Reserve', injury: 'Back', team: 'Washington' }
+      { player: 'Mattias Samuelsson', pos: 'D', status: 'Injured Reserve', injury: 'Lower Body', team: 'Sabres' }
     ]
   };
 
@@ -2505,21 +2712,28 @@ async function fetchNextGameSchedule() {
         }
 
         const evDt = new Date(ev.date);
+        const evStatusDetail = evComp.status?.type?.shortDetail || 'Scheduled';
+        const evTimeValid = evComp.timeValid !== false;
+        const evIsTbd = isNflTimeTbd(ev.date, evStatusDetail, evTimeValid);
         const evDayOfWeek = evDt.toLocaleDateString('en-US', { timeZone: 'America/New_York', weekday: 'short' });
         const evMonth = evDt.toLocaleDateString('en-US', { timeZone: 'America/New_York', month: 'short' });
         const evDay = evDt.toLocaleDateString('en-US', { timeZone: 'America/New_York', day: 'numeric' });
-        const evTime = evDt.toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit', hour12: true }) + ' ET';
+        const evTime = evIsTbd
+          ? 'TBD'
+          : evDt.toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit', hour12: true }) + ' ET';
 
         const rawEvBroadcast = evComp.broadcasts?.[0]?.media?.shortName || evComp.broadcasts?.[0]?.names?.[0] || evComp.geoBroadcasts?.[0]?.media?.shortName || '';
-        const evResolvedBroadcast = resolveNFLBroadcast(rawEvBroadcast, ev.date);
+        const evResolvedBroadcast = resolveNFLBroadcast(rawEvBroadcast, ev.date, { isTbd: evIsTbd, statusDetail: evStatusDetail, timeValid: evTimeValid });
         let evBroadcast = evResolvedBroadcast.network === 'Prime Video' ? 'Prime' : evResolvedBroadcast.network;
 
         let evPrimeTime = null;
-        const evHour = parseInt(evDt.toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour12: false, hour: '2-digit' }), 10);
-        if (evMonth === 'Dec' && evDay === '25') evPrimeTime = 'Christmas';
-        else if (evDayOfWeek === 'Thu') evPrimeTime = 'TNF';
-        else if (evDayOfWeek === 'Mon') evPrimeTime = 'MNF';
-        else if (evDayOfWeek === 'Sun' && evHour >= 20) evPrimeTime = 'SNF';
+        const evHour = getEtHour(evDt);
+        if (!evIsTbd) {
+          if (evMonth === 'Dec' && evDay === '25') evPrimeTime = 'Christmas';
+          else if (evDayOfWeek === 'Thu') evPrimeTime = 'TNF';
+          else if (evDayOfWeek === 'Mon') evPrimeTime = 'MNF';
+          else if (evDayOfWeek === 'Sun' && evHour >= 20) evPrimeTime = 'SNF';
+        }
 
         billsSeasonSchedule.push({
           week: w,
@@ -2533,7 +2747,7 @@ async function fetchNextGameSchedule() {
           oppAbbrev: evOpp?.team?.abbreviation || '',
           isHome: evIsHome,
           statusState: evState,
-          statusDetail: evComp.status?.type?.shortDetail || 'Scheduled',
+          statusDetail: evStatusDetail,
           bufScore: evBufScore,
           oppScore: evOppScore,
           result: evResult,
@@ -2542,8 +2756,10 @@ async function fetchNextGameSchedule() {
         });
       }
       billsSchedule.seasonSchedule = billsSeasonSchedule;
+      billsSchedule._fromApi = true;
 
-      const nextIdx = events.findIndex(e => e.competitions?.[0]?.status?.type?.state === 'pre' || e.competitions?.[0]?.status?.type?.state === 'in');
+      const rawNextIdx = events.findIndex(e => e.competitions?.[0]?.status?.type?.state === 'pre' || e.competitions?.[0]?.status?.type?.state === 'in');
+      const nextIdx = rawNextIdx !== -1 ? rawNextIdx : (events.length > 0 ? events.length - 1 : -1);
       const nextGame = nextIdx !== -1 ? events[nextIdx] : null;
       if (nextGame) {
         const comp = nextGame.competitions[0];
@@ -2556,11 +2772,18 @@ async function fetchNextGameSchedule() {
         const oppId = oppComp?.id || '33';
         const d = new Date(nextGame.date);
 
-        // Compute dynamic Bills rest days from previous game in schedule
+        // Compute dynamic Bills & Opponent rest days (reset defaults so Week 1 never shows false Post-Bye)
+        let bufRestComputed = false;
+        let oppRestComputed = false;
+        billsSchedule.restBills = 7;
+        billsSchedule.restOpp = 7;
         if (nextIdx > 0 && events[nextIdx - 1]?.date) {
           const prevDate = new Date(events[nextIdx - 1].date);
           const diffDays = Math.round((d - prevDate) / (1000 * 60 * 60 * 24));
-          if (diffDays > 0 && diffDays <= 21) billsSchedule.restBills = diffDays;
+          if (diffDays > 0 && diffDays <= 21) {
+            billsSchedule.restBills = diffDays;
+            bufRestComputed = true;
+          }
         }
         try {
           const oppSchedRes = await fetch(`https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/${oppId}/schedule`);
@@ -2571,30 +2794,43 @@ async function fetchNextGameSchedule() {
             if (oppNextIdx > 0 && oppEvents[oppNextIdx - 1]?.date) {
               const oppPrevDate = new Date(oppEvents[oppNextIdx - 1].date);
               const oppDiffDays = Math.round((d - oppPrevDate) / (1000 * 60 * 60 * 24));
-              if (oppDiffDays > 0 && oppDiffDays <= 21) billsSchedule.restOpp = oppDiffDays;
+              if (oppDiffDays > 0 && oppDiffDays <= 21) {
+                billsSchedule.restOpp = oppDiffDays;
+                oppRestComputed = true;
+              }
             }
           }
         } catch (_) {}
 
-        const restDelta = billsSchedule.restBills - billsSchedule.restOpp;
-        if (restDelta > 0) {
-          billsSchedule.restDiff = billsSchedule.restBills >= 13
-            ? `Bills +${restDelta} (Post-Bye Week)`
-            : `Bills +${restDelta} (${billsSchedule.restBills}d vs ${billsSchedule.restOpp}d Rest)`;
-        } else if (restDelta < 0) {
-          billsSchedule.restDiff = `${oppName} +${Math.abs(restDelta)} (${billsSchedule.restBills}d vs ${billsSchedule.restOpp}d Rest)`;
+        if (!bufRestComputed && !oppRestComputed) {
+          billsSchedule.restDiff = 'Season Opener (Both Teams Fresh)';
         } else {
-          billsSchedule.restDiff = `Even Rest (Both on ${billsSchedule.restBills} Days Rest)`;
+          const restDelta = billsSchedule.restBills - billsSchedule.restOpp;
+          if (restDelta > 0) {
+            billsSchedule.restDiff = billsSchedule.restBills >= 13
+              ? `Bills +${restDelta} (Post-Bye Week)`
+              : `Bills +${restDelta} (${billsSchedule.restBills}d vs ${billsSchedule.restOpp}d Rest)`;
+          } else if (restDelta < 0) {
+            billsSchedule.restDiff = `${oppName} +${Math.abs(restDelta)} (${billsSchedule.restBills}d vs ${billsSchedule.restOpp}d Rest)`;
+          } else {
+            billsSchedule.restDiff = `Even Rest (Both on ${billsSchedule.restBills} Days Rest)`;
+          }
         }
 
+        const nextStatusDetailRaw = comp.status?.type?.shortDetail || '';
+        const nextTimeValid = comp.timeValid !== false;
+        const nextIsTbd = isNflTimeTbd(nextGame.date, nextStatusDetailRaw, nextTimeValid);
         const dateStr = d.toLocaleDateString('en-US', { timeZone: 'America/New_York', weekday: 'short', month: 'short', day: 'numeric' });
-        const timeStr = d.toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit', hour12: true });
+        const timeStr = nextIsTbd
+          ? 'TBD'
+          : d.toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit', hour12: true });
         const tvNetwork = comp.broadcasts?.[0]?.media?.shortName || comp.broadcasts?.[0]?.names?.[0] || comp.geoBroadcasts?.[0]?.media?.shortName || '';
 
         let bufRecord = '';
         let oppRecord = '';
         let bufWins = 5;
         let bufLosses = 1;
+        let bufTies = 0;
         let oppWins = 4;
         let oppLosses = 2;
 
@@ -2614,15 +2850,17 @@ async function fetchNextGameSchedule() {
 
           const findStats = (id) => {
             const entry = allTeams.find(t => t.team?.id === id);
-            if (!entry) return { display: '', w: 0, l: 0, pf: null, pa: null, clincher: '' };
+            if (!entry) return { display: '', w: 0, l: 0, t: 0, pf: null, pa: null, clincher: '' };
             const wlt = entry.stats?.find(s => s.name === 'overall')?.displayValue || '';
-            const streak = entry.stats?.find(s => s.name === 'streak')?.displayValue || '';
-            const w = parseInt(entry.stats?.find(s => s.name === 'wins')?.value || '0');
-            const l = parseInt(entry.stats?.find(s => s.name === 'losses')?.value || '0');
+            const rawStreak = (entry.stats?.find(s => s.name === 'streak')?.displayValue || '').trim();
+            const streak = rawStreak && !/^[-—]$/.test(rawStreak) ? rawStreak : '';
+            const w = parseInt(entry.stats?.find(s => s.name === 'wins')?.value || '0', 10);
+            const l = parseInt(entry.stats?.find(s => s.name === 'losses')?.value || '0', 10);
+            const t = parseInt(entry.stats?.find(s => s.name === 'ties')?.value || '0', 10);
             const pf = getStatVal(entry, 'pointsFor');
             const pa = getStatVal(entry, 'pointsAgainst');
             const clincher = String(entry.stats?.find(s => s.name === 'clincher')?.displayValue || '').trim().toLowerCase();
-            return { display: streak ? `${wlt}, ${streak}` : wlt, w, l, pf, pa, clincher };
+            return { display: streak ? `${wlt}, ${streak}` : wlt, w, l, t, pf, pa, clincher };
           };
 
           const bufStats = findStats('2');
@@ -2631,37 +2869,41 @@ async function fetchNextGameSchedule() {
           bufRecord = bufStats.display;
           oppRecord = oppStats.display;
           billsSchedule.clincher = bufStats.clincher || '';
-          if (bufStats.w + bufStats.l > 0) { bufWins = bufStats.w; bufLosses = bufStats.l; }
-          if (oppStats.w + oppStats.l > 0) { oppWins = oppStats.w; oppLosses = oppStats.l; }
+          if (bufStats.w + bufStats.l + bufStats.t > 0) { bufWins = bufStats.w; bufLosses = bufStats.l; bufTies = bufStats.t; }
+          if (oppStats.w + oppStats.l + oppStats.t > 0) { oppWins = oppStats.w; oppLosses = oppStats.l; }
 
+          const bufWinsEff = bufWins + 0.5 * bufTies;
           // Dynamically calculate AFC East & #1 Bye Magic Numbers from live records (Patriots=17, Dolphins=15, Jets=20)
           const eastRivalIds = ['17', '15', '20'];
-          const rivalLosses = eastRivalIds
+          const rivalLossesEff = eastRivalIds
             .map(id => findStats(id))
-            .filter(st => st.w + st.l > 0)
-            .map(st => st.l);
-          if (rivalLosses.length > 0) {
-            const minRivalLosses = Math.min(...rivalLosses);
-            const afcEastMagic = (bufStats.clincher === 'z' || bufStats.clincher === '*')
+            .filter(st => st.w + st.l + st.t > 0)
+            .map(st => st.l + 0.5 * st.t);
+          if (rivalLossesEff.length > 0) {
+            const minRivalLossesEff = Math.min(...rivalLossesEff);
+            const afcEastMagic = (['y', 'z', '*'].includes(bufStats.clincher))
               ? 0
-              : Math.max(0, 18 - bufWins - minRivalLosses);
+              : Math.max(0, Math.ceil(18 - bufWinsEff - minRivalLossesEff));
             billsSchedule.afcEastMagic = afcEastMagic;
             billsSchedule.magicNumber = String(afcEastMagic);
           }
 
           const afcNode = (standData.children || []).find(c => /american/i.test(c.name || ''));
           const afcEntries = afcNode?.standings?.entries || [];
-          const afcRivalLosses = afcEntries
+          const afcRivalLossesEff = afcEntries
             .filter(e => e.team?.id && e.team.id !== '2')
             .map(e => {
-              const w = parseInt(e.stats?.find(s => s.name === 'wins')?.value || '0');
-              const l = parseInt(e.stats?.find(s => s.name === 'losses')?.value || '0');
-              return w + l > 0 ? l : null;
+              const w = parseInt(e.stats?.find(s => s.name === 'wins')?.value || '0', 10);
+              const l = parseInt(e.stats?.find(s => s.name === 'losses')?.value || '0', 10);
+              const t = parseInt(e.stats?.find(s => s.name === 'ties')?.value || '0', 10);
+              return w + l + t > 0 ? (l + 0.5 * t) : null;
             })
             .filter(v => v !== null);
-          if (afcRivalLosses.length > 0) {
-            const minAfcLosses = Math.min(...afcRivalLosses);
-            billsSchedule.byeMagic = bufStats.clincher === '*' ? 0 : Math.max(0, 18 - bufWins - minAfcLosses);
+          if (afcRivalLossesEff.length > 0) {
+            const minAfcLossesEff = Math.min(...afcRivalLossesEff);
+            billsSchedule.byeMagic = bufStats.clincher === '*'
+              ? 0
+              : Math.max(0, Math.ceil(18 - bufWinsEff - minAfcLossesEff));
           }
 
           // Dynamically compute Points/Game rank across all 32 NFL teams if pointsFor available
@@ -2698,7 +2940,7 @@ async function fetchNextGameSchedule() {
         const oppDisplay = oppRecord ? `${oppName} (${oppRecord})` : `${oppName} (4-2, L1)`;
 
         const billsCompStatus = comp.status?.type?.state || 'pre';
-        const billsStatusDetail = comp.status?.type?.shortDetail || `${dateStr} • ${timeStr} ET`;
+        const billsStatusDetail = comp.status?.type?.shortDetail || (nextIsTbd ? 'TBD' : `${dateStr} • ${timeStr} ET`);
         const billsBufScore = bufComp?.score !== undefined ? String(bufComp.score) : '';
         const billsOppScore = oppComp?.score !== undefined ? String(oppComp.score) : '';
 
@@ -2718,7 +2960,7 @@ async function fetchNextGameSchedule() {
         billsSchedule.oppShortName = oppName;
         billsSchedule.oppId = oppId;
         billsSchedule.oppCity = oppCity;
-        billsSchedule.gameTime = `${dateStr} • ${timeStr} ET`;
+        billsSchedule.gameTime = nextIsTbd ? `${dateStr} • TBD` : `${dateStr} • ${timeStr} ET`;
         billsSchedule.isoTime = nextGame.date;
         billsSchedule.winChance = winChance;
         billsSchedule.matchupRecords = `${bufDisplay} vs. ${oppDisplay}`;
@@ -2734,8 +2976,8 @@ async function fetchNextGameSchedule() {
           fetchGameInjuries(nextGame.id, oppName, oppId),
           fetchNflTeamEfficiency(oppId, oppName, data.season?.year || 2026)
         ]);
-        const billsBroadcast = resolveNFLBroadcast(tvNetwork, nextGame.date);
-        const billsWindow = getNflWindow(nextGame.date);
+        const billsBroadcast = resolveNFLBroadcast(tvNetwork, nextGame.date, { isTbd: nextIsTbd, statusDetail: billsStatusDetail, timeValid: nextTimeValid });
+        const billsWindow = getNflWindow(nextGame.date, { isTbd: nextIsTbd, statusDetail: billsStatusDetail, timeValid: nextTimeValid });
 
         billsSchedule.broadcast = billsBroadcast;
         billsSchedule.announcers = billsBroadcast.crew;
@@ -2845,13 +3087,22 @@ async function fetchNextGameSchedule() {
         };
       });
       sabresSchedule.seasonSchedule = sabresSeasonSchedule;
+      sabresSchedule._fromApi = true;
 
-      const nextIdx = games.findIndex(g => g.gameState === 'LIVE' || g.gameState === 'CRIT' || (g.gameState !== 'FINAL' && g.gameState !== 'OFF' && (new Date(g.startTimeUTC) > new Date(Date.now() - 4 * 3600 * 1000))));
+      const rawNextIdx = games.findIndex(g => g.gameState === 'LIVE' || g.gameState === 'CRIT' || (g.gameState !== 'FINAL' && g.gameState !== 'OFF' && (new Date(g.startTimeUTC) > new Date(Date.now() - 4 * 3600 * 1000))));
+      const nextIdx = rawNextIdx !== -1 ? rawNextIdx : (games.length > 0 ? games.length - 1 : -1);
       const nextGame = nextIdx !== -1 ? games[nextIdx] : null;
       if (nextGame) {
         const isHome = nextGame.homeTeam.abbrev === 'BUF';
-        const oppAbbrev = isHome ? nextGame.awayTeam.abbrev : nextGame.homeTeam.abbrev;
-        const oppName = isHome ? (nextGame.awayTeam.placeName?.default || oppAbbrev) : (nextGame.homeTeam.placeName?.default || oppAbbrev);
+        const oppObj = isHome ? nextGame.awayTeam : nextGame.homeTeam;
+        const oppAbbrev = oppObj.abbrev;
+        const oppPlace = (oppObj.placeName?.default || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+        const oppCommon = (oppObj.commonName?.default || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+        const oppFullName = (oppPlace && oppCommon)
+          ? `${oppPlace} ${oppCommon}`.replace(/^New York\s+(Rangers|Islanders)$/i, 'NY $1')
+          : (oppCommon || oppPlace || oppAbbrev);
+        const oppShortName = oppCommon || oppFullName;
+        const oppName = oppFullName;
         const d = new Date(nextGame.startTimeUTC);
 
         // Compute dynamic Sabres & Opponent rest days
@@ -2877,12 +3128,12 @@ async function fetchNextGameSchedule() {
         const sRestDelta = sabresSchedule.restSabres - sabresSchedule.restOpp;
         if (sRestDelta > 0) {
           sabresSchedule.restDiff = sabresSchedule.restOpp === 1
-            ? `Sabres +${sRestDelta} (${oppName} on Back-to-Back)`
+            ? `Sabres +${sRestDelta} (${oppShortName} on Back-to-Back)`
             : `Sabres +${sRestDelta} (${sabresSchedule.restSabres}d vs ${sabresSchedule.restOpp}d Rest)`;
         } else if (sRestDelta < 0) {
           sabresSchedule.restDiff = sabresSchedule.restSabres === 1
-            ? `${oppName} +${Math.abs(sRestDelta)} (Sabres on Back-to-Back)`
-            : `${oppName} +${Math.abs(sRestDelta)} (${sabresSchedule.restSabres}d vs ${sabresSchedule.restOpp}d Rest)`;
+            ? `${oppShortName} +${Math.abs(sRestDelta)} (Sabres on Back-to-Back)`
+            : `${oppShortName} +${Math.abs(sRestDelta)} (${sabresSchedule.restSabres}d vs ${sabresSchedule.restOpp}d Rest)`;
         } else {
           sabresSchedule.restDiff = `Even Rest (Both on ${sabresSchedule.restSabres} Days Rest)`;
         }
@@ -2891,9 +3142,15 @@ async function fetchNextGameSchedule() {
         const timeStr = d.toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit', hour12: true });
 
         let tvNetwork = 'MSG-B';
+        let tvMarket = isHome ? 'H' : 'A';
         if (Array.isArray(nextGame.tvBroadcasts) && nextGame.tvBroadcasts.length > 0) {
-          const homeOrNational = nextGame.tvBroadcasts.find(b => b.market === 'H' || b.market === 'N') || nextGame.tvBroadcasts[0];
-          tvNetwork = homeOrNational.network || 'MSG-B';
+          const usNat = nextGame.tvBroadcasts.find(b => b.market === 'N' && b.countryCode === 'US');
+          const sabresMarket = isHome ? 'H' : 'A';
+          const sabresLocal = nextGame.tvBroadcasts.find(b => b.network && /MSG-B|^MSG$/i.test(b.network))
+            || nextGame.tvBroadcasts.find(b => b.market === sabresMarket);
+          const chosenBc = usNat || sabresLocal || nextGame.tvBroadcasts.find(b => b.market === 'N') || nextGame.tvBroadcasts[0];
+          tvNetwork = chosenBc?.network || 'MSG-B';
+          tvMarket = chosenBc?.market || sabresMarket;
         }
 
         let sabresPoints = 10;
@@ -2909,10 +3166,17 @@ async function fetchNextGameSchedule() {
           const standingsData = await standingsRes.json();
           allStandings = standingsData.standings || [];
           allStandings.forEach(t => {
-            const ptPct = t.pointPctg || (t.points && t.gamesPlayed ? t.points / (t.gamesPlayed * 2) : 0.50);
-            if (t.teamName?.default) nhlStandingsProbMap.set(t.teamName.default, ptPct);
-            if (t.teamCommonName?.default) nhlStandingsProbMap.set(t.teamCommonName.default, ptPct);
-            if (t.placeName?.default) nhlStandingsProbMap.set(t.placeName.default, ptPct);
+            const ptPct = t.pointPctg ?? (t.gamesPlayed ? (t.points ?? 0) / (t.gamesPlayed * 2) : 0.50);
+            const normStr = (s) => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+            if (t.teamName?.default) {
+              const tn = normStr(t.teamName.default);
+              nhlStandingsProbMap.set(tn, ptPct);
+              nhlStandingsProbMap.set(tn.replace(/^New York\s+(Rangers|Islanders)$/i, 'NY $1'), ptPct);
+            }
+            if (t.teamCommonName?.default) nhlStandingsProbMap.set(normStr(t.teamCommonName.default), ptPct);
+            if (t.placeName?.default && !/^New York$/i.test(t.placeName.default.trim())) {
+              nhlStandingsProbMap.set(normStr(t.placeName.default), ptPct);
+            }
             if (t.teamAbbrev?.default) nhlStandingsProbMap.set(t.teamAbbrev.default, ptPct);
           });
           const bufStand = allStandings.find(s => s.teamAbbrev?.default === 'BUF');
@@ -2954,12 +3218,15 @@ async function fetchNextGameSchedule() {
             };
           }
 
+          const totalGames = sabresSchedule.seasonSchedule.length || 84;
+          const lateSeasonThreshold = totalGames - 20;
+
           if (bufStand) {
             sabresPoints = bufStand.points;
             sabresRecord = `${bufStand.wins}-${bufStand.losses}-${bufStand.otLosses}`;
             sabresStreak = bufStand.streakCode ? `${bufStand.streakCode}${bufStand.streakCount || ''}` : '';
             if (bufStand.gamesPlayed && bufStand.gamesPlayed > 0) {
-              const projPace = Math.round((sabresPoints / bufStand.gamesPlayed) * 82);
+              const projPace = Math.round((sabresPoints / bufStand.gamesPlayed) * totalGames);
               sabresSchedule.projectedPoints = projPace;
               sabresSchedule.tragicNumber = `${projPace} PTS`;
             }
@@ -2967,28 +3234,28 @@ async function fetchNextGameSchedule() {
             // Compute live Eastern Conference Wild Card 2 cutline pace & late-season Magic / Elimination numbers
             const eastTeams = allStandings.filter(s => s.conferenceAbbrev === 'E' && s.gamesPlayed > 0);
             const wc2Team = eastTeams.find(s => s.wildcardSequence === 2) ||
-              [...eastTeams].sort((a, b) => (b.pointPctg || 0) - (a.pointPctg || 0))[7];
+              [...eastTeams].sort((a, b) => (b.pointPctg ?? 0) - (a.pointPctg ?? 0))[7];
             const wc3Team = eastTeams.find(s => s.wildcardSequence === 3) ||
-              [...eastTeams].sort((a, b) => (b.pointPctg || 0) - (a.pointPctg || 0))[8];
+              [...eastTeams].sort((a, b) => (b.pointPctg ?? 0) - (a.pointPctg ?? 0))[8];
 
             if (wc2Team && wc2Team.gamesPlayed >= 10) {
-              const rawCutline = Math.round((wc2Team.points / wc2Team.gamesPlayed) * 82);
-              sabresSchedule.cutlinePoints = Math.max(88, Math.min(102, rawCutline));
+              const rawCutline = Math.round((wc2Team.points / wc2Team.gamesPlayed) * totalGames);
+              sabresSchedule.cutlinePoints = Math.max(88, Math.min(106, rawCutline));
             } else {
-              sabresSchedule.cutlinePoints = 95;
+              sabresSchedule.cutlinePoints = Math.round((95 / 82) * totalGames);
             }
 
-            if (bufStand.gamesPlayed >= 62 && wc2Team && wc3Team) {
+            if (bufStand.gamesPlayed >= lateSeasonThreshold && wc2Team && wc3Team) {
               const inPlayoffSpot = (bufStand.divisionSequence >= 1 && bufStand.divisionSequence <= 3) ||
                 (bufStand.wildcardSequence === 1 || bufStand.wildcardSequence === 2);
               if (inPlayoffSpot) {
-                const chaserMaxPts = wc3Team.points + 2 * (82 - wc3Team.gamesPlayed);
+                const chaserMaxPts = wc3Team.points + 2 * Math.max(0, totalGames - wc3Team.gamesPlayed);
                 const ptsNeeded = Math.max(0, chaserMaxPts + 1 - sabresPoints);
                 if (ptsNeeded > 0 && ptsNeeded <= 24) {
                   sabresSchedule.magicNumber = String(ptsNeeded);
                 }
               } else {
-                const bufMaxPts = sabresPoints + 2 * (82 - bufStand.gamesPlayed);
+                const bufMaxPts = sabresPoints + 2 * Math.max(0, totalGames - bufStand.gamesPlayed);
                 const elimMargin = bufMaxPts - wc2Team.points;
                 if (elimMargin <= 0) {
                   sabresSchedule.eliminated = true;
@@ -3020,7 +3287,7 @@ async function fetchNextGameSchedule() {
         const oppInfo = oppStreak ? `${oppName} (${oppRecord}, ${oppPoints} pts, ${oppStreak})` : `${oppName} (${oppRecord}, ${oppPoints} pts)`;
 
         const sArena = getNhlArena(isHome ? 'Buffalo Sabres' : (oppName || oppAbbrev));
-        const sBroadcast = getNhlBroadcast(tvNetwork, isHome ? 'Buffalo Sabres' : oppName, isHome ? oppName : 'Buffalo Sabres', true);
+        const sBroadcast = getNhlBroadcast(tvNetwork, isHome ? 'Buffalo Sabres' : oppName, isHome ? oppName : 'Buffalo Sabres', true, tvMarket);
         const sWindow = getNhlWindow(nextGame.startTimeUTC);
 
         const isLive = nextGame.gameState === 'LIVE' || nextGame.gameState === 'CRIT';
@@ -3030,7 +3297,9 @@ async function fetchNextGameSchedule() {
         const statusState = isLive ? 'in' : (isPost ? 'post' : 'pre');
         const periodNum = nextGame.periodDescriptor?.number || 1;
         const periodType = nextGame.periodDescriptor?.periodType || 'REG';
-        const statusDetail = isLive ? (periodType === 'OT' ? 'Overtime' : `Period ${periodNum}`) : (isPost ? (periodType === 'OT' ? 'Final/OT' : 'Final') : `${dateStr} • ${timeStr} ET`);
+        const statusDetail = isLive
+          ? (periodType === 'SO' ? 'Shootout' : (periodType === 'OT' ? 'Overtime' : `Period ${periodNum}`))
+          : (isPost ? (periodType === 'SO' ? 'Final/SO' : (periodType === 'OT' ? 'Final/OT' : 'Final')) : `${dateStr} • ${timeStr} ET`);
 
         const preGameOdds = calculateNhlOddsProb(
           isHome ? 'Buffalo Sabres' : oppName,
@@ -3058,7 +3327,8 @@ async function fetchNextGameSchedule() {
         sabresSchedule = {
           ...sabresSchedule,
           opponent: `${isHome ? 'vs.' : '@'} ${oppName}`,
-          oppShortName: oppName,
+          oppShortName,
+          oppAbbrev,
           gameTime: `${dateStr} • ${timeStr} ET`,
           isoTime: nextGame.startTimeUTC,
           winChance: sabresWinProb,
@@ -3365,8 +3635,8 @@ async function fetchBanditsData() {
     });
 
     standings.sort((a, b) => {
-      if (b.wins !== a.wins) return b.wins - a.wins;
       if (b.winPctVal !== a.winPctVal) return b.winPctVal - a.winPctVal;
+      if (b.wins !== a.wins) return b.wins - a.wins;
       if (b.diff !== a.diff) return b.diff - a.diff;
       return b.gf - a.gf;
     });
@@ -3668,18 +3938,26 @@ async function fetchBanditsData() {
     };
     if (gamesPlayed > 0 && ninthTeam && eighthTeam) {
       const ninthMaxWins = ninthTeam.wins + Math.max(0, totalGames - ninthTeam.gp);
+      const eighthMaxWins = eighthTeam.wins + Math.max(0, totalGames - eighthTeam.gp);
       const bufMaxWins = banditsStanding.wins + gamesRemaining;
-      if (banditsStanding.wins > ninthMaxWins) {
+      if (banditsStanding.inPlayoffs && banditsStanding.wins > ninthMaxWins) {
         magicNumber = '0';
         clinchAlert = { active: true, scenario: 'Buffalo Bandits have clinched a Top-8 NLL Playoff berth.' };
-      } else if (bufMaxWins < eighthTeam.wins) {
+      } else if (!banditsStanding.inPlayoffs && bufMaxWins < eighthTeam.wins) {
         clinchAlert = { active: true, scenario: 'Buffalo Bandits are mathematically eliminated from NLL playoff contention.' };
-      } else {
+      } else if (banditsStanding.inPlayoffs) {
         const needed = Math.max(1, ninthMaxWins + 1 - banditsStanding.wins);
         magicNumber = String(needed);
         clinchAlert = {
           active: false,
-          scenario: `${banditsStanding.inPlayoffs ? 'Currently in Top-8 playoff position' : 'Chasing Top-8 playoff cutline'} • Magic # to clinch: ${needed}`
+          scenario: `Currently in Top-8 playoff position • Magic # to clinch: ${needed}`
+        };
+      } else {
+        const needed = Math.max(1, eighthMaxWins + 1 - banditsStanding.wins);
+        magicNumber = String(needed);
+        clinchAlert = {
+          active: false,
+          scenario: `Chasing Top-8 playoff cutline • Magic # vs #8: ${needed}`
         };
       }
     }
@@ -3797,7 +4075,7 @@ async function fetchBanditsData() {
 
     leagueScoreboard.sort((a, b) => new Date(a.isoTime).getTime() - new Date(b.isoTime).getTime());
 
-    return {
+    const result = {
       team: 'Buffalo Bandits',
       record: `${banditsStanding.wins}-${banditsStanding.losses}`,
       wins: banditsStanding.wins,
@@ -3824,8 +4102,11 @@ async function fetchBanditsData() {
       leagueScoreboard,
       teamStats: efficiency
     };
+    Object.defineProperty(result, '_fromApi', { value: true, enumerable: false });
+    return result;
   } catch (err) {
     console.warn('Bandits data fetch fallback used:', err.message);
+    Object.defineProperty(fallback, '_fromApi', { value: false, enumerable: false });
     return fallback;
   }
 }
@@ -3833,12 +4114,33 @@ async function fetchBanditsData() {
 async function scrapePlayoffStatus() {
   console.log('Initiating matrix scrape from PlayoffStatus.com and ESPN NFL API...');
 
-  const [{ billsSchedule, sabresSchedule }, outOfTownGames, nhlOutOfTownGames, banditsData] = await Promise.all([
+  const rootDir = path.resolve(__dirname, '..');
+  const dataJsonPath = path.join(rootDir, 'data.json');
+  let existingData = null;
+  if (fs.existsSync(dataJsonPath)) {
+    try {
+      existingData = JSON.parse(fs.readFileSync(dataJsonPath, 'utf8'));
+    } catch (e) {
+      console.warn('Failed to parse existing data.json:', e.message);
+    }
+  }
+
+  const [{ billsSchedule, sabresSchedule }, outOfTownGames, nhlOutOfTownGames, fetchedBanditsData] = await Promise.all([
     fetchNextGameSchedule(),
     fetchNflScoreboard(),
     fetchNhlScoreboard(),
     fetchBanditsData()
   ]);
+
+  const banditsData = (!fetchedBanditsData._fromApi && existingData?.bandits?.standings?.length > 0)
+    ? existingData.bandits
+    : fetchedBanditsData;
+  const resolvedNflOutOfTown = (!outOfTownGames._fromApi && Array.isArray(existingData?.bills?.outOfTownGames) && existingData.bills.outOfTownGames.length > 0)
+    ? existingData.bills.outOfTownGames
+    : outOfTownGames;
+  const resolvedNhlOutOfTown = (!nhlOutOfTownGames._fromApi && Array.isArray(existingData?.sabres?.outOfTownGames) && existingData.sabres.outOfTownGames.length > 0)
+    ? existingData.sabres.outOfTownGames
+    : nhlOutOfTownGames;
 
   const billsUrl = 'http://www.playoffstatus.com/nfl/billsstandings.html';
   const sabresUrl = 'http://www.playoffstatus.com/nhl/sabresstandings.html';
@@ -3908,9 +4210,22 @@ async function scrapePlayoffStatus() {
       { team: 'Denver Broncos', pct: 7 },
       { team: 'Cleveland Browns', pct: 7 }
     ],
-    seasonSchedule: billsSchedule.seasonSchedule || [],
-    outOfTownGames: outOfTownGames
+    seasonSchedule: billsSchedule._fromApi
+      ? (billsSchedule.seasonSchedule || [])
+      : (existingData?.bills?.seasonSchedule || billsSchedule.seasonSchedule || []),
+    outOfTownGames: resolvedNflOutOfTown
   };
+  if (!billsSchedule._fromApi && existingData?.bills?.nextGame) {
+    billsData.nextGame = existingData.bills.nextGame;
+  }
+  if (existingData?.bills) {
+    billsData.makePlayoffs = existingData.bills.makePlayoffs ?? billsData.makePlayoffs;
+    billsData.winDivision = existingData.bills.winDivision ?? billsData.winDivision;
+    billsData.seed1 = existingData.bills.seed1 ?? billsData.seed1;
+    if (Array.isArray(existingData.bills.divisionRadar) && existingData.bills.divisionRadar.length > 0) billsData.divisionRadar = existingData.bills.divisionRadar;
+    if (Array.isArray(existingData.bills.seedDistribution) && existingData.bills.seedDistribution.length > 0) billsData.seedDistribution = existingData.bills.seedDistribution;
+    if (Array.isArray(existingData.bills.opponents) && existingData.bills.opponents.length > 0) billsData.opponents = existingData.bills.opponents;
+  }
 
     let sabresData = {
     team: 'Buffalo Sabres',
@@ -3962,7 +4277,7 @@ async function scrapePlayoffStatus() {
         ? sabresSchedule.injuries
         : [
             { player: 'Ukko-Pekka Luukkonen', pos: 'G', status: 'Probable', injury: 'Expected Starter (2.78 GAA, .912 SV%)', team: 'Sabres' },
-            { player: (NHL_STARTING_GOALIES[sabresSchedule.oppShortName]?.name || `${sabresSchedule.oppShortName || 'Opponent'} Starter`), pos: 'G', status: 'Probable', injury: 'Expected Starter', team: sabresSchedule.oppShortName || 'Opponent' },
+            { player: (NHL_STARTING_GOALIES[sabresSchedule.oppShortName]?.name || NHL_STARTING_GOALIES[sabresSchedule.oppAbbrev]?.name || `${sabresSchedule.oppShortName || 'Opponent'} Starter`), pos: 'G', status: 'Probable', injury: 'Expected Starter', team: sabresSchedule.oppShortName || 'Opponent' },
             { player: 'Zach Benson', pos: 'LW', status: 'Questionable', injury: 'Lower Body', team: 'Sabres' },
             { player: 'Mattias Samuelsson', pos: 'D', status: 'Injured Reserve', injury: 'Lower Body', team: 'Sabres' }
           ]
@@ -3985,9 +4300,26 @@ async function scrapePlayoffStatus() {
       { team: 'Tampa Bay Lightning', pct: 18 },
       { team: 'Toronto Maple Leafs', pct: 14 }
     ],
-    seasonSchedule: sabresSchedule.seasonSchedule || [],
-    outOfTownGames: nhlOutOfTownGames
+    seasonSchedule: sabresSchedule._fromApi
+      ? (sabresSchedule.seasonSchedule || [])
+      : (existingData?.sabres?.seasonSchedule || sabresSchedule.seasonSchedule || []),
+    outOfTownGames: resolvedNhlOutOfTown
   };
+  if (!sabresSchedule._fromApi && existingData?.sabres?.nextGame) {
+    sabresData.nextGame = existingData.sabres.nextGame;
+    sabresData.tragicNumber = existingData.sabres.tragicNumber ?? sabresData.tragicNumber;
+    sabresData.projectedPoints = existingData.sabres.projectedPoints ?? sabresData.projectedPoints;
+    sabresData.cutlinePoints = existingData.sabres.cutlinePoints ?? sabresData.cutlinePoints;
+    sabresData.magicNumber = existingData.sabres.magicNumber ?? sabresData.magicNumber;
+  }
+  if (existingData?.sabres) {
+    sabresData.makePlayoffs = existingData.sabres.makePlayoffs ?? sabresData.makePlayoffs;
+    sabresData.winDivision = existingData.sabres.winDivision ?? sabresData.winDivision;
+    sabresData.wildcard = existingData.sabres.wildcard ?? sabresData.wildcard;
+    if (Array.isArray(existingData.sabres.divisionRadar) && existingData.sabres.divisionRadar.length > 0) sabresData.divisionRadar = existingData.sabres.divisionRadar;
+    if (Array.isArray(existingData.sabres.seedDistribution) && existingData.sabres.seedDistribution.length > 0) sabresData.seedDistribution = existingData.sabres.seedDistribution;
+    if (Array.isArray(existingData.sabres.opponents) && existingData.sabres.opponents.length > 0) sabresData.opponents = existingData.sabres.opponents;
+  }
 
   // 1. Scrape AFC Standings & AFC East Radar
   try {
@@ -3995,16 +4327,17 @@ async function scrapePlayoffStatus() {
     const $ = cheerio.load(html);
     const afcEastTeams = ['Bills', 'Patriots', 'Dolphins', 'Jets'];
     const radarResults = [];
+    let billsMatched = false;
 
     $('tr').each((_, el) => {
       const firstCell = $(el).find('td').first().text().trim();
       const foundTeam = afcEastTeams.find(t => firstCell === t || firstCell.startsWith(t));
 
       if (foundTeam) {
-        const cells = $(el).find('td').map((_, td) =>$(td).text().trim()).get();
+        const cells = $(el).find('td').map((_, td) => $(td).text().trim()).get();
         const pcts = cells.map(parseCellPct).filter(n => n >= 0 && n <= 100);
 
-        if (pcts.length >= 7) {
+        if (pcts.length >= 8) {
           const seeds = pcts.slice(-8, -1);
           const winDiv = Math.min(100, Math.round(seeds.slice(0, 4).reduce((a, b) => a + b, 0)));
 
@@ -4012,7 +4345,8 @@ async function scrapePlayoffStatus() {
             radarResults.push({ team: foundTeam, pct: winDiv });
           }
 
-          if (foundTeam === 'Bills') {
+          if (foundTeam === 'Bills' && !billsMatched) {
+            billsMatched = true;
             billsData.seed1 = seeds[0];
             billsData.winDivision = winDiv;
             billsData.makePlayoffs = Math.min(100, Math.round(seeds.reduce((a, b) => a + b, 0)));
@@ -4093,8 +4427,34 @@ async function scrapePlayoffStatus() {
 
   const clincher = (billsSchedule.clincher || '').toLowerCase();
   const isByeClinched = billsData.seed1 === 100 || byeMagic === 0 || clincher === '*';
-  const isDivClinched = isByeClinched || billsData.winDivision === 100 || afcEastMagic === 0 || clincher === 'z';
+  const isDivClinched = isByeClinched || billsData.winDivision === 100 || afcEastMagic === 0 || clincher === 'y' || clincher === 'z';
   const isPoClinched = isDivClinched || billsData.makePlayoffs === 100 || ['x', 'y', 'z', '*'].includes(clincher);
+
+  // If Buffalo has already clinched the AFC East (e.g. winDivision === 100), re-tag out-of-town rooting for #1 seed priority
+  if (isDivClinched && Array.isArray(billsData.outOfTownGames) && billsData.outOfTownGames.length > 0) {
+    const parseRecMetric = (recStr) => {
+      const m = String(recStr || '').match(/(\d+)-(\d+)(?:-(\d+))?/);
+      if (!m) return { wins: 0, losses: 0, pct: 0.5 };
+      const w = parseInt(m[1], 10);
+      const l = parseInt(m[2], 10);
+      const t = m[3] ? parseInt(m[3], 10) : 0;
+      const tot = w + l + t;
+      return { wins: w, losses: l, pct: tot > 0 ? (w + 0.5 * t) / tot : 0.5 };
+    };
+    billsData.outOfTownGames = billsData.outOfTownGames.map(g => {
+      const updated = evaluateNflRooting({
+        awayName: g.awayName,
+        homeName: g.homeName,
+        awayScore: g.awayScore,
+        homeScore: g.homeScore,
+        awayMetric: parseRecMetric(g.awayRecord),
+        homeMetric: parseRecMetric(g.homeRecord),
+        statusState: g.statusState,
+        billsDivClinched: true
+      });
+      return { ...g, ...updated };
+    });
+  }
 
   if (isByeClinched) {
     billsData.magicNumber = '✓';
@@ -4191,6 +4551,7 @@ async function scrapePlayoffStatus() {
     const $ = cheerio.load(html);
     const atlanticTeams = ['Panthers', 'Lightning', 'Bruins', 'Sabres', 'Maple Leafs', 'Senators', 'Canadiens', 'Red Wings'];
     const sabresRadar = [];
+    let sabresMatched = false;
 
     $('tr').each((_, el) => {
       const firstCell = $(el).find('td').first().text().trim();
@@ -4208,11 +4569,13 @@ async function scrapePlayoffStatus() {
           const isValidProbRow = (totalPlayoffs + noPo >= 85 && totalPlayoffs + noPo <= 115) || totalPlayoffs >= 10;
 
           if (isValidProbRow) {
-            if (sabresRadar.length < 4 && !sabresRadar.some(r => r.team === foundTeam)) {
-              sabresRadar.push({ team: foundTeam.replace('Maple Leafs', 'Leafs'), pct: totalPlayoffs });
+            const displayTeam = foundTeam.replace('Maple Leafs', 'Leafs');
+            if (sabresRadar.length < 4 && !sabresRadar.some(r => r.team === displayTeam)) {
+              sabresRadar.push({ team: displayTeam, pct: totalPlayoffs });
             }
 
-            if (foundTeam === 'Sabres') {
+            if (foundTeam === 'Sabres' && !sabresMatched) {
+              sabresMatched = true;
               sabresData.winDivision = Math.min(100, Math.round((seeds[0] || 0) + (seeds[1] || 0) + (seeds[2] || 0)));
               sabresData.wildcard = Math.min(100, Math.round((seeds[3] || 0) + (seeds[4] || 0)));
               sabresData.makePlayoffs = totalPlayoffs;
@@ -4279,35 +4642,26 @@ async function scrapePlayoffStatus() {
   sabresData.nextGame.ifLoss = sabresMig.ifLoss;
   sabresData.nextGame.leverage = sabresMig.leverage;
 
-  const rootDir = path.resolve(__dirname, '..');
-  const dataJsonPath = path.join(rootDir, 'data.json');
   let currentTheme = 'regular';
   let currentBillsTheme = null;
   let currentSabresTheme = null;
   let currentBanditsTheme = null;
   let currentThemeUntil = null;
-  if (fs.existsSync(dataJsonPath)) {
-    try {
-      const existingData = JSON.parse(fs.readFileSync(dataJsonPath, 'utf8'));
-      if (existingData.theme) {
-        currentTheme = existingData.theme;
-        currentBillsTheme = existingData.billsTheme || null;
-        currentSabresTheme = existingData.sabresTheme || null;
-        currentBanditsTheme = existingData.banditsTheme || null;
-        currentThemeUntil = existingData.themeUntil || null;
-        if (currentThemeUntil && !isNaN(Date.parse(currentThemeUntil))) {
-          if (Date.now() > Date.parse(currentThemeUntil)) {
-            console.log(`Theme "${currentTheme}" expired at ${currentThemeUntil}. Reverting to "regular".`);
-            currentTheme = 'regular';
-            currentBillsTheme = null;
-            currentSabresTheme = null;
-            currentBanditsTheme = null;
-            currentThemeUntil = null;
-          }
-        }
+  if (existingData && existingData.theme) {
+    currentTheme = existingData.theme;
+    currentBillsTheme = existingData.billsTheme || null;
+    currentSabresTheme = existingData.sabresTheme || null;
+    currentBanditsTheme = existingData.banditsTheme || null;
+    currentThemeUntil = existingData.themeUntil || null;
+    if (currentThemeUntil && !isNaN(Date.parse(currentThemeUntil))) {
+      if (Date.now() > Date.parse(currentThemeUntil)) {
+        console.log(`Theme "${currentTheme}" expired at ${currentThemeUntil}. Reverting to "regular".`);
+        currentTheme = 'regular';
+        currentBillsTheme = null;
+        currentSabresTheme = null;
+        currentBanditsTheme = null;
+        currentThemeUntil = null;
       }
-    } catch (e) {
-      console.warn('Failed to parse existing data.json for theme state:', e.message);
     }
   }
 
@@ -4493,6 +4847,15 @@ if (require.main === module) {
 
 module.exports = {
   resolveNFLBroadcast,
+  getNflBroadcast,
+  getNflWindow,
+  getEtHour,
+  isNflTimeTbd,
+  getNhlBroadcast,
+  getNhlArena,
+  calculateLiveNhlWinChance,
+  calculateLiveNflWinChance,
+  evaluateNflRooting,
   scrapePlayoffStatus,
   syncHtmlFallbacks,
   buildTrimmedFallbackForFile

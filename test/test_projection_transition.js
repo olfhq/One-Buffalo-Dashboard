@@ -9,14 +9,14 @@ const $ = cheerio.load(indexHtml);
 const projCard = $('#sabres-projection-card');
 assert(projCard.length > 0, '#sabres-projection-card exists in index.html');
 assert.strictEqual($('#sabres-pace-label').text().trim(), 'Proj. Finish');
-assert.strictEqual($('#sabres-pace-sublabel').text().trim(), 'Cut: ~95');
+assert.match($('#sabres-pace-sublabel').text().trim(), /^Cut:\s*~9\d$/);
 
 const sabresHtml = fs.readFileSync('sabres.html', 'utf8');
 const $s = cheerio.load(sabresHtml);
 const sProjCard = $s('#sabres-projection-card');
 assert(sProjCard.length > 0, '#sabres-projection-card exists in sabres.html');
 assert.strictEqual($s('#sabres-pace-label').text().trim(), 'Proj. Finish');
-assert.strictEqual($s('#sabres-pace-sublabel').text().trim(), 'Cut: ~95');
+assert.match($s('#sabres-pace-sublabel').text().trim(), /^Cut:\s*~9\d$/);
 
 // Mock logic testing
 function simulateTile(s) {
@@ -54,22 +54,30 @@ function simulateTile(s) {
   } else {
     const paceMatch = rawTragic.match(/\d+/);
     const pacePts = paceMatch ? parseInt(paceMatch[0], 10) : 91;
+    const cutline = s.cutlinePoints || 97; // 84-game NHL season cutline default
     val = `${pacePts} PTS`;
     label = 'Proj. Finish';
-    const diff = pacePts - 95;
-    sublabel = diff >= 0 ? `Cut: ~95 (+${diff})` : `Cut: ~95 (${diff})`;
-    color = pacePts >= 95 ? '#34d399' : (pacePts >= 91 ? '#FCB514' : '#f87171');
+    const diff = pacePts - cutline;
+    sublabel = diff >= 0 ? `Cut: ~${cutline} (+${diff})` : `Cut: ~${cutline} (${diff})`;
+    color = pacePts >= cutline ? '#34d399' : (pacePts >= cutline - 4 ? '#FCB514' : '#f87171');
   }
 
   return { val, label, sublabel, color };
 }
 
-// Test Case 1: Early-Mid Season Pace
-const t1 = simulateTile({ tragicNumber: '91 PTS' });
+// Test Case 1: Early-Mid Season Pace (82-game cutline override)
+const t1 = simulateTile({ tragicNumber: '91 PTS', cutlinePoints: 95 });
 assert.strictEqual(t1.val, '91 PTS');
 assert.strictEqual(t1.label, 'Proj. Finish');
 assert.strictEqual(t1.sublabel, 'Cut: ~95 (-4)');
 assert.strictEqual(t1.color, '#FCB514');
+
+// Test Case 1b: 84-Game NHL Season Dynamic Cutline
+const t1b = simulateTile({ tragicNumber: '99 PTS', cutlinePoints: 97 });
+assert.strictEqual(t1b.val, '99 PTS');
+assert.strictEqual(t1b.label, 'Proj. Finish');
+assert.strictEqual(t1b.sublabel, 'Cut: ~97 (+2)');
+assert.strictEqual(t1b.color, '#34d399');
 
 // Test Case 2: Late-Season Magic Number
 const t2 = simulateTile({ magicNumber: '6' });

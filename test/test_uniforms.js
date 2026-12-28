@@ -29,21 +29,22 @@ for (const g of uniforms.games) {
 }
 console.log(`[PASS] bills-uniforms.json schema & uniqueness (${uniforms.games.length} games, 1960–2026)`);
 
-// 3. Cross-check 2026 games against data.json
+// 3. Cross-check current season games against data.json
 const data = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
-const sched2026 = (data.bills?.seasonSchedule || []).filter(g => !g.isBye);
-const uni2026 = uniforms.games.filter(g => g.s === 2026 && !g.po);
-assert.strictEqual(uni2026.length, sched2026.length, `2026 game count mismatch: uniforms=${uni2026.length}, schedule=${sched2026.length}`);
+const schedCurrent = (data.bills?.seasonSchedule || []).filter(g => !g.isBye);
+const currentSeason = uniforms.games.reduce((maxS, g) => (!g.po && g.s > maxS ? g.s : maxS), 0);
+const uniCurrent = uniforms.games.filter(g => g.s === currentSeason && !g.po);
+assert.strictEqual(uniCurrent.length, schedCurrent.length, `${currentSeason} game count mismatch: uniforms=${uniCurrent.length}, schedule=${schedCurrent.length}`);
 
-for (const sg of sched2026) {
-  const ug = uni2026.find(x => x.w === sg.week);
-  assert.ok(ug, `Missing 2026 Week ${sg.week} in bills-uniforms.json`);
+for (const sg of schedCurrent) {
+  const ug = uniCurrent.find(x => x.w === sg.week);
+  assert.ok(ug, `Missing ${currentSeason} Week ${sg.week} in bills-uniforms.json`);
   if (sg.statusState === 'post' && sg.result) {
-    assert.strictEqual(ug.res, sg.result, `Result mismatch for 2026 Week ${sg.week}: ${ug.res} vs ${sg.result}`);
+    assert.strictEqual(ug.res, sg.result, `Result mismatch for ${currentSeason} Week ${sg.week}: ${ug.res} vs ${sg.result}`);
   }
   assert.ok(sg.uniforms && ['confirmed', 'expected', 'tbd'].includes(sg.uniforms.status), `Schedule Week ${sg.week} missing uniforms status`);
 }
-console.log(`[PASS] 2026 season alignment (${sched2026.length} games synced with data.json)`);
+console.log(`[PASS] ${currentSeason} season alignment (${schedCurrent.length} games synced with data.json)`);
 
 // 4. Verify nextGame.uniforms
 const nextUni = data.bills?.nextGame?.uniforms;
