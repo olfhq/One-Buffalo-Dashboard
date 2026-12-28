@@ -71,6 +71,7 @@ One-Buffalo-Dashboard/
 │   ├── bills-uniforms-updater.js        # Modular 2026 Bills & opponent uniform scraper/merger
 │   └── build-bills-uniform-history.js   # One-time historical GUD uniform archive builder
 ├── test/
+│   ├── test_scrape_logic.js             # Unit tests for broadcast, tie/TBD, 84-game NHL & uniform parsing
 │   ├── audit_deep.js                    # Efficiency, injury, and matchup data assertions
 │   ├── test_out_of_town_cards.js        # NFL & NHL rooting card rendering suite
 │   ├── audit_stats.js                   # Monte Carlo probability & inlined fallback validator
@@ -93,7 +94,7 @@ The data pipeline runs via `scripts/scrape.js`:
 3. **Bills Uniform Tracker**: Runs `scripts/bills-uniforms-updater.js` to refresh `bills-uniforms.json` and enrich Bills schedule/matchup uniform data.
 4. **Automated Fallback Synchronization**: Whenever `data.json` is updated, `scripts/scrape.js` syncs the embedded `FALLBACK_DATA` blocks across the HTML hubs.
 5. **Triggering & Themes**: Automated via GitHub Actions scheduled cron (every 6 hours) plus `workflow_dispatch` (which also supports central global/per-team theme selection while preserving the active theme by default).
-6. **Quality Gate**: Every pipeline execution runs `npm test` across all 7 test and audit suites before committing changes.
+6. **Quality Gate**: Every pipeline execution runs `npm test` across all 8 test and audit suites before committing changes.
 
 ---
 
