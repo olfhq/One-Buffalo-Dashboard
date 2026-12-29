@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T11:01:01.338Z",
+  "updatedAt": "2026-12-29T14:43:16.711Z",
   "source": "http://www.playoffstatus.com and ESPN API",
   "theme": "regular",
   "billsTheme": "regular",
@@ -35,7 +35,7 @@
       "venue": "Hard Rock Stadium, Miami Gardens, FL",
       "roof": "Open-Air Stadium",
       "surface": "Natural Bermuda Grass",
-      "weather": "74°F, 12mph Wind, 3% PoP",
+      "weather": "75°F, 11mph Wind, 3% PoP",
       "window": "EARLY",
       "windowLabel": "NFL on CBS",
       "windowBadge": "NFL on CBS",
@@ -91,6 +91,34 @@
       },
       "injuries": [
         {
+          "player": "Jalen Reagor",
+          "pos": "WR",
+          "status": "Questionable",
+          "injury": "Groin",
+          "team": "Dolphins"
+        },
+        {
+          "player": "Jonah Savaiinaea",
+          "pos": "G",
+          "status": "Questionable",
+          "injury": "Ankle",
+          "team": "Dolphins"
+        },
+        {
+          "player": "JuJu Brents",
+          "pos": "CB",
+          "status": "Questionable",
+          "injury": "Knee",
+          "team": "Dolphins"
+        },
+        {
+          "player": "Zayne Anderson",
+          "pos": "S",
+          "status": "Questionable",
+          "injury": "Neck",
+          "team": "Dolphins"
+        },
+        {
           "player": "Malik Willis",
           "pos": "QB",
           "status": "Out",
@@ -98,32 +126,18 @@
           "team": "Dolphins"
         },
         {
-          "player": "Jonah Savaiinaea",
-          "pos": "G",
-          "status": "Out",
-          "injury": "Ankle",
-          "team": "Dolphins"
+          "player": "Keleki Latu",
+          "pos": "TE",
+          "status": "Questionable",
+          "injury": "Thumb",
+          "team": "Bills"
         },
         {
-          "player": "Jalen Reagor",
-          "pos": "WR",
-          "status": "Out",
-          "injury": "Groin",
-          "team": "Dolphins"
-        },
-        {
-          "player": "Zayne Anderson",
-          "pos": "S",
-          "status": "Out",
-          "injury": "Neck",
-          "team": "Dolphins"
-        },
-        {
-          "player": "JuJu Brents",
-          "pos": "CB",
-          "status": "Out",
-          "injury": "Knee",
-          "team": "Dolphins"
+          "player": "Landon Jackson",
+          "pos": "DE",
+          "status": "Questionable",
+          "injury": "Concussion",
+          "team": "Bills"
         },
         {
           "player": "Dalton Kincaid",
@@ -137,20 +151,6 @@
           "pos": "WR",
           "status": "Questionable",
           "injury": "Knee",
-          "team": "Bills"
-        },
-        {
-          "player": "Keleki Latu",
-          "pos": "TE",
-          "status": "Out",
-          "injury": "Thumb",
-          "team": "Bills"
-        },
-        {
-          "player": "Landon Jackson",
-          "pos": "DE",
-          "status": "Out",
-          "injury": "Concussion",
           "team": "Bills"
         },
         {
@@ -1297,7 +1297,7 @@
         "venue": "EverBank Stadium, Jacksonville, FL",
         "roof": "Open-Air Stadium",
         "surface": "Natural Bermuda Grass",
-        "weather": "67°F, 5mph Wind, 4% PoP",
+        "weather": "67°F, 4mph Wind, 4% PoP",
         "window": "SPECIAL",
         "windowLabel": "Sat Football Window",
         "windowBadge": "Marquee Broadcast",
@@ -1378,7 +1378,7 @@
         "venue": "Huntington Bank Field, Cleveland, OH",
         "roof": "Open-Air Stadium",
         "surface": "Natural Kentucky Bluegrass",
-        "weather": "40°F, 5mph Wind, 0% PoP",
+        "weather": "40°F, 6mph Wind, 0% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -1432,7 +1432,7 @@
         "venue": "Nissan Stadium, Nashville, TN",
         "roof": "Open-Air Stadium",
         "surface": "Matrix Helix Turf",
-        "weather": "62°F, 7mph Wind, 5% PoP",
+        "weather": "59°F, 3mph Wind, 5% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -1444,8 +1444,8 @@
         "homeName": "Tennessee Titans",
         "homeRecord": "3-12, L1",
         "homeScore": "0",
-        "homeWinChance": 47,
-        "awayWinChance": 53,
+        "homeWinChance": 46,
+        "awayWinChance": 54,
         "verdict": "#1 SEED WATCH",
         "impactClass": "good",
         "target": "Root for Tennessee Titans",
@@ -1459,7 +1459,7 @@
         "venue": "MetLife Stadium, East Rutherford, NJ",
         "roof": "Open-Air Stadium",
         "surface": "FieldTurf CORE",
-        "weather": "41°F, 5mph Wind, 9% PoP",
+        "weather": "42°F, 9mph Wind, 9% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -1486,7 +1486,7 @@
         "venue": "Raymond James Stadium, Tampa, FL",
         "roof": "Open-Air Stadium",
         "surface": "Natural Bermuda Grass",
-        "weather": "70°F, 7mph Wind, 0% PoP",
+        "weather": "70°F, 4mph Wind, 0% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -1513,7 +1513,7 @@
         "venue": "Bank of America Stadium, Charlotte, NC",
         "roof": "Open-Air Stadium",
         "surface": "FieldTurf",
-        "weather": "52°F, 4mph Wind, 0% PoP",
+        "weather": "58°F, 4mph Wind, 0% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -1567,7 +1567,7 @@
         "venue": "Soldier Field, Chicago, IL",
         "roof": "Open-Air Stadium",
         "surface": "Natural Bermuda Grass",
-        "weather": "42°F, 12mph Wind, 6% PoP",
+        "weather": "41°F, 11mph Wind, 6% PoP",
         "window": "LATE",
         "windowLabel": "Sunday 4:25 PM ET National Window",
         "windowBadge": "America's Game of the Week",
@@ -1579,8 +1579,8 @@
         "homeName": "Chicago Bears",
         "homeRecord": "12-3, W1",
         "homeScore": "0",
-        "homeWinChance": 66,
-        "awayWinChance": 34,
+        "homeWinChance": 63,
+        "awayWinChance": 37,
         "verdict": "NFC MATCHUP",
         "impactClass": "neutral",
         "target": "Neutral Matchup",
@@ -1594,7 +1594,7 @@
         "venue": "Levi's Stadium, Santa Clara, CA",
         "roof": "Open-Air Stadium",
         "surface": "Natural Bermuda Grass",
-        "weather": "49°F, 13mph Wind, 89% PoP",
+        "weather": "51°F, 13mph Wind, 89% PoP",
         "window": "LATE",
         "windowLabel": "Sunday 4:25 PM ET National Window",
         "windowBadge": "America's Game of the Week",
@@ -1621,7 +1621,7 @@
         "venue": "Gillette Stadium, Foxborough, MA",
         "roof": "Open-Air Stadium",
         "surface": "FieldTurf CORE",
-        "weather": "28°F, 6mph Wind, 7% PoP",
+        "weather": "28°F, 7mph Wind, 7% PoP",
         "window": "SNF",
         "windowLabel": "Sunday Night Football",
         "windowBadge": "NBC / Peacock Marquee",
@@ -1648,7 +1648,7 @@
         "venue": "Lambeau Field, Green Bay, WI",
         "roof": "Open-Air Stadium",
         "surface": "Natural Grass (SISGrass)",
-        "weather": "32°F, 18mph Wind, 41% PoP",
+        "weather": "33°F, 16mph Wind, 41% PoP",
         "window": "MNF",
         "windowLabel": "Monday Night Football",
         "windowBadge": "ESPN / ABC Prime Time",
