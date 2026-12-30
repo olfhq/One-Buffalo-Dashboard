@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T05:29:45.632Z",
+  "updatedAt": "2026-12-30T11:00:43.965Z",
   "source": "http://www.playoffstatus.com and ESPN API",
   "theme": "regular",
   "billsTheme": "regular",
@@ -35,7 +35,7 @@
       "venue": "Hard Rock Stadium, Miami Gardens, FL",
       "roof": "Open-Air Stadium",
       "surface": "Natural Bermuda Grass",
-      "weather": "74°F, 9mph Wind, 3% PoP",
+      "weather": "74°F, 9mph Wind, 1% PoP",
       "window": "EARLY",
       "windowLabel": "NFL on CBS",
       "windowBadge": "NFL on CBS",
@@ -1270,7 +1270,7 @@
         "venue": "Paycor Stadium, Cincinnati, OH",
         "roof": "Open-Air Stadium",
         "surface": "FieldTurf CORE",
-        "weather": "36°F, 4mph Wind, 0% PoP",
+        "weather": "34°F, 3mph Wind, 0% PoP",
         "window": "TNF",
         "windowLabel": "Thursday Night Football",
         "windowBadge": "Prime Video Exclusive",
@@ -1378,7 +1378,7 @@
         "venue": "Huntington Bank Field, Cleveland, OH",
         "roof": "Open-Air Stadium",
         "surface": "Natural Kentucky Bluegrass",
-        "weather": "40°F, 5mph Wind, 1% PoP",
+        "weather": "40°F, 5mph Wind, 0% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -1432,7 +1432,7 @@
         "venue": "Nissan Stadium, Nashville, TN",
         "roof": "Open-Air Stadium",
         "surface": "Matrix Helix Turf",
-        "weather": "57°F, 4mph Wind, 7% PoP",
+        "weather": "57°F, 4mph Wind, 5% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -1567,7 +1567,7 @@
         "venue": "Soldier Field, Chicago, IL",
         "roof": "Open-Air Stadium",
         "surface": "Natural Bermuda Grass",
-        "weather": "43°F, 12mph Wind, 12% PoP",
+        "weather": "43°F, 12mph Wind, 8% PoP",
         "window": "LATE",
         "windowLabel": "Sunday 4:25 PM ET National Window",
         "windowBadge": "America's Game of the Week",
@@ -1606,8 +1606,8 @@
         "homeName": "San Francisco 49ers",
         "homeRecord": "13-2, L1",
         "homeScore": "0",
-        "homeWinChance": 91,
-        "awayWinChance": 9,
+        "homeWinChance": 90,
+        "awayWinChance": 10,
         "verdict": "NFC MATCHUP",
         "impactClass": "neutral",
         "target": "Neutral Matchup",
@@ -1621,7 +1621,7 @@
         "venue": "Gillette Stadium, Foxborough, MA",
         "roof": "Open-Air Stadium",
         "surface": "FieldTurf CORE",
-        "weather": "28°F, 8mph Wind, 4% PoP",
+        "weather": "28°F, 8mph Wind, 2% PoP",
         "window": "SNF",
         "windowLabel": "Sunday Night Football",
         "windowBadge": "NBC / Peacock Marquee",
@@ -1648,7 +1648,7 @@
         "venue": "Lambeau Field, Green Bay, WI",
         "roof": "Open-Air Stadium",
         "surface": "Natural Grass (SISGrass)",
-        "weather": "45°F, 18mph Wind, 32% PoP",
+        "weather": "45°F, 18mph Wind, 35% PoP",
         "window": "MNF",
         "windowLabel": "Monday Night Football",
         "windowBadge": "ESPN / ABC Prime Time",
@@ -1671,9 +1671,9 @@
   },
   "sabres": {
     "team": "Buffalo Sabres",
-    "makePlayoffs": 49,
+    "makePlayoffs": 48,
     "winDivision": 30,
-    "wildcard": 19,
+    "wildcard": 18,
     "tragicNumber": "97 PTS",
     "projectedPoints": 97,
     "cutlinePoints": 97,
@@ -1697,9 +1697,9 @@
       "bufScore": "",
       "oppScore": "",
       "liveScore": null,
-      "ifWin": 52,
+      "ifWin": 53,
       "ifLoss": 46,
-      "leverage": 6,
+      "leverage": 7,
       "restAdvantage": {
         "sabresDays": 2,
         "oppDays": 2,
@@ -1784,25 +1784,39 @@
           "status": "Injured Reserve",
           "injury": "Lower Body",
           "team": "Sabres"
+        },
+        {
+          "player": "Matt Grzelcyk",
+          "pos": "D",
+          "status": "Injured Reserve",
+          "injury": "Lower Body",
+          "team": "Sabres"
+        },
+        {
+          "player": "Jonah Gadjovich",
+          "pos": "LW",
+          "status": "Injured Reserve",
+          "injury": "Neck",
+          "team": "Florida Panthers"
         }
       ]
     },
     "divisionRadar": [
       {
         "team": "Senators",
-        "pct": 87
+        "pct": 92
       },
       {
         "team": "Panthers",
-        "pct": 86
+        "pct": 87
       },
       {
         "team": "Canadiens",
-        "pct": 61
+        "pct": 55
       },
       {
         "team": "Sabres",
-        "pct": 49
+        "pct": 48
       }
     ],
     "seedDistribution": [
@@ -1820,7 +1834,7 @@
       },
       {
         "seed": "Wildcard 1",
-        "pct": 9
+        "pct": 8
       },
       {
         "seed": "Wildcard 2",
@@ -1834,7 +1848,7 @@
       },
       {
         "team": "Ottawa Senators",
-        "pct": 10
+        "pct": 11
       },
       {
         "team": "Carolina Hurricanes",
@@ -3941,20 +3955,20 @@
         "window": "TUE",
         "windowLabel": "Tuesday Night NHL Slate",
         "windowBadge": "Frozen Frenzy / Regional Lineups",
-        "statusState": "in",
-        "statusDetail": "3:29 - 3rd",
+        "statusState": "post",
+        "statusDetail": "Final",
         "awayName": "Toronto Maple Leafs",
-        "awayRecord": "12-21-7, OT1",
-        "awayScore": "4",
+        "awayRecord": "13-21-7, W1",
+        "awayScore": "5",
         "homeName": "Anaheim Ducks",
-        "homeRecord": "19-18-3, W2",
+        "homeRecord": "19-19-3, L1",
         "homeScore": "2",
-        "homeWinChance": 66,
-        "awayWinChance": 34,
-        "verdict": "ATLANTIC WATCH",
-        "impactClass": "warning",
+        "homeWinChance": 63,
+        "awayWinChance": 37,
+        "verdict": "BAD FOR BUFFALO",
+        "impactClass": "bad",
         "target": "Root for Anaheim Ducks in Regulation",
-        "why": "A regulation loss leaves Toronto Maple Leafs with 0 standings points in the Atlantic Division."
+        "why": "Toronto Maple Leafs collected 2 standings points in the Atlantic race."
       },
       {
         "isoTime": "2026-12-30T21:00:00Z",
@@ -4016,13 +4030,13 @@
         "statusState": "pre",
         "statusDetail": "Scheduled",
         "awayName": "Toronto Maple Leafs",
-        "awayRecord": "12-21-7, OT1",
+        "awayRecord": "13-21-7, W1",
         "awayScore": "",
         "homeName": "Los Angeles Kings",
         "homeRecord": "17-17-3, W3",
         "homeScore": "",
-        "homeWinChance": 65,
-        "awayWinChance": 35,
+        "homeWinChance": 63,
+        "awayWinChance": 37,
         "verdict": "ATLANTIC WATCH",
         "impactClass": "warning",
         "target": "Root for Los Angeles Kings in Regulation",
@@ -4211,10 +4225,10 @@
         "awayRecord": "27-14-0, L5",
         "awayScore": "",
         "homeName": "Anaheim Ducks",
-        "homeRecord": "19-18-3, W2",
+        "homeRecord": "19-19-3, L1",
         "homeScore": "",
-        "homeWinChance": 39,
-        "awayWinChance": 61,
+        "homeWinChance": 38,
+        "awayWinChance": 62,
         "verdict": "WILD CARD WATCH",
         "impactClass": "neutral",
         "target": "Root for Anaheim Ducks in Regulation",
@@ -4400,13 +4414,13 @@
         "statusState": "pre",
         "statusDetail": "Scheduled",
         "awayName": "Toronto Maple Leafs",
-        "awayRecord": "12-21-7, OT1",
+        "awayRecord": "13-21-7, W1",
         "awayScore": "",
         "homeName": "San Jose Sharks",
         "homeRecord": "21-19-3, L1",
         "homeScore": "",
-        "homeWinChance": 67,
-        "awayWinChance": 33,
+        "homeWinChance": 65,
+        "awayWinChance": 35,
         "verdict": "ATLANTIC WATCH",
         "impactClass": "warning",
         "target": "Root for San Jose Sharks in Regulation",
@@ -4523,10 +4537,10 @@
         "awayRecord": "15-19-7, L2",
         "awayScore": "",
         "homeName": "Anaheim Ducks",
-        "homeRecord": "19-18-3, W2",
+        "homeRecord": "19-19-3, L1",
         "homeScore": "",
-        "homeWinChance": 60,
-        "awayWinChance": 40,
+        "homeWinChance": 58,
+        "awayWinChance": 42,
         "verdict": "WILD CARD WATCH",
         "impactClass": "neutral",
         "target": "Root for Anaheim Ducks in Regulation",
@@ -4568,13 +4582,13 @@
         "statusState": "pre",
         "statusDetail": "Scheduled",
         "awayName": "Toronto Maple Leafs",
-        "awayRecord": "12-21-7, OT1",
+        "awayRecord": "13-21-7, W1",
         "awayScore": "",
         "homeName": "Washington Capitals",
         "homeRecord": "21-15-0, W3",
         "homeScore": "",
-        "homeWinChance": 72,
-        "awayWinChance": 28,
+        "homeWinChance": 71,
+        "awayWinChance": 29,
         "verdict": "ATLANTIC WATCH",
         "impactClass": "warning",
         "target": "Root for Washington Capitals in Regulation",
