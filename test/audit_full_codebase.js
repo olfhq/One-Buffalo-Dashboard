@@ -440,6 +440,9 @@ try {
   if (!updateYml.includes('inputTheme !== "keep-current"')) {
     issues.push('.github/workflows/update.yml Apply Theme Selection step must check for "keep-current"');
   }
+  if (!/if\s*\(\s*!teamOverrideChanged\s*\)\s*\{\s*data\.billsTheme\s*=\s*null;\s*data\.sabresTheme\s*=\s*null;\s*data\.banditsTheme\s*=\s*null;\s*\}/.test(updateYml)) {
+    issues.push('.github/workflows/update.yml must reset data.billsTheme, data.sabresTheme, and data.banditsTheme to null when changing global theme without explicit team overrides');
+  }
 } catch (err) {
   issues.push(`Theme architecture test failed: ${err.message}`);
 }

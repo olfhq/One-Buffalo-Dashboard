@@ -24,7 +24,7 @@ on:
           - new-years
           - bandits-jersey
       billsTheme:
-        description: 'Bills team override (optional)'
+        description: 'Bills team override (optional; changing global theme alone clears overrides to follow-global)'
         required: false
         default: 'keep-current'
         type: choice
@@ -37,7 +37,7 @@ on:
           - cold-front
           - gameday
       sabresTheme:
-        description: 'Sabres team override (optional)'
+        description: 'Sabres team override (optional; changing global theme alone clears overrides to follow-global)'
         required: false
         default: 'keep-current'
         type: choice
@@ -49,7 +49,7 @@ on:
           - french-connection
           - gameday
       banditsTheme:
-        description: 'Bandits team override (optional)'
+        description: 'Bandits team override (optional; changing global theme alone clears overrides to follow-global)'
         required: false
         default: 'keep-current'
         type: choice
@@ -119,6 +119,11 @@ jobs:
 
             if (globalChanged) {
               data.theme = inputTheme;
+              if (!teamOverrideChanged) {
+                data.billsTheme = null;
+                data.sabresTheme = null;
+                data.banditsTheme = null;
+              }
             }
             if (bTheme && bTheme !== "keep-current") {
               data.billsTheme = (bTheme !== "follow-global") ? bTheme : null;

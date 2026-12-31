@@ -2,9 +2,9 @@
   "updatedAt": "2026-12-31T18:08:06.031Z",
   "source": "http://www.playoffstatus.com and ESPN API",
   "theme": "new-years",
-  "billsTheme": "regular",
-  "sabresTheme": "regular",
-  "banditsTheme": "regular",
+  "billsTheme": null,
+  "sabresTheme": null,
+  "banditsTheme": null,
   "themeUntil": null,
   "bills": {
     "team": "Buffalo Bills",
