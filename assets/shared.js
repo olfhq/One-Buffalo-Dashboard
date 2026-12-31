@@ -442,7 +442,7 @@
       'halloween': '#09050e',
       'thanksgiving': '#150a04',
       'christmas': '#121C29',
-      'new-years': '#0a0907',
+      'new-years': '#070b18',
       'bandits-jersey': '#08080a',
       'goathead': '#060606',
       'heritage': '#051329',
@@ -588,6 +588,9 @@
         if (typeof syncChristmasDecorations === 'function') {
           syncChristmasDecorations(activeThemeForMeta);
         }
+        if (typeof syncNewYearsDecorations === 'function') {
+          syncNewYearsDecorations(activeThemeForMeta);
+        }
       } catch (e) {}
 
       return {
@@ -596,6 +599,157 @@
         sabresTheme: effectiveSabres,
         banditsTheme: effectiveBandits
       };
+    }
+
+    // ==========================================================================
+    // NEW YEAR'S — Buffalo Electric Tower midnight gala: sky layer + ball-drop countdown
+    // Preview: ?nyeMode=countdown|midnight
+    // ==========================================================================
+    let nyeCountdownInterval = null;
+
+    const NYE_FIREWORK_SVG = (c1, c2) => {
+      let rays = '';
+      for (let i = 0; i < 16; i++) {
+        const a = i * 22.5;
+        const col = i % 2 ? c2 : c1;
+        rays += '<line x1="90" y1="90" x2="90" y2="' + (i % 2 ? 30 : 14) + '" stroke="' + col + '" stroke-width="2" stroke-linecap="round" transform="rotate(' + a + ' 90 90)"/>' +
+          '<circle cx="90" cy="' + (i % 2 ? 22 : 6) + '" r="2.2" fill="' + col + '" transform="rotate(' + a + ' 90 90)"/>';
+      }
+      return '<svg viewBox="0 0 180 180" width="100%" height="100%" aria-hidden="true">' + rays + '</svg>';
+    };
+
+    const NYE_BALL_ICON = '<svg class="nye-pill-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#10182b" stroke="#e8c468" stroke-width="1.5"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4" stroke="#e8c468" stroke-width="0.8" opacity="0.7"/><circle cx="12" cy="12" r="2.4" fill="#fff6d6"/></svg>';
+
+    const NYE_TOWER_SVG =
+      '<svg viewBox="0 0 140 360" aria-hidden="true">' +
+      '<g fill="#9fb0cc">' +
+      '<rect x="20" y="260" width="100" height="100"/>' +
+      '<rect x="32" y="200" width="76" height="62"/>' +
+      '<rect x="44" y="150" width="52" height="52"/>' +
+      '<rect x="54" y="110" width="32" height="42"/>' +
+      '<path d="M58 110 L70 80 L82 110 Z"/>' +
+      '<rect x="69" y="44" width="2" height="38"/>' +
+      '</g>' +
+      '<g fill="#e8c468" opacity="0.8">' +
+      '<rect x="30" y="280" width="4" height="10"/><rect x="46" y="280" width="4" height="10"/><rect x="90" y="280" width="4" height="10"/><rect x="106" y="280" width="4" height="10"/>' +
+      '<rect x="42" y="220" width="4" height="10"/><rect x="94" y="220" width="4" height="10"/>' +
+      '<rect x="58" y="170" width="4" height="10"/><rect x="78" y="170" width="4" height="10"/>' +
+      '</g>' +
+      '<g class="nye-ball"><circle cx="70" cy="36" r="10" fill="#fff6d6"/><circle cx="70" cy="36" r="10" fill="none" stroke="#e8c468" stroke-width="1"/><path d="M70 26v20M60 36h20" stroke="#e8c468" stroke-width="0.7"/></g>' +
+      '</svg>';
+
+    function teardownNewYearsDecorations() {
+      if (nyeCountdownInterval) {
+        clearInterval(nyeCountdownInterval);
+        nyeCountdownInterval = null;
+      }
+      if (typeof document === 'undefined') return;
+      document.querySelectorAll('#nye-sky-layer, #nye-countdown-pill').forEach(el => el.remove());
+    }
+
+    function getNyeEasternParts(nowDate) {
+      const parts = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'America/New_York', hour12: false,
+        year: 'numeric', month: 'numeric', day: 'numeric',
+        hour: '2-digit', minute: '2-digit', second: '2-digit'
+      }).formatToParts(nowDate);
+      const g = t => parseInt(parts.find(p => p.type === t)?.value || '0', 10);
+      return { year: g('year'), month: g('month'), day: g('day'), hour: g('hour') % 24, minute: g('minute'), second: g('second') };
+    }
+
+    function renderNyePill(pill) {
+      let mode = '';
+      try { mode = new URLSearchParams(window.location.search).get('nyeMode') || ''; } catch (e) {}
+      const et = getNyeEasternParts(new Date());
+      const pad = n => String(n).padStart(2, '0');
+      const isNewYear = mode === 'midnight' || (mode !== 'countdown' && et.month === 1 && et.day <= 7);
+      let html;
+      if (isNewYear) {
+        const yr = (mode === 'midnight' && et.month === 12) ? et.year + 1 : et.year;
+        html = NYE_BALL_ICON + '<span>Happy New Year ' + yr + '</span><span class="nye-pill-sep"></span><span class="nye-pill-time">Go Buffalo</span>';
+      } else {
+        const nextYear = et.month === 12 ? et.year + 1 : et.year;
+        // Seconds elapsed since the start of the ET day; midnight arrives at 86400.
+        let remaining = 86400 - (et.hour * 3600 + et.minute * 60 + et.second);
+        if (et.month === 12) {
+          remaining += (31 - et.day) * 86400;
+        } else {
+          remaining += 86400 * 30; // preview fallback outside December
+        }
+        const d = Math.floor(remaining / 86400);
+        const h = Math.floor((remaining % 86400) / 3600);
+        const m = Math.floor((remaining % 3600) / 60);
+        const s = remaining % 60;
+        const time = (d > 0 ? d + 'd ' : '') + pad(h) + ':' + pad(m) + ':' + pad(s) + ' ET';
+        html = NYE_BALL_ICON + '<span>Buffalo ' + nextYear + ' ball drop</span><span class="nye-pill-sep"></span><span class="nye-pill-time">' + time + '</span>';
+      }
+      pill.classList.toggle('is-new-year', isNewYear);
+      if (pill.dataset.nyeHtml !== html) {
+        pill.dataset.nyeHtml = html;
+        pill.innerHTML = html;
+      }
+    }
+
+    function syncNewYearsDecorations(theme) {
+      if (typeof document === 'undefined') return;
+      const mount = () => {
+        if (!document.body) return;
+        const activeTheme = document.documentElement.getAttribute('data-theme') || theme;
+        if (activeTheme !== 'new-years') {
+          teardownNewYearsDecorations();
+          return;
+        }
+        if (!document.getElementById('nye-sky-layer')) {
+          const sky = document.createElement('div');
+          sky.id = 'nye-sky-layer';
+          sky.className = 'nye-sky-layer';
+          sky.setAttribute('aria-hidden', 'true');
+          sky.innerHTML =
+            '<div class="nye-spotlight nye-spotlight-l"></div><div class="nye-spotlight nye-spotlight-r"></div>' +
+            '<div class="nye-firework nye-fw-1">' + NYE_FIREWORK_SVG('#e8c468', '#dce8f7') + '</div>' +
+            '<div class="nye-firework nye-fw-2">' + NYE_FIREWORK_SVG('#38bdf8', '#dce8f7') + '</div>' +
+            '<div class="nye-firework nye-fw-3">' + NYE_FIREWORK_SVG('#e8c468', '#ef4444') + '</div>' +
+            '<div class="nye-firework nye-fw-4">' + NYE_FIREWORK_SVG('#fb923c', '#e8c468') + '</div>' +
+            '<div class="nye-firework nye-fw-5">' + NYE_FIREWORK_SVG('#dce8f7', '#e8c468') + '</div>' +
+            '<div class="nye-tower-wrap">' + NYE_TOWER_SVG + '</div>';
+          document.body.insertBefore(sky, document.body.firstChild);
+        }
+        let pill = document.getElementById('nye-countdown-pill');
+        if (!pill) {
+          const header = document.querySelector('header');
+          if (header) {
+            pill = document.createElement('div');
+            pill.id = 'nye-countdown-pill';
+            pill.setAttribute('role', 'timer');
+            const metaBar = header.querySelector('.meta-bar');
+            const wrap = document.createElement('div');
+            wrap.style.textAlign = 'center';
+            wrap.id = 'nye-countdown-wrap';
+            wrap.appendChild(pill);
+            if (metaBar && metaBar.parentNode === header) {
+              metaBar.insertAdjacentElement('afterend', wrap);
+            } else {
+              header.appendChild(wrap);
+            }
+          }
+        }
+        if (pill) {
+          renderNyePill(pill);
+          if (!nyeCountdownInterval) {
+            nyeCountdownInterval = setInterval(() => {
+              if (document.hidden) return;
+              const p = document.getElementById('nye-countdown-pill');
+              if (p) renderNyePill(p);
+            }, 1000);
+          }
+        }
+      };
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', mount, { once: true });
+      } else {
+        mount();
+      }
     }
 
     function syncWitchElement(theme) {
