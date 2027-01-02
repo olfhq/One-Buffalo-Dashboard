@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T05:20:21.013Z",
+  "updatedAt": "2027-01-02T11:04:28.313Z",
   "source": "http://www.playoffstatus.com and ESPN API",
   "theme": "new-years",
   "billsTheme": null,
@@ -35,7 +35,7 @@
       "venue": "Hard Rock Stadium, Miami Gardens, FL",
       "roof": "Open-Air Stadium",
       "surface": "Natural Bermuda Grass",
-      "weather": "73°F, 4mph Wind, 0% PoP",
+      "weather": "74°F, 5mph Wind, 0% PoP",
       "window": "EARLY",
       "windowLabel": "NFL on CBS",
       "windowBadge": "NFL on CBS",
@@ -294,12 +294,7 @@
             "p": "royal",
             "label": "All Blue"
           },
-          "opp": {
-            "h": "navy",
-            "j": "white",
-            "p": "white",
-            "label": "White at Home"
-          }
+          "opp": null
         }
       },
       {
@@ -541,12 +536,7 @@
             "p": "white",
             "label": "All White"
           },
-          "opp": {
-            "h": "purple",
-            "j": "purple",
-            "p": "white",
-            "label": "Purple Primary"
-          }
+          "opp": null
         }
       },
       {
@@ -779,12 +769,7 @@
             "p": "white",
             "label": "Red Helmet · All White"
           },
-          "opp": {
-            "h": "white",
-            "j": "navy",
-            "p": "white",
-            "label": "Navy Primary"
-          }
+          "opp": null
         }
       },
       {
@@ -892,7 +877,7 @@
         "venue": "EverBank Stadium, Jacksonville, FL",
         "roof": "Open-Air Stadium",
         "surface": "Natural Bermuda Grass",
-        "weather": "61°F, 4mph Wind, 0% PoP",
+        "weather": "62°F, 5mph Wind, 0% PoP",
         "window": "SPECIAL",
         "windowLabel": "Sat Football Window",
         "windowBadge": "Marquee Broadcast",
@@ -973,7 +958,7 @@
         "venue": "Huntington Bank Field, Cleveland, OH",
         "roof": "Open-Air Stadium",
         "surface": "Natural Kentucky Bluegrass",
-        "weather": "41°F, 6mph Wind, 0% PoP",
+        "weather": "40°F, 5mph Wind, 0% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -1012,8 +997,8 @@
         "homeName": "Dallas Cowboys",
         "homeRecord": "5-10, L4",
         "homeScore": "0",
-        "homeWinChance": 58,
-        "awayWinChance": 42,
+        "homeWinChance": 59,
+        "awayWinChance": 41,
         "verdict": "NFC MATCHUP",
         "impactClass": "neutral",
         "target": "Neutral Matchup",
@@ -1027,7 +1012,7 @@
         "venue": "Nissan Stadium, Nashville, TN",
         "roof": "Open-Air Stadium",
         "surface": "Matrix Helix Turf",
-        "weather": "53°F, 9mph Wind, 0% PoP",
+        "weather": "54°F, 8mph Wind, 0% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -1054,7 +1039,7 @@
         "venue": "MetLife Stadium, East Rutherford, NJ",
         "roof": "Open-Air Stadium",
         "surface": "FieldTurf CORE",
-        "weather": "35°F, 13mph Wind, 0% PoP",
+        "weather": "36°F, 13mph Wind, 0% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -1081,7 +1066,7 @@
         "venue": "Raymond James Stadium, Tampa, FL",
         "roof": "Open-Air Stadium",
         "surface": "Natural Bermuda Grass",
-        "weather": "68°F, 7mph Wind, 0% PoP",
+        "weather": "69°F, 8mph Wind, 0% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -1108,7 +1093,7 @@
         "venue": "Bank of America Stadium, Charlotte, NC",
         "roof": "Open-Air Stadium",
         "surface": "FieldTurf",
-        "weather": "46°F, 5mph Wind, 0% PoP",
+        "weather": "46°F, 6mph Wind, 0% PoP",
         "window": "EARLY",
         "windowLabel": "Sunday 1:00 PM ET Early Window",
         "windowBadge": "Regional CBS / FOX Lineups",
@@ -1147,8 +1132,8 @@
         "homeName": "Arizona Cardinals",
         "homeRecord": "4-11, L2",
         "homeScore": "0",
-        "homeWinChance": 32,
-        "awayWinChance": 68,
+        "homeWinChance": 33,
+        "awayWinChance": 67,
         "verdict": "#1 SEED WATCH",
         "impactClass": "good",
         "target": "Root for Arizona Cardinals",
@@ -1162,7 +1147,7 @@
         "venue": "Soldier Field, Chicago, IL",
         "roof": "Open-Air Stadium",
         "surface": "Natural Bermuda Grass",
-        "weather": "43°F, 16mph Wind, 0% PoP",
+        "weather": "42°F, 15mph Wind, 0% PoP",
         "window": "LATE",
         "windowLabel": "Sunday 4:25 PM ET National Window",
         "windowBadge": "America's Game of the Week",
@@ -1189,7 +1174,7 @@
         "venue": "Levi's Stadium, Santa Clara, CA",
         "roof": "Open-Air Stadium",
         "surface": "Natural Bermuda Grass",
-        "weather": "57°F, 10mph Wind, 0% PoP",
+        "weather": "52°F, 5mph Wind, 9% PoP",
         "window": "LATE",
         "windowLabel": "Sunday 4:25 PM ET National Window",
         "windowBadge": "America's Game of the Week",
@@ -1216,7 +1201,7 @@
         "venue": "Gillette Stadium, Foxborough, MA",
         "roof": "Open-Air Stadium",
         "surface": "FieldTurf CORE",
-        "weather": "32°F, 9mph Wind, 0% PoP",
+        "weather": "31°F, 9mph Wind, 0% PoP",
         "window": "SNF",
         "windowLabel": "Sunday Night Football",
         "windowBadge": "NBC / Peacock Marquee",
@@ -1243,7 +1228,7 @@
         "venue": "Lambeau Field, Green Bay, WI",
         "roof": "Open-Air Stadium",
         "surface": "Natural Grass (SISGrass)",
-        "weather": "40°F, 16mph Wind, 4% PoP",
+        "weather": "42°F, 17mph Wind, 4% PoP",
         "window": "MNF",
         "windowLabel": "Monday Night Football",
         "windowBadge": "ESPN / ABC Prime Time",
@@ -1266,8 +1251,8 @@
   },
   "sabres": {
     "team": "Buffalo Sabres",
-    "makePlayoffs": 48,
-    "winDivision": 30,
+    "makePlayoffs": 49,
+    "winDivision": 31,
     "wildcard": 18,
     "tragicNumber": "97 PTS",
     "projectedPoints": 97,
@@ -1292,8 +1277,8 @@
       "bufScore": "",
       "oppScore": "",
       "liveScore": null,
-      "ifWin": 53,
-      "ifLoss": 45,
+      "ifWin": 54,
+      "ifLoss": 46,
       "leverage": 8,
       "restAdvantage": {
         "sabresDays": 3,
@@ -1381,6 +1366,13 @@
           "team": "Sabres"
         },
         {
+          "player": "Matt Grzelcyk",
+          "pos": "D",
+          "status": "Injured Reserve",
+          "injury": "Lower Body",
+          "team": "Sabres"
+        },
+        {
           "player": "Brandon Hagel",
           "pos": "LW",
           "status": "Out",
@@ -1434,19 +1426,19 @@
     "divisionRadar": [
       {
         "team": "Senators",
-        "pct": 93
+        "pct": 95
       },
       {
         "team": "Panthers",
-        "pct": 89
+        "pct": 91
       },
       {
         "team": "Canadiens",
-        "pct": 60
+        "pct": 61
       },
       {
         "team": "Sabres",
-        "pct": 48
+        "pct": 49
       }
     ],
     "seedDistribution": [
@@ -1460,7 +1452,7 @@
       },
       {
         "seed": "Div 3",
-        "pct": 16
+        "pct": 17
       },
       {
         "seed": "Wildcard 1",
@@ -1474,11 +1466,11 @@
     "opponents": [
       {
         "team": "Florida Panthers",
-        "pct": 12
+        "pct": 13
       },
       {
         "team": "Ottawa Senators",
-        "pct": 11
+        "pct": 12
       },
       {
         "team": "Carolina Hurricanes",
@@ -5549,6 +5541,35 @@
         "impactClass": "neutral",
         "target": "Watch #7 @ #6",
         "why": "Head-to-head battle between Top-8 NLL playoff contenders."
+      },
+      {
+        "id": "401931380",
+        "isoTime": "2027-01-10T18:00Z",
+        "dateFormatted": "Jan 10",
+        "timeFormatted": "1:00 PM ET",
+        "statusState": "pre",
+        "statusDetail": "1:00 PM ET",
+        "awayTeam": "Halifax Thunderbirds",
+        "awayShort": "Thunderbirds",
+        "awayAbbrev": "HFX",
+        "awayRecord": "3-0",
+        "awayRank": 2,
+        "awayScore": "0",
+        "awayWinChance": 82,
+        "homeTeam": "Toronto Rock",
+        "homeShort": "Rock",
+        "homeAbbrev": "TOR",
+        "homeRecord": "0-3",
+        "homeRank": 12,
+        "homeScore": "0",
+        "homeWinChance": 18,
+        "broadcast": "ESPN+",
+        "venue": "TD Coliseum, Hamilton, ON",
+        "isBanditsGame": false,
+        "verdict": "SEEDING WATCH",
+        "impactClass": "warning",
+        "target": "Root for Rock",
+        "why": "A Thunderbirds (#2) loss helps Buffalo gain ground in the NLL standings."
       }
     ],
     "teamStats": [
