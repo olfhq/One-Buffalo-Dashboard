@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2027-01-02T13:18:34.127Z",
+  "updatedAt": "2027-01-02T13:36:22.186Z",
   "source": "http://www.playoffstatus.com and ESPN API",
-  "theme": "new-years",
-  "billsTheme": null,
-  "sabresTheme": null,
-  "banditsTheme": null,
+  "theme": "regular",
+  "billsTheme": "regular",
+  "sabresTheme": "regular",
+  "banditsTheme": "regular",
   "themeUntil": null,
   "bills": {
     "team": "Buffalo Bills",
@@ -328,12 +328,7 @@
             "p": "white",
             "label": "Royal Blue on White"
           },
-          "opp": {
-            "h": "gray",
-            "j": "white",
-            "p": "white",
-            "label": "Road White"
-          }
+          "opp": null
         }
       },
       {
@@ -362,12 +357,7 @@
             "p": "gray",
             "label": "Nickel City (All Gray)"
           },
-          "opp": {
-            "h": "white",
-            "j": "white",
-            "p": "white",
-            "label": "Road White"
-          }
+          "opp": null
         }
       },
       {
@@ -464,12 +454,7 @@
             "p": "royal",
             "label": "White on Royal Blue"
           },
-          "opp": {
-            "h": "gray",
-            "j": "black",
-            "p": "gray",
-            "label": "Black Primary"
-          }
+          "opp": null
         }
       },
       {
@@ -635,8 +620,8 @@
           "buf": {
             "h": "white",
             "j": "royal",
-            "p": "white",
-            "label": "Royal Blue on White"
+            "p": "royal",
+            "label": "All Blue"
           },
           "opp": {
             "h": "red",
@@ -672,12 +657,7 @@
             "p": "royal",
             "label": "White on Royal Blue"
           },
-          "opp": {
-            "h": "white",
-            "j": "blue",
-            "p": "white",
-            "label": "Blue Primary"
-          }
+          "opp": null
         }
       },
       {
@@ -1184,7 +1164,7 @@
         "venue": "Levi's Stadium, Santa Clara, CA",
         "roof": "Open-Air Stadium",
         "surface": "Natural Bermuda Grass",
-        "weather": "52°F, 5mph Wind, 8% PoP",
+        "weather": "52°F, 5mph Wind, 9% PoP",
         "window": "LATE",
         "windowLabel": "Sunday 4:25 PM ET National Window",
         "windowBadge": "America's Game of the Week",
